@@ -16,7 +16,8 @@
     "build:cf": "next build && node scripts/finalize-export.mjs",
     "deploy": "npm run build:cf && wrangler pages deploy out --project-name=oralstack-website --commit-dirty=true --branch=main",
     "deck:pdf": "bash scripts/generate-deck-pdf.sh",
-    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "typecheck:ts7": "npx -y -p typescript@7.0.2 tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
