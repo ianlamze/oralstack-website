@@ -4,6 +4,13 @@
 
 You are working on the **oralstack** marketing website. Work retrieval-first. Do not solve from memory when a project primitive, playbook, or pattern file exists.
 
+Production at [oralstack.com](https://oralstack.com) deploys from this
+repository, `ianlamze/oralstack-website`, through the Git-connected
+`oralstack-website` Cloudflare Pages project. The landing workspace in
+`ianlamze/oralstack-v2` contains local design samples. Follow
+[the release boundary](docs/EXTENDING.md#production-and-local-design-samples)
+before carrying a prototype into the public site.
+
 ## Brand
 
 oralstack is the modern operating system for dental clinics — APAC-first, premium, clinical, speed-led. The product was previously named Dentologic; **always use "oralstack" in any new copy, code, or asset.**

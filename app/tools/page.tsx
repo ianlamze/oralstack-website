@@ -133,60 +133,94 @@ const controlledRollouts = [
   "Patient treatment-plan sharing, acceptance, and visit summaries",
 ];
 
+const featureCategories = [
+  ...featureGroups,
+  { id: "controlled-rollouts", title: "Controlled rollouts" },
+];
+
 export default function ProductFeatureGuidePage() {
   return (
     <main>
-      <PageHeader eyebrow="Product guide" title="What the current Oralstack workspace covers." />
+      <PageHeader
+        eyebrow="Product guide"
+        title="What the current Oralstack workspace covers."
+        variant="compact"
+        showMark={false}
+      />
 
-      <Section className="pb-12">
+      <Section className="pb-6">
         <p className="max-w-[64ch] text-lg leading-relaxed text-[var(--color-text-muted)]">
           Oralstack brings clinic-day, patient-care, checkout, and operations records into one
           workspace. This guide separates the guided standalone pilot, clinic setup, optional
           connections, and controlled rollouts.
         </p>
+        <nav
+          aria-label="Feature categories"
+          className="mt-4 flex gap-x-2 overflow-x-auto px-1 py-1 sm:flex-wrap"
+        >
+          {featureCategories.map(({ id, title }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-md)] px-2 text-sm font-medium text-[var(--color-tide-deep)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+            >
+              {title}
+            </a>
+          ))}
+        </nav>
       </Section>
 
-      <Section className="pb-20 md:pb-28">
-        <ul className="grid gap-5 md:grid-cols-2">
+      <Section className="pb-12 md:pb-16">
+        <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
           {featureGroups.map(({ id, title, blurb, features, Icon }) => (
-            <li
+            <section
               key={id}
               id={id}
-              className="scroll-mt-24 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 shadow-[var(--shadow-1)] md:p-8"
+              tabIndex={-1}
+              aria-labelledby={`${id}-title`}
+              className="scroll-mt-24 py-5 md:py-6"
             >
-              <div className="flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-line)] bg-[var(--color-canvas-tinted)] text-[var(--color-tide-deep)]">
-                <Icon className="size-5" aria-hidden />
-              </div>
-              <h2 className="mt-5 text-xl font-semibold tracking-tight text-[var(--color-text)] md:text-2xl">
-                {title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">{blurb}</p>
-              <ul className="mt-5 grid gap-2.5">
-                {features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex gap-3 text-sm leading-relaxed text-[var(--color-text-muted)]"
+              <div className="grid gap-3 md:grid-cols-2 md:gap-8">
+                <div>
+                  <h2
+                    id={`${id}-title`}
+                    className="flex items-center gap-2 text-xl font-semibold tracking-tight text-[var(--color-text)]"
                   >
-                    <span
-                      aria-hidden
-                      className="mt-2 size-1 shrink-0 rounded-full bg-[var(--color-tide-deep)]"
-                    />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                    <Icon className="size-5 shrink-0 text-[var(--color-tide-deep)]" aria-hidden />
+                    {title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {blurb}
+                  </p>
+                </div>
+                <ul className="grid gap-2.5">
+                  {features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex gap-3 text-sm leading-relaxed text-[var(--color-text-muted)]"
+                    >
+                      <span
+                        aria-hidden
+                        className="mt-2 size-1 shrink-0 rounded-full bg-[var(--color-tide-deep)]"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <a
                 href={`/workflows#${id}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-tide-deep)]"
+                aria-label={`See the workflow for ${title}`}
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-md)] text-sm font-semibold text-[var(--color-tide-deep)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
               >
-                See the workflow <ArrowRight className="size-3.5" aria-hidden />
+                See the workflow <ArrowRight className="size-4 shrink-0" aria-hidden />
               </a>
-            </li>
+            </section>
           ))}
-        </ul>
+        </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
+      <Section id="controlled-rollouts" tabIndex={-1} className="scroll-mt-24 pb-24 md:pb-32">
         <div className="grid gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[auto_minmax(0,1fr)] md:p-10">
           <span className="flex size-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] shadow-[var(--shadow-1)]">
             <ShieldCheck className="size-5" aria-hidden />
