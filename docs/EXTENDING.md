@@ -2,10 +2,25 @@
 
 How to add the most common content surfaces. Each pattern is copy-paste-able and matches the conventions already in the codebase. If you're touching shared components or adding a new pattern type, see [MAINTAINABILITY.md](MAINTAINABILITY.md) first for the architectural shape.
 
-> **Release boundary:** comparison, article, lead-magnet, journey, and tool-detail
-> routes are retained as local source but removed from the production export by
-> `scripts/finalize-export.mjs`. Releasing one requires a current product-truth
-> review, navigation and sitemap updates, and removal from the exclusion contract.
+## Production and local design samples
+
+The Git-connected Cloudflare Pages project `oralstack-website` builds this
+repository's `main` for oralstack.com. Start release work from the current
+website branch. [Deployment runbook](CLOUDFLARE.md)
+
+The `clients/landing-page` workspace in
+[ianlamze/oralstack-v2](https://github.com/ianlamze/oralstack-v2) contains local
+design samples and verification. Carry over the intended design delta and
+check it against this site's published feature text, navigation and release
+boundary. A monorepo PR, green local preview or generated page is evidence of
+source and testing. Verify publication against the website merge SHA, the
+Cloudflare production deployment and the public URL.
+
+The live `/tools` route is the product feature guide.
+[`scripts/finalize-export.mjs`](../scripts/finalize-export.mjs) excludes comparison,
+article, lead-magnet, journey and interactive tool-detail routes from production.
+Releasing an excluded route requires a current product-truth review, an explicit
+release decision and coordinated navigation, sitemap and export changes.
 
 ## Conventions, in three lines
 
