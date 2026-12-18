@@ -339,3 +339,18 @@ body:has(.deck-mode) {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* Match the homepage hierarchy on the workflow guide without restyling other routes. */
+.workflow-guide {
+  --workflow-guide-title-size: clamp(2rem, 4.3vw, 2.75rem);
+  background: var(--color-surface-raised);
+  font-family: var(--font-workflow-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.workflow-guide .workflow-guide-heading {
+  font-family: inherit;
+  font-size: var(--workflow-guide-title-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}

@@ -170,22 +170,13 @@ export default function MobileWorkflowCatalog() {
       </div>
 
       <section
-        className="px-4 pb-20 pt-10 md:px-10 md:pb-24 md:pt-12"
+        className="px-4 pb-20 pt-4 md:px-10 md:pb-24 md:pt-6"
         aria-labelledby="mobile-workflow-index-title"
       >
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-6 grid gap-2">
-            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
-              Mobile workflow index
-            </p>
-            <h2 id="mobile-workflow-index-title" className="text-xl font-semibold tracking-tight">
-              Open one area at a time.
-            </h2>
-            <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
-              All seven current workflows stay one tap away while the detail you are reviewing
-              remains in view.
-            </p>
-          </div>
+          <h2 id="mobile-workflow-index-title" className="sr-only">
+            Explore the clinic workflows
+          </h2>
 
           <ol className="grid gap-3">
             {productCapabilities.map((workflow, index) => {
