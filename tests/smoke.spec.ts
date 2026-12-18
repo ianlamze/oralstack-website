@@ -174,9 +174,10 @@ for (const path of PRIVACY_ROUTES) {
     if (path === "/") {
       await expect(
         page.getByAltText(
-          "Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data",
+          "Close-up of the Oralstack appointment grid with sample providers, visits and check-in controls",
         ),
-      ).toHaveAttribute("src", /oralstack-app-schedule-anonymised\.webp$/);
+      ).toHaveAttribute("src", /oralstack-app-appointments-detail\.webp$/);
+      await expect(page.locator("main figure")).toContainText("Synthetic clinic data");
     }
   });
 }
@@ -314,6 +315,9 @@ test("homepage defaults to standalone positioning and exposes three starting pat
   );
 
   const startingPaths = page.getByTestId("starting-paths");
+  await expect(startingPaths).toContainText(
+    "If you need to keep another system connected, we review that separately.",
+  );
   await expect(startingPaths.getByRole("link")).toHaveCount(3);
   const paths = [
     { name: "See the new-clinic path", href: "/switching/#start-new" },
@@ -2272,6 +2276,18 @@ test("homepage turns named pilot evidence into the released conversion paths", a
       name: "DFI Synergy moved their front desk into Oralstack in three days.",
     }),
   ).toHaveCount(0);
+
+  await expect(evidence).toContainText(
+    "This was not a standalone rollout. Results may differ at another clinic.",
+  );
+  const fullScreen = page.getByRole("link", {
+    name: "View the full-size Oralstack appointment screen",
+  });
+  await expect(fullScreen).toHaveAttribute("href", "/oralstack-app-schedule-anonymised.webp");
+  await expect(fullScreen.getByRole("img")).toHaveAttribute(
+    "src",
+    "/oralstack-app-appointments-detail.webp",
+  );
 
   const explorer = page.locator("#workflow-explorer");
   const evidenceBox = await evidence.boundingBox();
