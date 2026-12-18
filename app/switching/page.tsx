@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { ArrowDownRight } from "lucide-react";
+
 import Section from "@/components/primitives/Section";
 import MarkBullet from "@/components/ui/MarkBullet";
 
@@ -85,14 +85,14 @@ const readinessChecks = [
   },
 ] as const;
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-switching-inter" });
+const inter = Inter({ subsets: ["latin"], weight: "600", variable: "--font-switching-inter" });
 
 export default function SwitchingPage() {
   return (
     <main>
       <Section
         aria-labelledby="switching-title"
-        className={`${inter.className} ${inter.variable} switching-intro border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10`}
+        className={`${inter.variable} switching-intro border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10`}
       >
         <div className="grid max-w-[820px] gap-5 md:gap-6">
           <div className="grid gap-3">
@@ -115,12 +115,8 @@ export default function SwitchingPage() {
             <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {startingPaths.map((path) => (
                 <li key={path.id} className="min-w-0">
-                  <a
-                    href={`#${path.id}`}
-                    className="flex min-h-11 h-full items-center justify-between gap-1.5 rounded-[var(--radius-md)] border px-2.5 py-2 text-sm font-semibold text-[var(--color-tide-deep)] hover:bg-[var(--color-surface-inset)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] md:px-3"
-                  >
+                  <a href={`#${path.id}`} className="switching-path-link">
                     {path.eyebrow}
-                    <ArrowDownRight className="size-4 shrink-0" aria-hidden />
                   </a>
                 </li>
               ))}

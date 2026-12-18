@@ -360,6 +360,14 @@ body:has(.deck-mode) {
   font-weight: var(--font-weight-semibold);
 }
 
-.switching-intro nav a {
+.switching-path-link {
+  @apply flex h-full min-h-11 items-center rounded-md border px-2.5 py-2 text-sm font-semibold md:px-3;
   border-color: var(--color-tide-deep);
+  color: var(--color-tide-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.switching-path-link:hover {
+  background: var(--color-surface-inset);
 }
