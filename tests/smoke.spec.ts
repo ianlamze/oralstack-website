@@ -371,6 +371,7 @@ test("switching presents four truthful starting paths without 320px overflow", a
     true,
   );
 
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /Inter/);
   const picker = page.getByRole("navigation", { name: "Choose a starting path" });
   const jumps = picker.getByRole("link");
   await expect(jumps).toHaveCount(paths.length);

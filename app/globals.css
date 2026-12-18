@@ -354,3 +354,7 @@ body:has(.deck-mode) {
   letter-spacing: -0.04em;
   line-height: 1.08;
 }
+
+.switching-intro h1 {
+  font-family: var(--font-switching-inter), ui-sans-serif, system-ui, sans-serif;
+}

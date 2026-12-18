@@ -92,7 +92,7 @@ export default function SwitchingPage() {
     <main>
       <Section
         aria-labelledby="switching-title"
-        className={`${inter.className} ${inter.variable} border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10`}
+        className={`${inter.className} ${inter.variable} switching-intro border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10`}
       >
         <div className="grid max-w-[820px] gap-5 md:gap-6">
           <div className="grid gap-3">
@@ -101,7 +101,7 @@ export default function SwitchingPage() {
             </p>
             <h1
               id="switching-title"
-              className="text-balance font-(family-name:--font-switching-inter) text-3xl font-semibold leading-tight tracking-tight md:text-5xl"
+              className="text-balance text-3xl font-semibold leading-tight tracking-tight md:text-5xl"
             >
               Choose how your clinic starts.
             </h1>
