@@ -17,7 +17,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
   return (
     <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-1)]">
       <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-        <div className="grid content-start gap-6 p-7 md:p-10 lg:p-12">
+        <div className="grid content-start gap-5 p-5 md:p-8 lg:p-10">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
               Named pilot evidence · {customer.pilotStart}
@@ -43,6 +43,15 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
               </p>
             )}
           </div>
+
+          {customer.caseStudySlug && (
+            <a
+              href={`/customers/${customer.caseStudySlug}`}
+              className="inline-flex min-h-[44px] items-center justify-self-start text-sm font-medium text-[var(--color-tide-deep)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-text)]"
+            >
+              Read the case study and methodology →
+            </a>
+          )}
 
           <dl className="grid gap-4 border-y border-[var(--color-border)] py-5 text-sm">
             <div className="grid gap-1">
@@ -71,15 +80,6 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
               {customer.quote.attribution}
             </footer>
           </blockquote>
-
-          {customer.caseStudySlug && (
-            <a
-              href={`/customers/${customer.caseStudySlug}`}
-              className="inline-flex min-h-[44px] items-center justify-self-start text-sm font-medium text-[var(--color-tide-deep)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-text)]"
-            >
-              Read the case study and methodology →
-            </a>
-          )}
         </div>
 
         <div className="grid content-start gap-7 border-t border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-10 lg:border-l lg:border-t-0 lg:p-12">

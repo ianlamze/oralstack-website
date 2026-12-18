@@ -1131,7 +1131,7 @@ test("customers page presents one named historical pilot and contextual request 
   await expect(evidenceIndex.getByRole("article")).toHaveCount(1);
   await expect(evidenceIndex.getByText("Historical pilot", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("not a broader customer roster or a general performance promise", {
+    page.getByText("not a standalone rollout or a promise of the same results elsewhere", {
       exact: false,
     }),
   ).toBeVisible();
@@ -1146,6 +1146,18 @@ test("customers page presents one named historical pilot and contextual request 
   ).toHaveAttribute("href", "/book-a-demo/?focus=run-the-day&source=dfi-synergy");
   await expect(evidenceIndex.locator("a[href^='mailto:']")).toHaveCount(0);
 
+  const methodology = evidenceIndex.getByRole("link", {
+    name: "Read the case study and methodology",
+  });
+  await expect(methodology).toBeInViewport({ ratio: 1 });
+  await methodology.focus();
+  await expect(methodology).toBeFocused();
+  await methodology.press("Enter");
+  await expect(page).toHaveURL(/\/customers\/dfi-synergy\/?$/);
+});
+
+test("the customer evidence index does not imply a wider customer roster", async ({ page }) => {
+  await page.goto("/customers/");
   const body = await page.locator("main").innerText();
   expect(body).not.toMatch(/Early pilots across APAC|small group of dental clinics|each quarter/i);
 });

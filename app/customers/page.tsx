@@ -14,15 +14,17 @@ export const metadata: Metadata = {
 export default function CustomersPage() {
   return (
     <main>
-      <PageHeader eyebrow="Customers" title="One named pilot, documented in detail." />
+      <PageHeader
+        eyebrow="Customers"
+        title="One named pilot, documented in detail."
+        variant="compact"
+        showMark={false}
+      />
 
-      <Section className="pb-12">
-        <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
-          Oralstack&apos;s public customer evidence currently comes from DFI Synergy&apos;s named
-          April 2026 front-desk pilot in Singapore. That deployment preserved its Plato connection;
-          it is not evidence of standalone adoption. The results below describe that clinic,
-          measurement window, and configured pilot scope—not a broader customer roster or a general
-          performance promise.
+      <Section className="pb-6 md:pb-8">
+        <p className="max-w-[60ch] text-base leading-relaxed text-[var(--color-text-muted)]">
+          DFI Synergy kept Plato connected during its front-desk pilot. This is one clinic&apos;s
+          experience, not a standalone rollout or a promise of the same results elsewhere.
         </p>
       </Section>
 
