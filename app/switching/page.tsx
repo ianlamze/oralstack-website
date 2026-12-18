@@ -101,7 +101,7 @@ export default function SwitchingPage() {
             </p>
             <h1
               id="switching-title"
-              className="text-balance text-3xl font-semibold leading-tight tracking-tight md:text-5xl"
+              className="text-balance text-3xl leading-tight tracking-tight md:text-5xl"
             >
               Choose how your clinic starts.
             </h1>
@@ -117,7 +117,7 @@ export default function SwitchingPage() {
                 <li key={path.id} className="min-w-0">
                   <a
                     href={`#${path.id}`}
-                    className="flex min-h-11 h-full items-center justify-between gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-tide-deep)] px-2.5 py-2 text-sm font-semibold text-[var(--color-tide-deep)] hover:bg-[var(--color-surface-inset)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] md:px-3"
+                    className="flex min-h-11 h-full items-center justify-between gap-1.5 rounded-[var(--radius-md)] border px-2.5 py-2 text-sm font-semibold text-[var(--color-tide-deep)] hover:bg-[var(--color-surface-inset)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] md:px-3"
                   >
                     {path.eyebrow}
                     <ArrowDownRight className="size-4 shrink-0" aria-hidden />

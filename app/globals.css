@@ -357,4 +357,9 @@ body:has(.deck-mode) {
 
 .switching-intro h1 {
   font-family: var(--font-switching-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+}
+
+.switching-intro nav a {
+  border-color: var(--color-tide-deep);
 }
