@@ -20,7 +20,7 @@ export default function StartingPaths() {
             Start standalone
           </h2>
           <p className="text-sm text-[var(--color-text-muted)]">
-            Optional connections are reviewed separately.
+            If you need to keep another system connected, we review that separately.
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-4">

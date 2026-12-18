@@ -21,7 +21,7 @@ export default function CustomerEvidence() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
             A three-chair Singapore clinic piloted appointments, reception and reviewed checkout
-            while preserving its Plato connection.
+            while keeping Plato connected.
           </p>
           <p className="mt-3 text-sm text-[var(--color-text-muted)]">
             <strong className="mr-2 text-2xl font-semibold tabular-nums text-[var(--color-text)]">
@@ -30,7 +30,7 @@ export default function CustomerEvidence() {
             same-day billing by week four
           </p>
           <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-            These results do not evidence standalone adoption or a general performance promise.
+            This was not a standalone rollout. Results may differ at another clinic.
           </p>
           <a href="/customers/dfi-synergy" className="home-text-link mt-1">
             Read the pilot and measurement notes <ArrowRight className="size-4" aria-hidden />

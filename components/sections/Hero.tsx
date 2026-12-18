@@ -35,10 +35,10 @@ export default function Hero() {
             aria-label="View the full-size Oralstack appointment screen"
           >
             <Image
-              src={scheduleImage}
-              alt="Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data"
-              width={1672}
-              height={941}
+              src="/oralstack-app-appointments-detail.webp"
+              alt="Close-up of the Oralstack appointment grid with sample providers, visits and check-in controls"
+              width={1372}
+              height={791}
               preload
               sizes="(min-width: 1024px) 64vw, (min-width: 768px) 56vw, 90vw"
               className="block h-auto w-full"
