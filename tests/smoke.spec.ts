@@ -260,58 +260,20 @@ test("demo form validates required fields before submitting", async ({ page }) =
   expect(contactRequests).toBe(0);
 });
 
-test("workflow explorer starts useful and carries the selected area into the demo", async ({
-  page,
-}) => {
+test("homepage workflow keeps checkout context through to the demo", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-
-  const isCompact = (page.viewportSize()?.width ?? 1280) < 1024;
-  const explorerSelect = page.getByLabel("Choose a clinic workflow");
-  const initialChoice = page.getByRole("button", {
-    name: "Queues and calendars split the clinic day",
-  });
-
-  if (isCompact) {
-    await expect(explorerSelect).toBeVisible();
-    await expect(explorerSelect).toHaveValue("run-the-day");
-    await expect(explorerSelect.locator("option")).toHaveCount(7);
-  } else {
-    await expect(initialChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Run appointments, requests and chair gaps",
+  const heading = page.getByRole("heading", { level: 1 });
+  expect(await heading.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(
+    /Inter/,
   );
-  await expect(page.getByText("3 days", { exact: true })).toBeVisible();
-  await expect(page.getByText("85%", { exact: true })).toBeVisible();
-  await expect(page.getByText("120+", { exact: true })).toBeVisible();
-
-  const checkoutChoice = page.getByRole("button", {
-    name: "Checkout handoffs stall at the desk",
-  });
-
-  if (isCompact) {
-    await explorerSelect.selectOption("checkout-money");
-    await expect(explorerSelect).toHaveValue("checkout-money");
-    await expect(page.getByText("3 of 7", { exact: true })).toBeVisible();
-  } else {
-    await checkoutChoice.focus();
-    await page.keyboard.press("Enter");
-    await expect(checkoutChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Stage checkout, estimates, receipts and follow-up",
-  );
-  await expect(page.getByRole("link", { name: "Request a focused walkthrough" })).toHaveAttribute(
-    "href",
-    "/book-a-demo?focus=checkout-money",
-  );
-  await expect(page.getByRole("link", { name: "Compare all seven workflows" })).toHaveAttribute(
-    "href",
-    "/workflows#checkout-money",
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
+  const workflow = page.locator("#workflow-explorer");
+  await workflow.getByRole("link", { name: /Hand off to checkout/ }).click();
+  await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  const checkoutWalkthrough = page.locator('a[href="/book-a-demo?focus=checkout-money"]:visible');
+  await expect(checkoutWalkthrough).toHaveCount(1);
+  await expect(checkoutWalkthrough).toHaveText("Walk through this area");
+  await checkoutWalkthrough.click();
+  await expect(page.getByLabel("Start the walkthrough with")).toHaveValue("checkout-money");
 });
 
 test("focused demo requests keep context and ask for a starting point plus four essentials", async ({
