@@ -1,4 +1,4 @@
-import { readdir, rm } from "node:fs/promises";
+import { readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,5 +20,19 @@ for (const entry of await readdir(toolsRoot, { withFileTypes: true })) {
     await rm(resolve(toolsRoot, entry.name), { recursive: true, force: true });
   }
 }
+
+// Keep this one public contact link native when Cloudflare email decoding
+// scripts are unavailable. The rest of the site retains its zone settings.
+// https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/
+const walkthrough = resolve(exportRoot, "book-a-demo/index.html");
+const walkthroughHtml = await readFile(walkthrough, "utf8");
+const emailAnchor = /<a\b[^>]*\bdata-walkthrough-email="true"[^>]*>[^<]*<\/a>/g;
+if ([...walkthroughHtml.matchAll(emailAnchor)].length !== 1) {
+  throw new Error("Expected exactly one walkthrough email fallback in the static export");
+}
+await writeFile(
+  walkthrough,
+  walkthroughHtml.replace(emailAnchor, "<!--email_off-->$&<!--/email_off-->"),
+);
 
 console.log("export finalized: internal and archived routes excluded");

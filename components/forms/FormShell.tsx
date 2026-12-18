@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { contactChannels } from "@/content/contact";
 import { getRequestSourceId } from "./contact-options";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -28,14 +29,19 @@ type Props = {
 export default function FormShell({
   intent,
   submitLabel = "Send",
-  fallbackEmail = "hello@oralstack.com",
+  fallbackEmail = contactChannels.email,
   children,
 }: Props) {
+  const [handlerReady, setHandlerReady] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string>("");
   const successRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
+
+  useEffect(() => {
+    setHandlerReady(true);
+  }, []);
 
   useEffect(() => {
     const target =
@@ -48,6 +54,7 @@ export default function FormShell({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!handlerReady) return;
 
     const formEl = e.currentTarget;
     if (!formEl.checkValidity()) {
@@ -120,7 +127,12 @@ export default function FormShell({
   }
 
   return (
-    <form onSubmit={handleSubmit} aria-busy={status === "submitting"} className="grid gap-4">
+    <form
+      method="post"
+      onSubmit={handleSubmit}
+      aria-busy={status === "submitting"}
+      className="grid gap-4"
+    >
       {children}
 
       {/* Honeypot — bots fill, humans never see */}
@@ -175,7 +187,7 @@ export default function FormShell({
       <div className="flex items-center gap-3 mt-1">
         <button
           type="submit"
-          disabled={status === "submitting"}
+          disabled={!handlerReady || status === "submitting"}
           className="inline-flex items-center gap-2 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span>{status === "submitting" ? "Sending…" : submitLabel}</span>

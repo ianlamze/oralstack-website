@@ -4,6 +4,7 @@ import PageHeader from "@/components/page/PageHeader";
 import Section from "@/components/primitives/Section";
 import CalDemoEmbed from "@/components/forms/CalDemoEmbed";
 import DemoRequestForm from "@/components/forms/DemoRequestForm";
+import { contactChannels } from "@/content/contact";
 
 export const metadata: Metadata = {
   title: "Request a demo",
@@ -28,9 +29,15 @@ export default function BookDemoPage() {
       <Section className="pb-6 md:pb-10">
         <p className="max-w-[58ch] text-base text-[var(--color-text-muted)] leading-relaxed md:text-lg">
           See scheduling, charting and checkout with sample clinic data.
-          {CAL_USER
-            ? " Choose a time below for your walkthrough."
-            : " Tell us about your clinic below; we’ll reply with available times."}
+          {CAL_USER ? " Choose a time below or " : " Use the form or "}
+          <a
+            data-walkthrough-email="true"
+            href={`mailto:${contactChannels.email}`}
+            className="font-medium text-[var(--color-tide-deep)] underline underline-offset-4"
+          >
+            email us
+          </a>{" "}
+          for available times. No patient data.
         </p>
       </Section>
 
