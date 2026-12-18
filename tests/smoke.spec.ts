@@ -174,9 +174,10 @@ for (const path of PRIVACY_ROUTES) {
     if (path === "/") {
       await expect(
         page.getByAltText(
-          "Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data",
+          "Close-up of the Oralstack appointment grid with sample providers, visits and check-in controls",
         ),
-      ).toHaveAttribute("src", /oralstack-app-schedule-anonymised\.webp$/);
+      ).toHaveAttribute("src", /oralstack-app-appointments-detail\.webp$/);
+      await expect(page.locator("main figure")).toContainText("Synthetic clinic data");
     }
   });
 }
