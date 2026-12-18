@@ -371,13 +371,25 @@ test("switching presents four truthful starting paths without 320px overflow", a
     true,
   );
 
-  await page.getByRole("link", { name: "Choose a starting path" }).click();
-  const startingPathHeading = page.getByRole("heading", {
-    name: "Start with the clinic you have—not a generic migration promise.",
-  });
-  const headingBox = await startingPathHeading.boundingBox();
-  const stickyHeaderBox = await page.locator("header").boundingBox();
-  expect(headingBox?.y ?? 0).toBeGreaterThanOrEqual(stickyHeaderBox?.height ?? 65);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /Inter/);
+  const picker = page.getByRole("navigation", { name: "Choose a starting path" });
+  const jumps = picker.getByRole("link");
+  await expect(jumps).toHaveCount(paths.length);
+  for (const [index, path] of paths.entries()) {
+    await expect(jumps.nth(index)).toHaveAttribute("href", `#${path.id}`);
+    await expect(jumps.nth(index)).toBeInViewport();
+  }
+  const systemJump = picker.getByRole("link", { name: "Move from another system" });
+  await systemJump.focus();
+  await page.keyboard.press("Enter");
+  const systemCard = page.locator("#move-system");
+  await expect(page).toHaveURL(/#move-system$/);
+  await expect(systemCard).toBeFocused();
+  const box = await systemCard.boundingBox();
+  const sticky = await page.locator("header").boundingBox();
+  expect(box?.y ?? 0).toBeGreaterThanOrEqual(sticky?.height ?? 65);
+  await page.keyboard.press("Tab");
+  await expect(systemCard.getByRole("link", { name: "Assess the current system" })).toBeFocused();
 });
 
 test("switching links preserve source and clinic starting point into contact", async ({ page }) => {
