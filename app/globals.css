@@ -371,3 +371,29 @@ body:has(.deck-mode) {
 .switching-path-link:hover {
   background: var(--color-surface-inset);
 }
+
+/* Static workflow entry points use the same hashes as the enhanced selector. */
+.workflow-static-only {
+  display: none;
+}
+
+@media (scripting: none) {
+  .workflow-compact-catalog,
+  .workflow-static-only {
+    display: block;
+  }
+
+  .workflow-compact-catalog li > span[id] {
+    display: block;
+    scroll-margin-top: 9rem;
+  }
+
+  .workflow-compact-catalog li[id]:focus-visible {
+    outline: 2px solid var(--color-tide-deep);
+    outline-offset: 2px;
+  }
+
+  .workflow-script-only {
+    display: none;
+  }
+}

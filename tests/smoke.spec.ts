@@ -2032,6 +2032,44 @@ test("workflow guide explains the first workflow within a phone viewport", async
   ).toBeInViewport();
 });
 
+test("static workflow links keep their context without scripts", async ({
+  browser,
+  page,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+    viewport: { width: (page.viewportSize()?.width ?? 390) < 768 ? 390 : 1440, height: 900 },
+  });
+  try {
+    const staticPage = await context.newPage();
+    await staticPage.goto("/workflows/");
+    const links = staticPage.getByRole("navigation", { name: "Workflow shortcuts" });
+    await expect(links.getByRole("link")).toHaveCount(7);
+    await expect(staticPage.getByTestId("workflow-section-select")).toBeHidden();
+    const checkout = links.getByRole("link", { name: "Checkout and money" });
+    await checkout.focus();
+    await checkout.press("Enter");
+    await expect(staticPage).toHaveURL(/#checkout-money$/);
+    const section = staticPage.locator("#checkout-money");
+    const heading = section.getByRole("heading", { name: "Checkout and money" });
+    const handoff = section.getByRole("link", {
+      name: "Walk through this area: Checkout and money",
+    });
+    await expect(heading).toBeInViewport();
+    await expect(section.getByText("Rollout boundary:", { exact: true })).toBeVisible();
+    await expect(handoff).toHaveAttribute("href", "/book-a-demo?focus=checkout-money");
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan(64);
+    await staticPage.goto("/workflows/#billing");
+    await expect(heading).toBeInViewport();
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan(64);
+  } finally {
+    await context.close();
+  }
+});
+
 test("workflow deep links keep the section heading below the sticky navigation", async ({
   page,
 }) => {

@@ -1,5 +1,7 @@
 # Extending the site
 
+For public UI design and review, use the [website UI and UX guide](UIUX.md).
+
 How to add the most common content surfaces. Each pattern is copy-paste-able and matches the conventions already in the codebase. If you're touching shared components or adding a new pattern type, see [MAINTAINABILITY.md](MAINTAINABILITY.md) first for the architectural shape.
 
 ## Production and local design samples

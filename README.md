@@ -31,6 +31,7 @@ Start with [CLAUDE.md](CLAUDE.md) — it's the always-loaded agent memory and ha
 | [CLAUDE.md](CLAUDE.md) | Five rules that trip agents most, where-to-find-what table, scripts, pre-deploy checklist |
 | [AGENTS.md](AGENTS.md) | Agent contract: startup order, context budget, copy/design rules, output format |
 | [EXTENDING.md](docs/EXTENDING.md) | Copy-paste patterns for adding a comparison, article, vertical page, or workflow |
+| [UIUX.md](docs/UIUX.md) | Public website design reference, audit inventory and verification rules |
 | [MAINTAINABILITY.md](docs/MAINTAINABILITY.md) | Point-in-time codebase health check: architecture, tooling grades, debt list |
 | [CHANGES.md](docs/CHANGES.md) | Engineering changelog (different audience from the public `/changelog`) |
 | [ENV_VARS.md](docs/ENV_VARS.md) | Master inventory of every env var: scope, required, used by, purpose |
