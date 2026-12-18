@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import PageHeader from "@/components/page/PageHeader";
 import MobileWorkflowCatalog from "@/components/page/MobileWorkflowCatalog";
 import WorkflowNavigator from "@/components/page/WorkflowNavigator";
 import Section from "@/components/primitives/Section";
@@ -29,19 +29,20 @@ const visualByKey: Record<CapabilityVisual, React.ComponentType> = {
   analytics: AnalyticsMock,
 };
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-workflow-inter" });
+
 export default function WorkflowsPage() {
   return (
-    <main>
-      <PageHeader
-        eyebrow={workflowsPageContent.eyebrow}
-        title={workflowsPageContent.title}
-        variant="compact"
-        showMark={false}
-      />
-
-      <Section className="pb-8 md:pb-10">
-        <div className="grid items-start gap-4">
-          <p className="max-w-[58ch] text-lg leading-relaxed text-[var(--color-text-muted)]">
+    <main className={`${inter.variable} workflow-guide`}>
+      <Section aria-labelledby="workflows-heading" className="pb-5 pt-6 md:pb-8 md:pt-10">
+        <div className="grid max-w-[820px] gap-3 md:gap-4">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">
+            {workflowsPageContent.eyebrow}
+          </p>
+          <h1 id="workflows-heading" className="workflow-guide-heading max-w-[25ch] text-balance">
+            {workflowsPageContent.title}
+          </h1>
+          <p className="max-w-[66ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
             {workflowsPageContent.intro}
           </p>
           <details className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-inset)] px-4">

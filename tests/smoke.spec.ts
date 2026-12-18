@@ -1955,6 +1955,24 @@ test("clinic-fit discovery carries both clinic shapes into the canonical pilot j
   }
 });
 
+test("workflow guide explains the first workflow within a phone viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/workflows/", { waitUntil: "networkidle" });
+  const heading = page.getByRole("heading", { level: 1 });
+  expect(await heading.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(
+    /Inter/,
+  );
+  await expect(page.getByTestId("workflow-section-select")).toHaveValue("run-the-day");
+  await expect(
+    page.getByRole("heading", {
+      name: "Move patients from arrival to checkout without losing the handoff.",
+    }),
+  ).toBeInViewport();
+  await expect(
+    page.getByText("The current standalone path is a guided pilot", { exact: false }),
+  ).toBeInViewport();
+});
+
 test("workflow deep links keep the section heading below the sticky navigation", async ({
   page,
 }) => {
