@@ -117,8 +117,8 @@ export default function MobileWorkflowCatalog() {
     activeIndex < productCapabilities.length - 1 ? productCapabilities[activeIndex + 1] : undefined;
 
   return (
-    <div className="xl:hidden" data-testid="mobile-workflow-catalog">
-      <div className="sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md">
+    <div className="workflow-compact-catalog xl:hidden" data-testid="mobile-workflow-catalog">
+      <div className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md">
         <nav
           aria-label="Workflow sections"
           className="mx-auto flex w-full max-w-[1200px] items-center gap-2 px-4 py-2 md:px-10"
@@ -178,6 +178,20 @@ export default function MobileWorkflowCatalog() {
             Explore the clinic workflows
           </h2>
 
+          <nav
+            aria-label="Workflow shortcuts"
+            className="workflow-static-only mb-4 rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-surface-raised)] px-4 py-2"
+          >
+            <ul className="flex flex-wrap gap-x-5">
+              {productCapabilities.map((workflow) => (
+                <li key={workflow.slug}>
+                  <a href={`#${workflow.slug}`} className="home-text-link">
+                    {workflow.eyebrow}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <ol className="grid gap-3">
             {productCapabilities.map((workflow, index) => {
               const isActive = active === workflow.slug;
@@ -189,6 +203,7 @@ export default function MobileWorkflowCatalog() {
                 <li
                   key={workflow.slug}
                   id={workflow.slug}
+                  tabIndex={-1}
                   className={`scroll-mt-36 overflow-hidden rounded-[var(--radius-xl)] border bg-[var(--color-surface-raised)] transition-[border-color,box-shadow] ${
                     isActive
                       ? "border-[var(--color-tide)] shadow-[var(--shadow-2)]"
@@ -198,7 +213,7 @@ export default function MobileWorkflowCatalog() {
                   {workflow.legacySlugs.map((legacySlug) => (
                     <span key={legacySlug} id={legacySlug} aria-hidden />
                   ))}
-                  <h3>
+                  <h3 className="workflow-script-only">
                     <button
                       id={buttonId}
                       type="button"
@@ -232,7 +247,7 @@ export default function MobileWorkflowCatalog() {
                     id={panelId}
                     aria-labelledby={buttonId}
                     hidden={!isActive}
-                    className="border-t border-[var(--color-border)] px-4 pb-6 pt-5"
+                    className="workflow-script-only border-t border-[var(--color-border)] px-4 pb-6 pt-5"
                   >
                     {isActive && (
                       <>
@@ -296,6 +311,30 @@ export default function MobileWorkflowCatalog() {
                       </>
                     )}
                   </section>
+                  <div className="workflow-static-only px-4 py-5 md:px-6">
+                    <p className="text-xs font-medium text-[var(--color-tide-deep)]">
+                      {capabilityAvailabilityLabels[workflow.availability]}
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold text-[var(--color-text)]">
+                      {workflow.eyebrow}
+                    </h3>
+                    <p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
+                      {workflow.summary}
+                    </p>
+                    <p className="mt-3 max-w-[72ch] border-t border-[var(--color-line)] pt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                      <span className="mr-1 font-semibold text-[var(--color-text)]">
+                        {workflowsPageContent.boundaryLabel}:
+                      </span>
+                      {workflow.boundary}
+                    </p>
+                    <a
+                      href={`/book-a-demo?focus=${workflow.slug}`}
+                      className="home-text-link mt-2"
+                      aria-label={`Walk through this area: ${workflow.eyebrow}`}
+                    >
+                      Walk through this area
+                    </a>
+                  </div>
                 </li>
               );
             })}
