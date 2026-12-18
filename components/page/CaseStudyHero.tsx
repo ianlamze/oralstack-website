@@ -3,14 +3,15 @@ import type { CaseStudy } from "@/content/case-studies/types";
 
 type CaseStudyHeroProps = {
   study: CaseStudy;
+  evidenceLinks?: ReadonlyArray<{ href: string; label: string }>;
 };
 
-export default function CaseStudyHero({ study }: CaseStudyHeroProps) {
+export default function CaseStudyHero({ study, evidenceLinks }: CaseStudyHeroProps) {
   const { eyebrow, title, outcome, profile } = study;
 
   return (
-    <Section className="pt-16 md:pt-20 pb-16">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
+    <Section className="pt-9 pb-10 md:pt-14 md:pb-14">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             {eyebrow}
@@ -21,6 +22,22 @@ export default function CaseStudyHero({ study }: CaseStudyHeroProps) {
           <p className="mt-6 text-lg md:text-xl text-[var(--color-text-muted)] leading-relaxed max-w-[58ch]">
             {outcome}
           </p>
+          {evidenceLinks && evidenceLinks.length > 0 && (
+            <nav
+              aria-label="Jump to pilot evidence"
+              className="mt-4 border-t border-[var(--color-line)] pt-2"
+            >
+              <ul className="flex flex-wrap gap-x-5">
+                {evidenceLinks.map(({ href, label }) => (
+                  <li key={href}>
+                    <a href={href} className="home-text-link">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
 
         <aside className="lg:border-l lg:border-[var(--color-border)] lg:pl-10 grid gap-5 self-start">
