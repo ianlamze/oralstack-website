@@ -1,133 +1,72 @@
+import { ArrowRight, Maximize2 } from "lucide-react";
 import Image from "next/image";
-import { CalendarDays, CheckCircle2, ShieldCheck } from "lucide-react";
 import Button from "@/components/primitives/Button";
-import MagneticButton from "@/components/primitives/MagneticButton";
 import Section from "@/components/primitives/Section";
-import { HeroItem, HeroStagger } from "@/components/motion/HeroStagger";
+import VisitWorkflowLinks from "@/components/sections/VisitWorkflowLinks";
 
-const proofPoints = [
-  { label: "Standalone setup through a guided pilot", href: "/pricing" },
-  { label: "Optional connections for existing systems", href: "/integrations" },
-  { label: "Tenant-isolated and Singapore-region hosted" },
-];
+const scheduleImage = "/oralstack-app-schedule-anonymised.webp";
 
 export default function Hero() {
   return (
-    <Section className="pb-16 pt-10 md:pb-20 md:pt-10">
-      <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14">
-        <HeroStagger className="min-w-0">
-          <HeroItem>
-            <p className="inline-flex min-h-8 max-w-full items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-surface-raised)] px-3 py-1.5 text-[11px] font-semibold uppercase leading-tight tracking-[var(--tracking-eyebrow)] text-[var(--color-tide-deep)] shadow-[var(--shadow-1)] sm:rounded-full">
-              <span className="flex size-5 items-center justify-center rounded-full bg-[var(--color-canvas-tinted)]">
-                <CalendarDays className="size-3" aria-hidden />
-              </span>
-              <span className="min-w-0">Built in Singapore · Guided clinic setup</span>
-            </p>
-          </HeroItem>
+    <Section aria-labelledby="home-heading" className="pt-6 md:pt-10">
+      <div className="grid items-end gap-3 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-7">
+        <div>
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">Built in Singapore</p>
+          <h1 id="home-heading" className="home-heading mt-2 max-w-[19ch] text-balance">
+            The operating system for dental clinics.
+          </h1>
+        </div>
+        <div>
+          <p className="max-w-[42ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
+            Schedule appointments, chart treatment and manage checkout in one patient workspace.
+            Start with a guided pilot.
+          </p>
+          <Button href="/book-a-demo" withArrow className="mt-3 rounded-full">
+            Request a walkthrough
+          </Button>
+        </div>
+      </div>
 
-          <HeroItem>
-            <h1 className="mt-4 max-w-[15ch] text-balance text-[length:var(--text-display)] leading-[var(--leading-display)] text-[var(--color-ink)]">
-              Run the clinic day from one calm system.
-            </h1>
-          </HeroItem>
-
-          <HeroItem>
-            <p className="mt-5 max-w-[47ch] text-base leading-relaxed text-[var(--color-text-muted)] md:text-lg">
-              Schedule appointments, chart treatment and manage checkout in one patient workspace.
-              Start with guided setup, with optional connections to existing systems.
-            </p>
-          </HeroItem>
-
-          <HeroItem>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <MagneticButton href="/book-a-demo" variant="primary" withArrow>
-                Request a walkthrough
-              </MagneticButton>
-              <Button href="/workflows" variant="ghost">
-                See the clinic workflows
-              </Button>
+      <div className="mt-6 grid min-w-0 items-start gap-5 md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
+        <figure className="min-w-0">
+          <a
+            className="block overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-canvas)]"
+            href={scheduleImage}
+            aria-label="View the full-size Oralstack appointment screen"
+          >
+            <Image
+              src={scheduleImage}
+              alt="Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data"
+              width={1672}
+              height={941}
+              preload
+              sizes="(min-width: 1024px) 64vw, (min-width: 768px) 56vw, 90vw"
+              className="block h-auto w-full"
+            />
+          </a>
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-4 pt-1.5">
+            <div>
+              <p className="text-base font-semibold">Appointments</p>
+              <p className="text-xs text-[var(--color-text-muted)]">Synthetic clinic data</p>
             </div>
-          </HeroItem>
+            <a href={scheduleImage} className="home-text-link">
+              View full screen <Maximize2 className="size-3.5" aria-hidden />
+            </a>
+          </figcaption>
+        </figure>
 
-          <HeroItem>
-            <ul className="mt-6 grid gap-2 text-sm text-[var(--color-text-muted)] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {proofPoints.map((point) => (
-                <li key={point.label} className="flex items-center gap-2">
-                  <CheckCircle2
-                    className="size-4 shrink-0 text-[var(--color-success)]"
-                    aria-hidden
-                  />
-                  {point.href ? (
-                    <a
-                      href={point.href}
-                      className="font-medium text-[var(--color-text)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-tide-deep)]"
-                    >
-                      {point.label}
-                    </a>
-                  ) : (
-                    <span>{point.label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </HeroItem>
-        </HeroStagger>
-
-        <HeroStagger className="min-w-0 w-full lg:justify-self-end">
-          <HeroItem>
-            <figure className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-surface-raised)] p-2 shadow-[var(--shadow-hero)] md:p-3">
-              <div className="flex items-center justify-between gap-4 border-b border-[var(--color-line)] px-2 pb-2 md:px-3 md:pb-3">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <Image
-                    src="/oralstack-mark.svg"
-                    width={34}
-                    height={34}
-                    alt=""
-                    className="size-[34px] shrink-0 rounded-[var(--radius-sm)]"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[var(--color-ink)]">
-                      Oralstack clinic system
-                    </p>
-                    <p className="truncate text-xs text-[var(--color-text-soft)]">
-                      Appointments · Clinic day view
-                    </p>
-                  </div>
-                </div>
-                <span className="hidden items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-success)_30%,transparent)] bg-[var(--color-success-bg)] px-2.5 py-1 text-xs font-medium text-[var(--color-success)] sm:inline-flex">
-                  <ShieldCheck className="size-3.5" aria-hidden />
-                  Anonymised product UI
-                </span>
-              </div>
-
-              <div className="mt-2 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-canvas)] md:mt-3">
-                <Image
-                  src="/oralstack-app-schedule-anonymised.webp"
-                  alt="Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data"
-                  width={1672}
-                  height={941}
-                  priority
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-
-              <figcaption className="flex flex-col gap-1 px-2 pb-1 pt-3 sm:flex-row sm:items-center sm:justify-between md:px-3">
-                <a
-                  href="/oralstack-app-schedule-anonymised.webp"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-tide-deep)] underline underline-offset-4"
-                >
-                  View the full-size interface
-                </a>
-                <span className="text-xs text-[var(--color-text-soft)]">
-                  Synthetic clinic, provider and patient data
-                </span>
-              </figcaption>
-            </figure>
-          </HeroItem>
-        </HeroStagger>
+        <section id="workflow-explorer" aria-labelledby="visit-workflow-heading">
+          <p className="hidden text-xs font-medium text-[var(--color-text-muted)] md:block">
+            From arrival to checkout
+          </p>
+          <h2 id="visit-workflow-heading" className="home-section-heading">
+            Follow a visit
+          </h2>
+          <VisitWorkflowLinks />
+          <a href="/workflows" className="home-text-link mt-1">
+            See all seven workflows <ArrowRight className="size-4" aria-hidden />
+          </a>
+        </section>
       </div>
     </Section>
   );

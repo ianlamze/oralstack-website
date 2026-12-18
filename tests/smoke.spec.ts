@@ -260,58 +260,20 @@ test("demo form validates required fields before submitting", async ({ page }) =
   expect(contactRequests).toBe(0);
 });
 
-test("workflow explorer starts useful and carries the selected area into the demo", async ({
-  page,
-}) => {
+test("homepage workflow keeps checkout context through to the demo", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-
-  const isCompact = (page.viewportSize()?.width ?? 1280) < 1024;
-  const explorerSelect = page.getByLabel("Choose a clinic workflow");
-  const initialChoice = page.getByRole("button", {
-    name: "Queues and calendars split the clinic day",
-  });
-
-  if (isCompact) {
-    await expect(explorerSelect).toBeVisible();
-    await expect(explorerSelect).toHaveValue("run-the-day");
-    await expect(explorerSelect.locator("option")).toHaveCount(7);
-  } else {
-    await expect(initialChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Run appointments, requests and chair gaps",
+  const heading = page.getByRole("heading", { level: 1 });
+  expect(await heading.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(
+    /Inter/,
   );
-  await expect(page.getByText("3 days", { exact: true })).toBeVisible();
-  await expect(page.getByText("85%", { exact: true })).toBeVisible();
-  await expect(page.getByText("120+", { exact: true })).toBeVisible();
-
-  const checkoutChoice = page.getByRole("button", {
-    name: "Checkout handoffs stall at the desk",
-  });
-
-  if (isCompact) {
-    await explorerSelect.selectOption("checkout-money");
-    await expect(explorerSelect).toHaveValue("checkout-money");
-    await expect(page.getByText("3 of 7", { exact: true })).toBeVisible();
-  } else {
-    await checkoutChoice.focus();
-    await page.keyboard.press("Enter");
-    await expect(checkoutChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Stage checkout, estimates, receipts and follow-up",
-  );
-  await expect(page.getByRole("link", { name: "Request a focused walkthrough" })).toHaveAttribute(
-    "href",
-    "/book-a-demo?focus=checkout-money",
-  );
-  await expect(page.getByRole("link", { name: "Compare all seven workflows" })).toHaveAttribute(
-    "href",
-    "/workflows#checkout-money",
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
+  const workflow = page.locator("#workflow-explorer");
+  await workflow.getByRole("link", { name: /Hand off to checkout/ }).click();
+  await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  const checkoutWalkthrough = page.locator('a[href="/book-a-demo?focus=checkout-money"]:visible');
+  await expect(checkoutWalkthrough).toHaveCount(1);
+  await expect(checkoutWalkthrough).toHaveText("Walk through this area");
+  await checkoutWalkthrough.click();
+  await expect(page.getByLabel("Start the walkthrough with")).toHaveValue("checkout-money");
 });
 
 test("focused demo requests keep context and ask for a starting point plus four essentials", async ({
@@ -339,7 +301,7 @@ test("homepage defaults to standalone positioning and exposes three starting pat
 
   const heroHeading = page.getByRole("heading", {
     level: 1,
-    name: "Run the clinic day from one calm system.",
+    name: "The operating system for dental clinics.",
   });
   const hero = heroHeading.locator("xpath=ancestor::section");
   await expect(heroHeading).toBeVisible();
@@ -359,7 +321,7 @@ test("homepage defaults to standalone positioning and exposes three starting pat
     { name: "See the connection path", href: "/switching/#keep-connection" },
   ] as const;
   for (const path of paths) {
-    await expect(startingPaths.getByRole("link", { name: path.name })).toHaveAttribute(
+    await expect(startingPaths.getByRole("link", { name: new RegExp(path.name) })).toHaveAttribute(
       "href",
       path.href,
     );
@@ -2285,7 +2247,7 @@ test("homepage turns named pilot evidence into the released conversion paths", a
   const evidenceBox = await evidence.boundingBox();
   const explorerBox = await explorer.boundingBox();
   const viewport = page.viewportSize();
-  expect(evidenceBox?.y).toBeLessThan(explorerBox?.y ?? Number.POSITIVE_INFINITY);
+  expect(explorerBox?.y).toBeLessThan(evidenceBox?.y ?? Number.POSITIVE_INFINITY);
   expect(evidenceBox?.y).toBeLessThan((viewport?.height ?? 800) * 2);
 
   const walkthroughLinks = page
@@ -2307,14 +2269,10 @@ test("homepage turns named pilot evidence into the released conversion paths", a
 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/?proof=narrow", { waitUntil: "networkidle" });
-  const narrowOverflow = await page.evaluate(() => ({
-    document: document.documentElement.scrollWidth - window.innerWidth,
-    supportingMetrics: Array.from(
-      document.querySelectorAll<HTMLElement>("[data-testid='supporting-metric']"),
-    ).map((metric) => metric.scrollWidth - metric.clientWidth),
-  }));
-  expect(narrowOverflow.document).toBeLessThanOrEqual(0);
-  expect(narrowOverflow.supportingMetrics.every((overflow) => overflow <= 0)).toBe(true);
+  const narrowOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(narrowOverflow).toBeLessThanOrEqual(0);
 
   await pilotProposal.click();
   await expect(page).toHaveURL(/\/contact\/\?intent=pilot#request$/);
@@ -2351,33 +2309,43 @@ test("Plato connection has focused visual regression coverage", async ({ page })
   });
 });
 
-test("workflow explorer has focused visual regression coverage", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-      }
-    `,
+test("homepage visit workflow links expose the three released deep routes", async ({ page }) => {
+  const events: unknown[] = [];
+  await page.route("**/api/event", async (route) => {
+    events.push(route.request().postDataJSON());
+    await route.fulfill({ status: 204 });
   });
-
+  await page.goto("/", { waitUntil: "networkidle" });
   const explorer = page.locator("#workflow-explorer");
+  await expect(explorer.getByRole("heading", { name: "Follow a visit" })).toBeVisible();
+  const steps = [
+    ["Schedule and check in", "run-the-day"],
+    ["Chart and take notes", "patient-care"],
+    ["Hand off to checkout", "checkout-money"],
+  ];
+  for (const [title, slug] of steps) {
+    await expect(explorer.getByRole("link", { name: new RegExp(title) })).toHaveAttribute(
+      "href",
+      `/workflows/#${slug}`,
+    );
+  }
+  await expect(explorer.getByRole("link", { name: "See all seven workflows" })).toHaveAttribute(
+    "href",
+    "/workflows",
+  );
   await expect(explorer).toHaveScreenshot("workflow-explorer-initial.png", {
     animations: "disabled",
   });
-
-  const explorerSelect = page.getByLabel("Choose a clinic workflow");
-  if (await explorerSelect.isVisible()) {
-    await explorerSelect.selectOption("checkout-money");
-  } else {
-    await page.getByRole("button", { name: "Checkout handoffs stall at the desk" }).click();
-  }
-  await expect(explorer).toHaveScreenshot("workflow-explorer-checkout.png", {
-    animations: "disabled",
-  });
+  const checkout = explorer.getByRole("link", { name: /Hand off to checkout/ });
+  await checkout.focus();
+  await expect(checkout).toBeFocused();
+  await checkout.press("Enter");
+  await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  await expect
+    .poll(() => events)
+    .toContainEqual(
+      expect.objectContaining({ event: "wizard_pain_picked", props: { pain: "checkout-money" } }),
+    );
 });
 
 test("mobile workflow selector has focused visual regression coverage", async ({ page }) => {

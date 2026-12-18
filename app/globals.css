@@ -306,3 +306,36 @@ body:has(.deck-mode) {
     break-after: auto;
   }
 }
+
+/* Homepage follows the app's Inter hierarchy without changing other routes. */
+.home-visit {
+  --home-heading-size: clamp(2rem, 4.8vw, 3.5rem);
+  --home-section-heading-size: clamp(1.25rem, 2.7vw, 1.5rem);
+  background: var(--color-surface-raised);
+  font-family: var(--font-home-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.home-visit .home-heading {
+  font-family: inherit;
+  font-size: var(--home-heading-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.home-section-heading {
+  font-size: var(--home-section-heading-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.home-text-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold;
+  color: var(--color-tide-deep);
+}
+
+.home-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
