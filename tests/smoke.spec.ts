@@ -243,6 +243,25 @@ for (const path of EXCLUDED_RELEASE_ROUTES) {
   });
 }
 
+test("first-party demo submit stays disabled until scripts are ready", async ({ page }) => {
+  // Load the normal document with browser scripting enabled but hydration unavailable.
+  await page.route(/\/_next\/static\/.*\.js(?:\?|$)/, (route) => route.abort());
+  await page.goto("/book-a-demo/?focus=checkout-money", { waitUntil: "load" });
+  const form = page.locator("main form");
+  await expect(form).toHaveAttribute("method", "post");
+  await expect(form.getByRole("button", { name: "Send demo request" })).toBeDisabled();
+  const fallback = page.getByRole("main").getByRole("link", { name: "email us", exact: true });
+  await expect(fallback).toHaveAttribute("href", "mailto:hello@oralstack.com");
+  await fallback.focus();
+  await expect(fallback).toBeFocused();
+
+  await page.unrouteAll();
+  await page.reload({ waitUntil: "load" });
+  await expect(form.getByRole("button", { name: "Send demo request" })).toBeEnabled();
+  await expect(fallback).toBeVisible();
+  await expect(form.locator('select[name="focus"]')).toHaveValue("checkout-money");
+});
+
 test("demo form validates required fields before submitting", async ({ page }) => {
   let contactRequests = 0;
   page.on("request", (request) => {
