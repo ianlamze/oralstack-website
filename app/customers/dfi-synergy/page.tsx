@@ -16,16 +16,28 @@ export const metadata: Metadata = {
 
 export default function DfiSynergyCaseStudy() {
   const study = dfiSynergy;
+  const evidenceLinks = [
+    { href: "#pilot-scope", label: "Pilot scope" },
+    { href: "#pilot-results", label: "Results" },
+    ...(study.methodology ? [{ href: "#pilot-methodology", label: "How we measured" }] : []),
+  ];
 
   return (
     <main>
-      <CaseStudyHero study={study} />
+      <CaseStudyHero study={study} evidenceLinks={evidenceLinks} />
 
       <Section className="pb-16 md:pb-20">
-        <aside className="mb-10 grid max-w-[820px] gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
-          <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+        <aside
+          aria-labelledby="pilot-scope"
+          className="mb-10 grid max-w-[820px] gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-5 md:p-6"
+        >
+          <h2
+            id="pilot-scope"
+            tabIndex={-1}
+            className="scroll-mt-28 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]"
+          >
             Deployment shown
-          </p>
+          </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
             This April 2026 evidence comes from a Plato-connected workflow pilot. It shows the
             front-desk and checkout scope described below; it does not show a standalone
@@ -187,7 +199,11 @@ export default function DfiSynergyCaseStudy() {
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             By the numbers
           </p>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight max-w-[36ch]">
+          <h2
+            id="pilot-results"
+            tabIndex={-1}
+            className="scroll-mt-28 text-2xl md:text-3xl font-semibold tracking-tight max-w-[36ch]"
+          >
             What changed in the first month.
           </h2>
         </div>
@@ -197,9 +213,13 @@ export default function DfiSynergyCaseStudy() {
       {study.methodology && (
         <Section className="pb-20 md:pb-24">
           <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-8 max-w-[820px] grid gap-3">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+            <h2
+              id="pilot-methodology"
+              tabIndex={-1}
+              className="scroll-mt-28 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]"
+            >
               How the numbers were measured
-            </p>
+            </h2>
             <p className="text-sm md:text-base text-[var(--color-text-muted)] leading-relaxed">
               {study.methodology}
             </p>

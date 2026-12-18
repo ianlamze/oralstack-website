@@ -1162,6 +1162,37 @@ test("the customer evidence index does not imply a wider customer roster", async
   expect(body).not.toMatch(/Early pilots across APAC|small group of dental clinics|each quarter/i);
 });
 
+test("case study evidence links jump to accessible destinations", async ({ page }) => {
+  const url = "/customers/dfi-synergy/";
+  for (const [label, id, title] of [
+    ["Pilot scope", "pilot-scope", "Deployment shown"],
+    ["Results", "pilot-results", "What changed in the first month."],
+    ["How we measured", "pilot-methodology", "How the numbers were measured"],
+  ]) {
+    await page.goto(url, { waitUntil: "networkidle" });
+    const navigation = page.getByRole("navigation", { name: "Jump to pilot evidence" });
+    const link = navigation.getByRole("link", { name: label, exact: true });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.focus();
+    await expect(link).toBeFocused();
+    await link.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    const heading = page.getByRole("heading", { name: title, exact: true });
+    await expect(heading).toHaveAttribute("id", id);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect(heading).toBeFocused();
+    await expect
+      .poll(async () => {
+        const [destination, header] = await Promise.all([
+          heading.boundingBox(),
+          page.locator("header").first().boundingBox(),
+        ]);
+        return (destination?.y ?? 0) >= (header?.height ?? 0);
+      })
+      .toBe(true);
+  }
+});
+
 test("DFI evidence carries qualified context into demo and pilot requests", async ({ page }) => {
   await page.goto("/customers/dfi-synergy/", { waitUntil: "networkidle" });
 
