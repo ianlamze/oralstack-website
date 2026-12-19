@@ -94,7 +94,7 @@ function isIntent(s: string): s is Intent {
  * roving tabindex, arrow-key + Home/End navigation.
  */
 export default function ContactTabs() {
-  const [active, setActive] = useState<Intent>("question");
+  const [active, setActive] = useState<Intent | null>(null);
   const [mountedTabs, setMountedTabs] = useState<ReadonlySet<Intent>>(
     () => new Set<Intent>(["question"]),
   );
@@ -166,6 +166,18 @@ export default function ContactTabs() {
     const nextTab = TABS[nextIdx];
     handleSelect(nextTab.id);
     document.getElementById(`contact-tab-${nextTab.id}`)?.focus();
+  }
+
+  if (active === null) {
+    return (
+      <p
+        data-testid="contact-request-fallback"
+        className="max-w-[62ch] text-sm text-[var(--color-text-muted)]"
+      >
+        If the form doesn&apos;t load, use the email link above. For a status check, use
+        &quot;Current deployment confirmation&quot; as the subject.
+      </p>
+    );
   }
 
   return (
