@@ -418,6 +418,48 @@ body:has(.deck-mode) {
   }
 }
 
+/* Keep the step label and disclosure control from squeezing the pre-pilot copy. */
+.about-engagement-step {
+  container: about-engagement / inline-size;
+}
+
+@media (width <= 22.5rem) {
+  .about-engagement-model {
+    padding-inline: 0.75rem;
+  }
+
+  .about-engagement-responsibilities dt {
+    letter-spacing: var(--tracking-wide);
+  }
+}
+
+@media (min-width: 40rem) {
+  .about-engagement-responsibilities {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75em), 1fr));
+  }
+}
+
+@container about-engagement (width < 17em) {
+  .about-engagement-summary,
+  .about-engagement-responsibilities {
+    padding-inline: clamp(0.5rem, 4cqi, 1.25rem);
+  }
+
+  .about-engagement-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .about-engagement-caret {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .about-engagement-responsibilities {
+    margin-inline-start: 0;
+  }
+}
+
 /* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
 .home-clinic-stage {
   display: grid;
