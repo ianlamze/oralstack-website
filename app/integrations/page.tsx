@@ -287,7 +287,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
           aria-hidden
         />
       </summary>
-      <div className="border-t border-[var(--color-border)] px-5 pb-5 pt-4">
+      <div className="integration-evidence-region border-t border-[var(--color-border)] px-5 pb-5 pt-4">
         <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
           {category.description}
         </p>
@@ -295,7 +295,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
           {category.items.map((item) => (
             <li
               key={item.name}
-              className="grid gap-3 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"
+              className="integration-evidence-row grid gap-3 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] p-4"
             >
               <div>
                 <p className="text-sm font-semibold text-[var(--color-text)]">{item.name}</p>

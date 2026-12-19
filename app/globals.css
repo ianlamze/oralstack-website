@@ -383,6 +383,41 @@ body:has(.deck-mode) {
   font-weight: var(--font-weight-semibold);
 }
 
+/* Evidence columns reflow before action text or rollout badges starve the copy.
+   em queries inherit the body text scale, so they also respond to larger type. */
+.status-evidence-region {
+  container: status-evidence / inline-size;
+}
+
+.integration-evidence-region {
+  container: integration-evidence / inline-size;
+}
+
+@media (min-width: 48rem) {
+  @container status-evidence (min-width: 40em) {
+    .status-evidence-card {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .status-evidence-action {
+      justify-items: end;
+      justify-self: end;
+      max-width: 32ch;
+      text-align: right;
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  @container integration-evidence (min-width: 16em) {
+    .integration-evidence-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+  }
+}
+
 /* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
 .home-clinic-stage {
   display: grid;
