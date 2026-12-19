@@ -8,7 +8,7 @@ const scheduleImage = "/oralstack-app-schedule-anonymised.webp";
 
 export default function Hero() {
   return (
-    <Section aria-labelledby="home-heading" className="pt-10 pb-5 sm:pt-14 lg:pt-20">
+    <Section aria-labelledby="home-heading" className="pt-8 pb-8 sm:pt-12 lg:pt-16">
       <div className="home-clinic-stage">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[var(--color-text-muted)]">
@@ -67,7 +67,7 @@ export default function Hero() {
       <section
         id="workflow-explorer"
         aria-labelledby="visit-workflow-heading"
-        className="home-clinic-steps mt-8 border-t border-[var(--color-line)] pt-5 lg:mt-12"
+        className="home-clinic-steps mt-9 border-t border-[var(--color-line)] pt-6 sm:mt-10 lg:mt-12"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <h2 id="visit-workflow-heading" className="home-section-heading">
