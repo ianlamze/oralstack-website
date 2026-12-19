@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Circle, Clock, RotateCcw } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -92,8 +93,8 @@ const capabilities: Capability[] = [
 
 export default function StatusPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Status" title="Capability and connection snapshot." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader variant="guide" eyebrow="Status" title="Capability and connection snapshot." />
 
       <Section className="pb-10">
         <div
@@ -225,7 +226,7 @@ export default function StatusPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 

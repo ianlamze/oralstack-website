@@ -13,6 +13,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import {
   integrationCategories,
@@ -41,8 +42,12 @@ const iconMap: Record<IntegrationIcon, React.ComponentType<{ className?: string 
 
 export default function IntegrationsPage() {
   return (
-    <main className="wrap-anywhere">
-      <PageHeader eyebrow={integrationsPageContent.eyebrow} title={integrationsPageContent.title} />
+    <SiteGuideMain className="site-guide-secondary wrap-anywhere">
+      <PageHeader
+        variant="guide"
+        eyebrow={integrationsPageContent.eyebrow}
+        title={integrationsPageContent.title}
+      />
 
       <Section className="pb-14 md:pb-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-start lg:gap-14">
@@ -243,7 +248,7 @@ export default function IntegrationsPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 

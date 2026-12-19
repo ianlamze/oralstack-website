@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import Reason from "@/components/ui/Reason";
 import Bullet from "@/components/ui/Bullet";
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
 
 export default function ForMultiClinicPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         eyebrow="For clinic groups"
         title="One operating view across authorized clinics."
-        variant="display"
+        variant="guide"
       />
 
       <Section className="pb-16">
@@ -203,6 +204,6 @@ export default function ForMultiClinicPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

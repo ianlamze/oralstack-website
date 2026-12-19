@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -16,29 +17,12 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main>
-      <Section className="pt-20 pb-32 md:pt-28 md:pb-48">
-        <div className="max-w-[560px] grid gap-7">
-          <svg width="56" height="56" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path
-              d="M16 4.5 C20.6 4.5 23.5 7 23.5 11.2 L23.5 14.2 C23.5 16.1 22 17.2 19.8 17.2 L12.2 17.2 C10 17.2 8.5 16.1 8.5 14.2 L8.5 11.2 C8.5 7 11.4 4.5 16 4.5 Z"
-              fill="var(--color-ink)"
-            />
-            <path
-              d="M11.4 17.6 L11.4 22.5 C11.4 25.2 12.6 26.6 14.2 26.2 C15 26 15.2 24.4 15.2 22.4 L15.2 17.6 Z"
-              fill="var(--color-tide)"
-            />
-            <path
-              d="M16.8 17.6 L16.8 25.4 C16.8 27.7 18.6 28.4 20.4 27.6 C22.4 26.7 22.4 23.4 21.7 19.6 L21.4 17.6 Z"
-              fill="var(--color-ink)"
-            />
-          </svg>
+    <SiteGuideMain className="site-guide-secondary">
+      <Section className="pb-24 pt-11 md:pb-32 md:pt-16">
+        <div className="grid max-w-[620px] gap-6">
+          <p className="text-sm font-medium text-[var(--color-text-muted)]">404 · Page not found</p>
 
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
-            404 · Page not found
-          </p>
-
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
+          <h1 className="workflow-guide-heading text-balance wrap-anywhere">
             We couldn&apos;t find that page.
           </h1>
 
@@ -53,13 +37,10 @@ export default function NotFound() {
             and we&apos;ll point you in the right direction.
           </p>
 
-          <ul className="grid gap-2 mt-2">
+          <ul className="mt-2 grid border-t border-[var(--color-line)]">
             {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="inline-flex items-center gap-2 text-base font-medium text-[var(--color-text)] hover:text-[var(--color-tide-deep)] transition-colors"
-                >
+              <li key={l.href} className="border-b border-[var(--color-line)]">
+                <a href={l.href} className="home-text-link">
                   <span>{l.label}</span>
                   <span aria-hidden="true" className="text-[var(--color-text-soft)]">
                     →
@@ -70,6 +51,6 @@ export default function NotFound() {
           </ul>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

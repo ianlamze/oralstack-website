@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Accessibility, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
 import PublicEmailLink from "@/components/primitives/PublicEmailLink";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -34,8 +35,8 @@ const knownGaps = [
 
 export default function AccessibilityPage() {
   return (
-    <main className="wrap-anywhere">
-      <PageHeader eyebrow="Trust" title="Accessibility statement." />
+    <SiteGuideMain className="site-guide-secondary wrap-anywhere">
+      <PageHeader variant="guide" eyebrow="Trust" title="Accessibility statement." />
 
       <Section className="pb-10">
         <p className="max-w-[68ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -165,6 +166,6 @@ export default function AccessibilityPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

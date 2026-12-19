@@ -366,6 +366,17 @@ body:has(.deck-mode) {
   overflow-wrap: anywhere;
 }
 
+/* Let long legal links and clinic names wrap when users enlarge text. */
+.site-guide-secondary {
+  overflow-wrap: anywhere;
+}
+
+/* Use the same heading face on secondary pages while keeping their local scales. */
+.site-guide-secondary :is(h2, h3, h4) {
+  font-family: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+
 /* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
 .home-clinic-stage {
   display: grid;

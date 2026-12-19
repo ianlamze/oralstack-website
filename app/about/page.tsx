@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -78,11 +79,11 @@ const secondaryActionClass =
 
 export default function AboutPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         eyebrow="About Oralstack"
         title="Built around what dental clinics actually run."
-        variant="display"
+        variant="guide"
       />
 
       <Section className="pb-16 md:pb-20">
@@ -234,6 +235,6 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

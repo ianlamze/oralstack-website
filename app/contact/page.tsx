@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Calendar, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import ContactTabs from "@/components/forms/ContactTabs";
 import { contactChannels, mailtoLink, whatsappLink } from "@/content/contact";
@@ -52,8 +53,12 @@ const quickTouchCards: {
 
 export default function ContactPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Contact" title="Talk to a Singapore dental ops engineer." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader
+        variant="guide"
+        eyebrow="Contact"
+        title="Talk to a Singapore dental ops engineer."
+      />
 
       <Section className="pb-12">
         <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -144,7 +149,7 @@ export default function ContactPage() {
           <ContactTabs />
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
