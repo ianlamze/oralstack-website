@@ -47,9 +47,12 @@ test("a delayed contact form opens directly on the requested intent and keeps em
     });
     const request = page.locator("#request");
     const email = request.getByRole("link", { name: "email us about your request" });
+    await expect(request.getByTestId("contact-request-fallback")).toBeVisible();
+    // Give the browser time to finish scrolling to the #request fragment before
+    // simulating the user's focus, so native anchor handling cannot race the test.
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
     await email.focus();
     await expect(email).toBeFocused();
-    await expect(request.getByTestId("contact-request-fallback")).toBeVisible();
     release();
     await expect(
       request.getByRole("tab", { name: "Security review", selected: true }),
