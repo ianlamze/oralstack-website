@@ -6,14 +6,14 @@ const sameDayBilling = dfiSynergy.stats[3];
 
 export default function CustomerEvidence() {
   return (
-    <Section className="py-6 md:py-9" aria-label="Pilot evidence and pricing">
-      <div className="grid gap-3 md:grid-cols-2 md:gap-5">
+    <Section className="pt-3 pb-7 md:pt-4 md:pb-10" aria-label="Pilot evidence and pricing">
+      <div className="home-clinic-proof grid items-start gap-5 border-t border-[var(--color-line)] pt-6 lg:gap-12">
         <article
           id="customer-evidence"
           aria-labelledby="customer-evidence-heading"
-          className="rounded-[var(--radius-xl)] bg-[var(--color-canvas)] p-5 md:p-6"
+          className="min-w-0"
         >
-          <p className="text-xs font-medium text-[var(--color-text-muted)]">
+          <p className="text-xs font-semibold text-[var(--color-text-muted)]">
             Historical connected-pilot evidence · April 2026
           </p>
           <h2 id="customer-evidence-heading" className="home-section-heading mt-2">
@@ -36,8 +36,8 @@ export default function CustomerEvidence() {
             Read the pilot and measurement notes <ArrowRight className="size-4" aria-hidden />
           </a>
         </article>
-        <article className="rounded-[var(--radius-xl)] bg-[var(--color-canvas)] p-5 md:p-6">
-          <h2 className="text-xs font-medium text-[var(--color-text-muted)]">
+        <article className="home-clinic-pricing min-w-0 border-t border-[var(--color-line)] pt-4">
+          <h2 className="text-xs font-semibold text-[var(--color-text-muted)]">
             Guided clinic pilot
           </h2>
           <p className="mt-2 text-sm">

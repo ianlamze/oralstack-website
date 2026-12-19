@@ -172,12 +172,15 @@ for (const path of PRIVACY_ROUTES) {
     expect(body).not.toMatch(FORBIDDEN_PERSONAL_DATA);
 
     if (path === "/") {
-      await expect(
-        page.getByAltText(
-          "Close-up of the Oralstack appointment grid with sample providers, visits and check-in controls",
-        ),
-      ).toHaveAttribute("src", /oralstack-app-appointments-detail\.webp$/);
-      await expect(page.locator("main figure")).toContainText("Synthetic clinic data");
+      const figure = page.locator("main figure");
+      const screenshot = figure.getByRole("img", {
+        name: /synthetic patients and check-in controls/,
+      });
+      await expect(screenshot).toHaveAttribute("src", /oralstack-app-appointments-detail\.webp$/);
+      await expect
+        .poll(() => screenshot.evaluate((img: HTMLImageElement) => img.currentSrc))
+        .toMatch(/clinic-day-check-in-(close|wide)\.webp$/);
+      await expect(figure).toContainText("Synthetic clinic data");
     }
   });
 }

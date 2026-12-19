@@ -12,6 +12,10 @@ Scope: [oralstack.com](https://oralstack.com/) and this static marketing reposit
 - Screenshots and product illustrations must answer a real question. Label synthetic data and preserve the distinction between a connected pilot, an illustration, a configured product capability, and current availability. Keep a fully readable alternative to a magnified image.
 - Prefer a visible focus indicator, 44 CSS px targets for primary and adjacent controls, and concise labels that match what users see. Check keyboard, reduced motion, 200% text, and meaningful navigation without scripts where the underlying information is static.
 
+## Clinic day homepage and masthead
+
+Use [Linear](https://linear.app/) for focused product framing and [Stripe Singapore](https://stripe.com/en-sg) for placing qualified evidence near the offer. Do not copy their branding, assets, or marketing claims. Begin with the guided standalone pilot and one filled walkthrough action. The same destination in the masthead is a text link. Show a readable check-in detail with synthetic clinic data and retain the original full image. Follow it with the three linked handoffs, the dated DFI connected-pilot scope, and the clinic starting paths. No tinted highlight panels or nested card frames. Use the shared Inter guide and global type scale.
+
 ## Audit inventory, 19 Dec 2026
 
 Review notes below are scoped to the current public source and listed paths. The site has not completed an Astra audit. Do not turn a proposed improvement into a reported defect or a shipment claim without evidence.
