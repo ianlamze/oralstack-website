@@ -31,3 +31,26 @@ export function workflowChangeBehavior(event?: Event): ScrollBehavior {
 
   return "auto";
 }
+
+// Do not hide a focused native control. Fragment targets still enhance, with
+// focus kept on the corresponding section. Recheck on
+// the next frame so the browser has assigned focus after focusout.
+export function whenWorkflowFallbackIsIdle(onReady: () => void) {
+  let frame = 0;
+  const stopWaiting = () => {
+    window.cancelAnimationFrame(frame);
+    document.removeEventListener("focusout", afterFocusMoves);
+  };
+  const checkFocus = () => {
+    if (document.activeElement?.closest(".workflow-static-only")) return;
+    stopWaiting();
+    onReady();
+  };
+  const afterFocusMoves = () => {
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(checkFocus);
+  };
+  document.addEventListener("focusout", afterFocusMoves);
+  checkFocus();
+  return stopWaiting;
+}

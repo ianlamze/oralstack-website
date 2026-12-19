@@ -17,6 +17,7 @@ import {
   publishWorkflowChange,
   WORKFLOW_CHANGE_EVENT,
   WORKFLOW_DESKTOP_MEDIA_QUERY,
+  whenWorkflowFallbackIsIdle,
   workflowChangeBehavior,
 } from "@/components/page/workflow-navigation-state";
 
@@ -60,6 +61,7 @@ function syncCompactIndex(root: HTMLDivElement, index: HTMLDivElement, header: E
 export default function MobileWorkflowCatalog() {
   const catalog = useRef<HTMLDivElement>(null);
   const stickyIndex = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
   const [active, setActive] = useState(productCapabilities[0].slug);
   const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
   const activeIndex = Math.max(
@@ -83,8 +85,10 @@ export default function MobileWorkflowCatalog() {
 
   useEffect(() => {
     const desktopMedia = window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY);
+    let enhanced = false;
 
     const openHashWorkflow = (event?: Event) => {
+      if (!enhanced) return;
       const workflow = workflowFromHash();
       if (!workflow) return;
 
@@ -101,12 +105,17 @@ export default function MobileWorkflowCatalog() {
       if (!event.matches) openHashWorkflow();
     };
 
-    openHashWorkflow();
+    const stopWaiting = whenWorkflowFallbackIsIdle(() => {
+      enhanced = true;
+      setReady(true);
+      openHashWorkflow();
+    });
     window.addEventListener("hashchange", openHashWorkflow);
     window.addEventListener("popstate", openHashWorkflow);
     window.addEventListener(WORKFLOW_CHANGE_EVENT, openHashWorkflow);
     desktopMedia.addEventListener("change", syncOnMobile);
     return () => {
+      stopWaiting();
       window.removeEventListener("hashchange", openHashWorkflow);
       window.removeEventListener("popstate", openHashWorkflow);
       window.removeEventListener(WORKFLOW_CHANGE_EVENT, openHashWorkflow);
@@ -145,14 +154,32 @@ export default function MobileWorkflowCatalog() {
   return (
     <div
       ref={catalog}
-      className="workflow-compact-catalog [overflow-anchor:none] xl:hidden"
+      data-workflow-mobile-ready={ready || undefined}
+      className="workflow-compact-catalog [overflow-anchor:none]"
       data-testid="mobile-workflow-catalog"
     >
       <div
         ref={stickyIndex}
-        className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] backdrop-blur-md"
+        className="sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] backdrop-blur-md"
       >
-        <div className="workflow-selector-container text-sm">
+        <nav
+          aria-label="Workflow shortcuts"
+          className="workflow-static-only workflow-fallback-links mx-auto max-w-[1200px] overflow-x-auto px-4 md:px-10"
+        >
+          <ul className="flex min-h-[3.25rem] w-max items-center gap-2">
+            {productCapabilities.map((workflow) => (
+              <li key={workflow.slug}>
+                <a
+                  href={`#${workflow.slug}`}
+                  className="home-text-link rounded-[var(--radius-md)] px-3"
+                >
+                  {workflow.eyebrow}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="workflow-script-only workflow-selector-container text-sm">
           <nav
             aria-label="Workflow sections"
             className="workflow-selector-nav mx-auto flex w-full max-w-[1200px] items-center gap-2 px-4 py-2 md:px-10"
@@ -213,20 +240,6 @@ export default function MobileWorkflowCatalog() {
             Explore the clinic workflows
           </h2>
 
-          <nav
-            aria-label="Workflow shortcuts"
-            className="workflow-static-only mb-4 rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-surface-raised)] px-4 py-2"
-          >
-            <ul className="flex flex-wrap gap-x-5">
-              {productCapabilities.map((workflow) => (
-                <li key={workflow.slug}>
-                  <a href={`#${workflow.slug}`} className="home-text-link">
-                    {workflow.eyebrow}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <ol className="grid gap-3">
             {productCapabilities.map((workflow, index) => {
               const isActive = active === workflow.slug;

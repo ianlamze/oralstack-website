@@ -498,28 +498,53 @@ body:has(.deck-mode) {
   scroll-behavior: auto;
 }
 
-/* Static workflow entry points use the same hashes as the enhanced selector. */
-.workflow-static-only {
+/* Start with real links and readable summaries, even when scripts are enabled
+   but the workflow controls have not attached. Enhance only once both
+   responsive catalogues are ready. */
+/* Keep the native index in the same 60px slot as the enhanced picker.
+   A visible scrollbar and native focus scrolling expose the remaining links. */
+.workflow-fallback-links {
+  block-size: 3.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-soft) transparent;
+  scroll-padding-inline: 1rem;
+}
+
+.workflow-guide .workflow-script-only {
   display: none;
 }
 
-@media (scripting: none) {
-  .workflow-compact-catalog,
+.workflow-compact-catalog li > span[id] {
+  display: block;
+  scroll-margin-top: 9rem;
+}
+
+.workflow-compact-catalog li[id]:focus-visible {
+  outline: 2px solid var(--color-tide-deep);
+  outline-offset: 2px;
+}
+
+.workflow-guide:has([data-workflow-mobile-ready]):has([data-workflow-desktop-ready]) {
   .workflow-static-only {
+    display: none;
+  }
+
+  .workflow-compact-catalog .workflow-script-only:not([hidden]) {
     display: block;
   }
 
   .workflow-compact-catalog li > span[id] {
-    display: block;
-    scroll-margin-top: 9rem;
+    display: inline;
+    scroll-margin-top: 0;
   }
 
-  .workflow-compact-catalog li[id]:focus-visible {
-    outline: 2px solid var(--color-tide-deep);
-    outline-offset: 2px;
-  }
+  @media (width >= 80rem) {
+    .workflow-compact-catalog {
+      display: none;
+    }
 
-  .workflow-script-only {
-    display: none;
+    .workflow-desktop-catalog {
+      display: block;
+    }
   }
 }
