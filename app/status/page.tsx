@@ -196,30 +196,32 @@ export default function StatusPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="grid max-w-[920px] gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:px-12 md:py-12">
+        <div className="grid max-w-[920px] grid-cols-[minmax(0,1fr)] gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:px-12 md:py-12">
           <span
             aria-hidden
             className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]"
           >
             <RotateCcw className="size-5" />
           </span>
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
-              Need a current deployment check?
-            </h2>
-            <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
-              Ask for live confirmation before relying on this dated snapshot for procurement,
-              rollout, or incident decisions. We will identify which evidence is current and which
-              controls still require configuration.
-            </p>
-          </div>
-          <div className="md:justify-self-end">
-            <a
-              href="/contact/?intent=security&source=status&request=deployment-status#request"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-ink)]"
-            >
-              Request confirmation →
-            </a>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-4">
+            <div className="min-w-0 flex-[1_0_min(100%,26ch)] [overflow-wrap:anywhere]">
+              <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+                Need a current deployment check?
+              </h2>
+              <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
+                Ask for live confirmation before relying on this dated snapshot for procurement,
+                rollout, or incident decisions. We will identify which evidence is current and which
+                controls still require configuration.
+              </p>
+            </div>
+            <div className="md:ml-auto">
+              <a
+                href="/contact/?intent=security&source=status&request=deployment-status#request"
+                className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-text)] transition-colors [overflow-wrap:anywhere] hover:border-[var(--color-ink)]"
+              >
+                Request confirmation →
+              </a>
+            </div>
           </div>
         </div>
       </Section>
@@ -272,7 +274,7 @@ function StatusPill({ status }: { status: CapabilityStatus }) {
   const tone = map[status];
   return (
     <span
-      className={`col-start-2 inline-flex w-fit items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
+      className={`col-start-2 inline-flex w-fit min-w-0 max-w-full items-center [overflow-wrap:anywhere] rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
     >
       {tone.label}
     </span>
