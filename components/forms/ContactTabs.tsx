@@ -4,6 +4,7 @@ import {
   useEffect,
   useLayoutEffect,
   useCallback,
+  useRef,
   useState,
   type ComponentType,
   type KeyboardEvent,
@@ -94,6 +95,8 @@ function isIntent(s: string): s is Intent {
  * roving tabindex, arrow-key + Home/End navigation.
  */
 export default function ContactTabs() {
+  const tabs = useRef<HTMLDivElement>(null);
+  const historyFocus = useRef<{ from: Element; to: Intent } | null>(null);
   const [active, setActive] = useState<Intent | null>(null);
   const [mountedTabs, setMountedTabs] = useState<ReadonlySet<Intent>>(
     () => new Set<Intent>(["question"]),
@@ -103,7 +106,7 @@ export default function ContactTabs() {
   const [defaultStartMode, setDefaultStartMode] = useState<string | undefined>();
   const [defaultSecurityRequest, setDefaultSecurityRequest] = useState<string | undefined>();
 
-  const syncFromLocation = useCallback(() => {
+  const syncFromLocation = useCallback((restoreFocus = false) => {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash.replace(/^#/, "");
     const requested = params.get("intent");
@@ -119,6 +122,19 @@ export default function ContactTabs() {
     setDefaultSecurityRequest(requestedSecurityReview);
     const initialTab =
       requested && isIntent(requested) ? requested : hash && isIntent(hash) ? hash : "question";
+    if (restoreFocus) {
+      const focused = document.activeElement;
+      const owner = focused?.closest('[role="tab"], [role="tabpanel"]');
+      if (
+        focused &&
+        owner &&
+        tabs.current?.contains(owner) &&
+        owner.id !== `contact-tab-${initialTab}` &&
+        owner.id !== `contact-panel-${initialTab}`
+      ) {
+        historyFocus.current = { from: focused, to: initialTab };
+      }
+    }
     setActive(initialTab);
     setMountedTabs((current) => {
       if (current.has(initialTab)) return current;
@@ -130,12 +146,28 @@ export default function ContactTabs() {
     syncFromLocation();
   }, [syncFromLocation]);
 
+  useLayoutEffect(() => {
+    const pending = historyFocus.current;
+    historyFocus.current = null;
+    if (!pending || pending.to !== active) return;
+    // History can reset focus after popstate, even when the tab has already committed.
+    const frame = window.requestAnimationFrame(() => {
+      const focused = document.activeElement;
+      // Do not take focus from something the visitor chose in the meantime.
+      if (focused === pending.from || focused === document.body) {
+        tabs.current?.querySelector<HTMLButtonElement>(`#contact-tab-${active}`)?.focus();
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [active]);
+
   useEffect(() => {
-    window.addEventListener("popstate", syncFromLocation);
-    window.addEventListener("hashchange", syncFromLocation);
+    const syncHistory = () => syncFromLocation(true);
+    window.addEventListener("popstate", syncHistory);
+    window.addEventListener("hashchange", syncHistory);
     return () => {
-      window.removeEventListener("popstate", syncFromLocation);
-      window.removeEventListener("hashchange", syncFromLocation);
+      window.removeEventListener("popstate", syncHistory);
+      window.removeEventListener("hashchange", syncHistory);
     };
   }, [syncFromLocation]);
 
@@ -185,6 +217,7 @@ export default function ContactTabs() {
         </p>
       )}
       <div
+        ref={tabs}
         inert={active === null}
         className={
           active === null ? "invisible grid gap-8 [@media(scripting:none)]:hidden" : "grid gap-8"
