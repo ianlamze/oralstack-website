@@ -41,7 +41,7 @@ const iconMap: Record<IntegrationIcon, React.ComponentType<{ className?: string 
 
 export default function IntegrationsPage() {
   return (
-    <main>
+    <main className="wrap-anywhere">
       <PageHeader eyebrow={integrationsPageContent.eyebrow} title={integrationsPageContent.title} />
 
       <Section className="pb-14 md:pb-16">
@@ -152,8 +152,8 @@ export default function IntegrationsPage() {
               ))}
             </ol>
 
-            <div className="mt-6 grid gap-6 rounded-[var(--radius-lg)] bg-[var(--color-ink)] p-6 text-[var(--color-canvas)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
-              <div>
+            <div className="mt-6 grid gap-6 rounded-[var(--radius-lg)] bg-[var(--color-ink)] p-6 text-[var(--color-canvas)] md:flex md:flex-wrap md:items-end md:p-8">
+              <div className="min-w-0 md:flex-[1_0_min(100%,22ch)]">
                 <p className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-sea)]">
                   Before a clinic goes live
                 </p>
@@ -175,7 +175,7 @@ export default function IntegrationsPage() {
               </div>
               <a
                 href="/contact/?intent=migration&source=integrations#request"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-canvas)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sea)]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-canvas)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sea)] md:ml-auto"
               >
                 Request a connection assessment
                 <ArrowRight className="size-4" aria-hidden />
@@ -186,7 +186,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <Section className="pb-8">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="grid gap-4 md:grid-cols-[minmax(min(100%,24ch),1fr)_minmax(0,auto)] md:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
               Other connections
@@ -264,7 +264,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
 
   return (
     <details className="group site-card open:shadow-[var(--shadow-1)]">
-      <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-[clamp(0.25rem,calc(1.75rem_-_0.75rem_*_var(--site-type-scale)),1rem)] px-[clamp(0.75rem,calc(1.75rem_-_0.5rem_*_var(--site-type-scale)),1.25rem)] py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
         <span
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-tide-deep)]"
           aria-hidden
@@ -332,12 +332,12 @@ function LegendDot({ status }: { status: IntegrationAvailability }) {
     "Not enabled": "bg-[var(--color-border-strong)]",
   };
   const cls = tones[status];
-  return <span aria-hidden className={`inline-block size-2 rounded-full ${cls}`} />;
+  return <span aria-hidden className={`inline-block size-2 shrink-0 rounded-full ${cls}`} />;
 }
 
 function LegendItem({ status }: { status: IntegrationAvailability }) {
   return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+    <span className="inline-flex min-w-0 max-w-full items-center gap-2">
       <LegendDot status={status} />
       {status}
     </span>
@@ -364,7 +364,7 @@ function IntegrationStatusPill({
 
   return (
     <span
-      className={`inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
+      className={`inline-flex w-fit max-w-full shrink-0 items-center rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
     >
       {label}
     </span>
