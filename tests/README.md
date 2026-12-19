@@ -38,6 +38,20 @@ The standalone-first release also verifies that:
   answers through keyboard-operable disclosures, and preserves its source and exploratory start
   mode into the walkthrough.
 
+The browser tests also cover these public fallback contracts:
+
+- [Mobile navigation](mobile-navigation.spec.ts) and the
+  [desktop Product link](desktop-navigation.spec.ts) keep their destinations
+  usable without JavaScript and preserve interaction when scripts arrive late.
+- [Contact fallbacks](contact-fallback.spec.ts) cover native email and the
+  transition to the requested form. [Accessibility and Security reporting
+  links](public-report-email.spec.ts) remain usable with scripts off.
+- [Workflow illustrations](workflow-illustration-labels.spec.ts) label sample
+  screens separately from product and pilot availability.
+
+These tests describe expected behavior at the revision under test. A local
+pass does not verify the live hostname, inbox delivery, or clinic app features.
+
 ## What's not covered
 
 - **Successful inbox delivery.** Required-field validation, workflow-to-demo context,
@@ -59,33 +73,12 @@ The standalone-first release also verifies that:
   request; the suite does not reproduce Cloudflare's production runtime or make provider network
   calls.
 
-## Counts
+## Discover the current suite
 
-| | Desktop | Mobile | Total |
-|---|---:|---:|---:|
-| Public route loads (20 routes) | 20 | 20 | **40** |
-| Synthetic-identity checks (3 routes) | 3 | 3 | **6** |
-| Archived-route exclusions (51 routes) | 51 | 51 | **102** |
-| Released-link crawl | 1 | 1 | **2** |
-| Required-field form validation | 1 | 1 | **2** |
-| Journey and interaction checks | 30 | 30 | **60** |
-| Focused component snapshots | 19 | 19 | **38** |
-| Full-page snapshot tests (5 routes) | 5 | 5 | **10** |
-| **Total** | **130** | **130** | **260** |
-
-The complete suite expects 52 baseline PNGs in
-[`__snapshots__/smoke.spec.ts/`](__snapshots__/smoke.spec.ts/). Generate new baselines on Linux so
-the committed images match CI rendering. The security trust actions, status trust actions, and
-security review form account for six desktop/mobile baselines. The standalone-first suite adds four
-new expected baselines—`homepage-starting-paths-{desktop,mobile}.png` and
-`switching-start-paths-{desktop,mobile}.png`—on top of the previous 42; this repository update does
-not generate those PNGs locally. The About accountability update adds
-`about-accountability-{desktop,mobile}.png`; its existing full-page baselines must also be reviewed
-after they are regenerated in the authoritative Linux snapshot workflow. The Changelog release
-record adds `changelog-release-record-{desktop,mobile}.png`; this repository update does not
-generate those PNGs locally. The FAQ evaluation journey adds
-`faq-evaluation-journey-{desktop,mobile}.png`; this repository update does not generate those PNGs
-locally.
+Use `npm run test:smoke -- --list` for the exact test count and project matrix
+at the checked-out revision. [Smoke snapshot baselines](__snapshots__/smoke.spec.ts/)
+are versioned with the tests. Generate snapshots in the Linux workflow and
+review the image diffs before committing them.
 
 ## Viewports
 
@@ -97,8 +90,10 @@ Both projects run Chromium. From [`playwright.config.ts`](../playwright.config.t
 ## Run locally
 
 ```bash
+npm ci
+npx playwright install chromium
 npm run build         # tests serve from out/
-npm run test:smoke    # 260 tests across desktop + mobile
+npm run test:smoke    # browser tests and snapshots
 ```
 
 The Playwright config spins up `npx serve out -p 3000` automatically when
