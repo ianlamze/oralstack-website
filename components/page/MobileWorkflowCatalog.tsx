@@ -145,12 +145,12 @@ export default function MobileWorkflowCatalog() {
   return (
     <div
       ref={catalog}
-      className="workflow-compact-catalog xl:hidden"
+      className="workflow-compact-catalog [overflow-anchor:none] xl:hidden"
       data-testid="mobile-workflow-catalog"
     >
       <div
         ref={stickyIndex}
-        className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md"
+        className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] backdrop-blur-md"
       >
         <div className="workflow-selector-container text-sm">
           <nav
@@ -176,7 +176,7 @@ export default function MobileWorkflowCatalog() {
                 data-testid="workflow-section-select"
                 value={active}
                 onChange={(event) => selectWorkflow(event.target.value)}
-                className="workflow-selector-field min-h-[44px] w-full appearance-none rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-2 pl-3 pr-10 text-sm font-semibold text-[var(--color-text)] shadow-[var(--shadow-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
+                className="workflow-selector-field min-h-[44px] w-full appearance-none rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-2 pl-3 pr-10 text-sm font-semibold text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
               >
                 {productCapabilities.map((workflow, index) => (
                   <option key={workflow.slug} value={workflow.slug}>
@@ -239,10 +239,8 @@ export default function MobileWorkflowCatalog() {
                   key={workflow.slug}
                   id={workflow.slug}
                   tabIndex={-1}
-                  className={`scroll-mt-[max(9rem,var(--workflow-compact-inset,0px))] overflow-hidden rounded-[var(--radius-xl)] border bg-[var(--color-surface-raised)] transition-[border-color,box-shadow] ${
-                    isActive
-                      ? "border-[var(--color-tide)] shadow-[var(--shadow-2)]"
-                      : "border-[var(--color-border)]"
+                  className={`scroll-mt-[max(9rem,var(--workflow-compact-inset,0px))] min-w-0 overflow-hidden border-t bg-[var(--color-surface-raised)] transition-colors ${
+                    isActive ? "border-[var(--color-tide)]" : "border-[var(--color-border)]"
                   }`}
                 >
                   {workflow.legacySlugs.map((legacySlug) => (
@@ -304,7 +302,7 @@ export default function MobileWorkflowCatalog() {
                           {workflow.features.map((feature) => (
                             <li
                               key={feature.title}
-                              className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas)] p-4"
+                              className="border-t border-[var(--color-line)] pt-3"
                             >
                               <p className="text-detail-11 font-medium text-[var(--color-tide-deep)]">
                                 {capabilityAvailabilityLabels[feature.availability]}

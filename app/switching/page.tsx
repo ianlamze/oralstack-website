@@ -87,11 +87,8 @@ const readinessChecks = [
 
 export default function SwitchingPage() {
   return (
-    <main>
-      <Section
-        aria-labelledby="switching-title"
-        className="border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10"
-      >
+    <main className="bg-[var(--color-surface-raised)]">
+      <Section aria-labelledby="switching-title" className="pb-8 pt-10 md:pb-12 md:pt-14">
         <div className="grid max-w-[820px] gap-5 md:gap-6">
           <div className="grid gap-3">
             <p className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -110,7 +107,7 @@ export default function SwitchingPage() {
             </p>
           </div>
           <nav aria-label="Choose a starting path">
-            <ul className="grid grid-cols-2 gap-2 md:grid-cols-4">
+            <ul className="switching-path-index grid gap-x-6">
               {startingPaths.map((path) => (
                 <li key={path.id} className="min-w-0">
                   <a href={`#${path.id}`} className="switching-path-link">
@@ -145,13 +142,13 @@ export default function SwitchingPage() {
           >
             Start with the clinic you have—not a generic migration promise.
           </h2>
-          <div className="mt-8 grid gap-5 lg:grid-cols-2 xl:grid-cols-4">
+          <div className="switching-path-articles mt-8 grid gap-x-12 gap-y-9">
             {startingPaths.map((path, index) => (
               <article
                 key={path.eyebrow}
                 id={path.id}
                 tabIndex={-1}
-                className="flex min-w-0 scroll-mt-28 flex-col rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] md:p-8"
+                className="flex min-w-0 scroll-mt-28 flex-col border-t border-[var(--color-line)] pt-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
@@ -172,10 +169,7 @@ export default function SwitchingPage() {
                     <Bullet key={point}>{point}</Bullet>
                   ))}
                 </ul>
-                <a
-                  href={path.href}
-                  className="mt-8 inline-flex min-h-[44px] items-center self-start rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
-                >
+                <a href={path.href} className="home-text-link mt-4 max-w-full self-start">
                   {path.cta} →
                 </a>
               </article>
@@ -185,7 +179,7 @@ export default function SwitchingPage() {
       </Section>
 
       <Section className="pb-20 md:pb-28" aria-labelledby="readiness-heading">
-        <div className="grid max-w-[1000px] gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:p-10 lg:p-12">
+        <div className="grid gap-8 border-t border-[var(--color-line)] pt-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:pt-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Before cutover
@@ -203,7 +197,7 @@ export default function SwitchingPage() {
           </div>
           <dl className="grid gap-4 sm:grid-cols-2">
             {readinessChecks.map((item) => (
-              <div key={item.title} className="site-card p-5">
+              <div key={item.title} className="min-w-0 border-t border-[var(--color-line)] pt-3">
                 <dt className="font-medium text-[var(--color-text)]">{item.title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                   {item.body}
@@ -215,7 +209,7 @@ export default function SwitchingPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="grid max-w-[1000px] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
+        <div className="grid min-w-0 gap-6 border-t border-[var(--color-line)] py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:py-12">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Guided rollout
@@ -232,7 +226,7 @@ export default function SwitchingPage() {
           <div className="md:justify-self-end">
             <a
               href="/contact/?intent=migration&source=switching&start=exploring#request"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               Plan the clinic rollout →
             </a>
