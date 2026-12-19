@@ -247,6 +247,12 @@ h1,
   background: color-mix(in srgb, var(--color-tide) 24%, white);
 }
 
+/* Keep the native skip target below the masthead, including its two-row
+   large-text layout. Other section fragments keep their own scroll offsets. */
+#main-content {
+  scroll-margin-block-start: 8rem;
+}
+
 :where(a, button, [role="button"], input, select, textarea):focus-visible {
   outline: 2px solid var(--color-tide-deep);
   outline-offset: 3px;
