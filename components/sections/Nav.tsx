@@ -213,11 +213,12 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-1)]">
       <Section className="py-2.5">
         <div className="flex items-center justify-between gap-4">
-          <a href="/" aria-label="Oralstack home" className="inline-flex">
+          <a href="/" aria-label="Oralstack home" className="inline-flex shrink-0">
             <Wordmark size="md" />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1 text-sm">
+          {/* On narrow desktops, allow a second row without covering anchor targets. */}
+          <nav className="hidden items-center gap-1 text-sm lg:flex lg:max-[73rem]:min-w-0 lg:max-[73rem]:flex-wrap lg:max-[73rem]:justify-end lg:max-[73rem]:gap-y-0 lg:max-[73rem]:[&>*]:py-[clamp(0.1875rem,calc(0.8125rem_-_0.3125rem_*_var(--site-type-scale)),0.5rem)]">
             {productReady ? (
               <button
                 ref={productTriggerRef}
@@ -333,7 +334,8 @@ export default function Nav() {
             className="absolute inset-x-0 top-full z-50 hidden px-6 pt-3 md:px-10 lg:block"
           >
             <div className="mx-auto w-full max-w-[1100px]">
-              <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-elevated)]">
+              {/* Leave room for the wrapped masthead and the gap above the panel. */}
+              <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-elevated)]">
                 <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
                   <div className="p-6 md:p-7">
                     <p className="mb-4 text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
