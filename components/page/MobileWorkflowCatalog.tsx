@@ -147,6 +147,7 @@ export default function MobileWorkflowCatalog() {
     publishWorkflowChange(slug, preferredWorkflowScrollBehavior());
   }
 
+  // At an endpoint, leave focus on the step just used, but skip unavailable steps on Tab.
   const previous = activeIndex > 0 ? productCapabilities[activeIndex - 1] : undefined;
   const next =
     activeIndex < productCapabilities.length - 1 ? productCapabilities[activeIndex + 1] : undefined;
@@ -187,9 +188,10 @@ export default function MobileWorkflowCatalog() {
             <button
               type="button"
               onClick={() => previous && selectWorkflow(previous.slug)}
-              disabled={!previous}
+              aria-disabled={!previous}
+              tabIndex={previous ? undefined : -1}
               aria-label="Previous workflow"
-              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-35 aria-disabled:focus-visible:opacity-100 aria-disabled:focus-visible:[&>svg]:opacity-35"
             >
               <ChevronLeft className="size-4" aria-hidden />
             </button>
@@ -221,9 +223,10 @@ export default function MobileWorkflowCatalog() {
             <button
               type="button"
               onClick={() => next && selectWorkflow(next.slug)}
-              disabled={!next}
+              aria-disabled={!next}
+              tabIndex={next ? undefined : -1}
               aria-label="Next workflow"
-              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 aria-disabled:cursor-not-allowed aria-disabled:opacity-35 aria-disabled:focus-visible:opacity-100 aria-disabled:focus-visible:[&>svg]:opacity-35"
             >
               <ChevronRight className="size-4" aria-hidden />
             </button>
