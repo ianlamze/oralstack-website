@@ -110,7 +110,7 @@ export default function AboutPage() {
       <Section className="pb-20 md:pb-28">
         <div
           data-testid="about-engagement-model"
-          className="max-w-5xl rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 md:p-10"
+          className="about-engagement-model max-w-5xl rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 md:p-10"
         >
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
             How a clinic engages
@@ -128,16 +128,16 @@ export default function AboutPage() {
               <li key={step.number}>
                 <details
                   open={index === 0}
-                  className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas)]"
+                  className="about-engagement-step group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas)]"
                 >
-                  <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden md:gap-6 md:p-6">
+                  <summary className="about-engagement-summary grid min-h-14 cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden md:gap-6 md:p-6">
                     <span
                       className="flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] text-sm font-semibold tabular-nums text-[var(--color-tide-deep)]"
                       aria-hidden="true"
                     >
                       {step.number}
                     </span>
-                    <span className="grid gap-2">
+                    <span className="about-engagement-text grid gap-2">
                       <h3 className="text-xl font-semibold tracking-tight text-[var(--color-text)] md:text-2xl">
                         {step.title}
                       </h3>
@@ -146,11 +146,11 @@ export default function AboutPage() {
                       </span>
                     </span>
                     <ChevronDown
-                      className="mt-3 size-5 text-[var(--color-tide-deep)] group-open:rotate-180"
+                      className="about-engagement-caret mt-3 size-5 text-[var(--color-tide-deep)] group-open:rotate-180"
                       aria-hidden="true"
                     />
                   </summary>
-                  <dl className="grid gap-4 border-t border-[var(--color-border)] px-5 py-5 sm:grid-cols-2 sm:gap-6 md:ml-16 md:px-6 md:py-6">
+                  <dl className="about-engagement-responsibilities grid gap-4 border-t border-[var(--color-border)] px-5 py-5 sm:gap-6 md:ml-16 md:px-6 md:py-6">
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
                         Clinic responsibility
