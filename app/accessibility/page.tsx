@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Accessibility, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import PublicEmailLink from "@/components/primitives/PublicEmailLink";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -146,22 +147,20 @@ export default function AccessibilityPage() {
               We acknowledge accessibility reports within two working days and confirm a fix or
               mitigation timeline within seven. Send the route, the assistive tech you were using,
               and what didn&apos;t work to{" "}
-              <a
-                href="mailto:accessibility@oralstack.com"
+              <PublicEmailLink
+                address="accessibility@oralstack.com"
                 className="text-[var(--color-tide-deep)] underline underline-offset-4"
-              >
-                accessibility@oralstack.com
-              </a>
+              />
               .
             </p>
           </div>
           <div className="md:justify-self-end">
-            <a
-              href="mailto:accessibility@oralstack.com"
+            <PublicEmailLink
+              address="accessibility@oralstack.com"
               className="inline-flex items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
             >
               accessibility@oralstack.com <ArrowRight className="size-3" aria-hidden />
-            </a>
+            </PublicEmailLink>
           </div>
         </div>
       </Section>

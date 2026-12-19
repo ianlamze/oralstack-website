@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import PublicEmailLink from "@/components/primitives/PublicEmailLink";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -110,12 +111,10 @@ const reliability: CardItem[] = [
     body: (
       <>
         Report a vulnerability to{" "}
-        <a
-          href="mailto:security@oralstack.com"
+        <PublicEmailLink
+          address="security@oralstack.com"
           className="text-[var(--color-tide-deep)] underline underline-offset-4"
-        >
-          security@oralstack.com
-        </a>
+        />
         . Include a concise reproduction and a safe contact method. Response timing depends on
         severity and will be confirmed when the report is triaged.
       </>
