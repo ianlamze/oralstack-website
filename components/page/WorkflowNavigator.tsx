@@ -7,16 +7,19 @@ import {
   publishWorkflowChange,
   WORKFLOW_CHANGE_EVENT,
   WORKFLOW_DESKTOP_MEDIA_QUERY,
+  whenWorkflowFallbackIsIdle,
   workflowChangeBehavior,
 } from "@/components/page/workflow-navigation-state";
 
 type ScrollRequest = {
   behavior: ScrollBehavior;
   slug: string;
+  transferFocus: boolean;
 };
 
 export default function WorkflowNavigator() {
   const stickyIndex = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
   const [active, setActive] = useState(productCapabilities[0].slug);
   const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
 
@@ -36,8 +39,10 @@ export default function WorkflowNavigator() {
 
   useEffect(() => {
     const desktopMedia = window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY);
+    let enhanced = false;
 
     const syncFromHash = (event?: Event) => {
+      if (!enhanced) return;
       const hash = window.location.hash.replace(/^#/, "");
       const hashWorkflow = hash
         ? productCapabilities.find(
@@ -51,6 +56,7 @@ export default function WorkflowNavigator() {
         setScrollRequest({
           behavior: workflowChangeBehavior(event),
           slug: hashWorkflow.slug,
+          transferFocus: document.activeElement === document.getElementById(hashWorkflow.slug),
         });
       }
     };
@@ -59,7 +65,11 @@ export default function WorkflowNavigator() {
       if (event.matches) syncFromHash();
     };
 
-    syncFromHash();
+    const stopWaiting = whenWorkflowFallbackIsIdle(() => {
+      enhanced = true;
+      setReady(true);
+      syncFromHash();
+    });
     window.addEventListener("hashchange", syncFromHash);
     window.addEventListener("popstate", syncFromHash);
     window.addEventListener(WORKFLOW_CHANGE_EVENT, syncFromHash);
@@ -69,10 +79,9 @@ export default function WorkflowNavigator() {
       .map((workflow) => document.getElementById(`desktop-${workflow.slug}`))
       .filter((section): section is HTMLElement => section !== null);
 
-    if (sections.length === 0) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
+        if (!enhanced) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -88,6 +97,7 @@ export default function WorkflowNavigator() {
 
     for (const section of sections) observer.observe(section);
     return () => {
+      stopWaiting();
       observer.disconnect();
       window.removeEventListener("hashchange", syncFromHash);
       window.removeEventListener("popstate", syncFromHash);
@@ -104,6 +114,13 @@ export default function WorkflowNavigator() {
       const section = document.getElementById(`desktop-${active}`);
       const index = stickyIndex.current;
       if (section && index) {
+        if (
+          scrollRequest.transferFocus &&
+          (document.activeElement === document.body ||
+            document.activeElement === document.getElementById(active))
+        ) {
+          section.focus({ preventScroll: true });
+        }
         const stickyBottom = parseFloat(getComputedStyle(index).top) + index.offsetHeight;
         const defaultInset = parseFloat(getComputedStyle(section).scrollMarginTop);
         window.scrollTo({
@@ -127,6 +144,7 @@ export default function WorkflowNavigator() {
   return (
     <div
       ref={stickyIndex}
+      data-workflow-desktop-ready={ready || undefined}
       className="sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_94%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md"
     >
       <nav

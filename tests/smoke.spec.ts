@@ -292,6 +292,7 @@ test("homepage workflow keeps checkout context through to the demo", async ({ pa
   const workflow = page.locator("#workflow-explorer");
   await workflow.getByRole("link", { name: /Hand off to checkout/ }).click();
   await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  await expect(page.getByRole("navigation", { name: "Workflow sections" })).toBeVisible();
   const checkoutWalkthrough = page.locator('a[href="/book-a-demo?focus=checkout-money"]:visible');
   await expect(checkoutWalkthrough).toHaveCount(1);
   await expect(checkoutWalkthrough).toHaveText("Walk through this area");

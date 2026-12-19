@@ -31,3 +31,45 @@ export function workflowChangeBehavior(event?: Event): ScrollBehavior {
 
   return "auto";
 }
+
+// Do not hide a focused native control. Fragment targets still enhance, with
+// focus kept on the corresponding section. Recheck on
+// the next frame so the browser has assigned focus after focusout.
+export function whenWorkflowFallbackIsIdle(onReady: () => void) {
+  let frame = 0;
+  const stopWaiting = () => {
+    window.cancelAnimationFrame(frame);
+    document.removeEventListener("focusout", afterFocusMoves);
+  };
+  const checkFocus = () => {
+    if (document.activeElement?.closest(".workflow-static-only")) return;
+    stopWaiting();
+    if (!isReadingStaticWorkflow()) onReady();
+  };
+  const afterFocusMoves = () => {
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(checkFocus);
+  };
+  document.addEventListener("focusout", afterFocusMoves);
+  checkFocus();
+  return stopWaiting;
+}
+
+// A reader farther into the fallback should not lose the text they are on.
+// A native deep link normally aligns to the target's scroll margin; it still
+// enhances unless the reader has moved well past that starting position.
+function isReadingStaticWorkflow() {
+  if (window.scrollY === 0) return false;
+  const fragment = document.getElementById(window.location.hash.slice(1));
+  const target = fragment?.closest(".workflow-compact-catalog li[id]");
+  if (target) {
+    const nativeInset = parseFloat(getComputedStyle(fragment || target).scrollMarginTop);
+    return target.getBoundingClientRect().top < nativeInset - 48;
+  }
+  const catalog = document.querySelector(".workflow-compact-catalog");
+  const first = catalog?.querySelector("li[id]");
+  const index = catalog?.querySelector("nav[aria-label='Workflow shortcuts']");
+  return Boolean(
+    first && index && first.getBoundingClientRect().top < index.getBoundingClientRect().bottom,
+  );
+}

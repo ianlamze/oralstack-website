@@ -83,7 +83,10 @@ export default function WorkflowsPage() {
 
       <MobileWorkflowCatalog />
 
-      <div className="workflow-script-only hidden xl:block" data-testid="desktop-workflow-catalog">
+      <div
+        className="workflow-script-only workflow-desktop-catalog"
+        data-testid="desktop-workflow-catalog"
+      >
         <WorkflowNavigator />
 
         <Section className="pb-16 pt-10 md:pb-24 md:pt-14">
@@ -93,7 +96,12 @@ export default function WorkflowsPage() {
               const visualSide = index % 2 === 0 ? "right" : "left";
 
               return (
-                <li key={workflow.slug} id={`desktop-${workflow.slug}`} className="scroll-mt-36">
+                <li
+                  key={workflow.slug}
+                  id={`desktop-${workflow.slug}`}
+                  tabIndex={-1}
+                  className="scroll-mt-36"
+                >
                   <AnimateInView>
                     <header className="mb-6 grid max-w-[54ch] gap-3 md:mb-8">
                       <div className="flex flex-wrap items-center gap-3">
