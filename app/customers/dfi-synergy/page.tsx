@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import CaseStudyHero from "@/components/page/CaseStudyHero";
 import PullQuote from "@/components/ui/PullQuote";
@@ -23,13 +24,13 @@ export default function DfiSynergyCaseStudy() {
   ];
 
   return (
-    <main>
+    <SiteGuideMain className="wrap-anywhere">
       <CaseStudyHero study={study} evidenceLinks={evidenceLinks} />
 
       <Section className="pb-16 md:pb-20">
         <aside
           aria-labelledby="pilot-scope"
-          className="mb-10 grid max-w-[820px] gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-5 md:p-6"
+          className="mb-10 grid max-w-[820px] gap-2 border-y border-[var(--color-border)] py-5"
         >
           <h2
             id="pilot-scope"
@@ -311,6 +312,6 @@ export default function DfiSynergyCaseStudy() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
