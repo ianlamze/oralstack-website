@@ -98,13 +98,19 @@ for (const [width, fragment] of [
     });
     try {
       await page.goto(`/workflows/${fragment}`, { waitUntil: "commit" });
-      const summary = page.locator("#checkout-money").getByText(/Staff review billable lines/);
+      const summary = page
+        .locator("#checkout-money .workflow-static-only")
+        .getByText(/Staff review billable lines/);
       await expect(summary).toBeVisible();
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        document.querySelector("#checkout-money")?.scrollIntoView({ block: "start" });
-        window.scrollBy(0, 135);
-      });
+      await page.evaluate(() => document.fonts.ready);
+      await page
+        .locator("#checkout-money")
+        .evaluate((target) => target.scrollIntoView({ block: "start" }));
+      await page.mouse.move(width / 2, 440);
+      await page.mouse.wheel(0, 135);
+      await expect
+        .poll(async () => (await page.locator("#checkout-money").boundingBox())?.y)
+        .toBeLessThan(45);
       const before = await summary.boundingBox();
       release();
       await page.waitForLoadState("networkidle");
