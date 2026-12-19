@@ -208,7 +208,7 @@ const trustAtAGlance = [
 
 export default function SecurityPage() {
   return (
-    <main>
+    <main className="[overflow-wrap:anywhere]">
       <PageHeader eyebrow="Trust" title="Security & compliance." />
 
       <Section className="pb-12">
@@ -241,9 +241,9 @@ export default function SecurityPage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="/contact/?intent=security&source=security&request=security-questionnaire#request"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
+                  className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
                 >
-                  Request security review <ArrowRight className="size-4" aria-hidden />
+                  Request security review <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </a>
                 <a
                   href="/status"
@@ -334,12 +334,9 @@ export default function SecurityPage() {
         >
           <ul className="grid gap-3">
             {complianceItems.map((c) => (
-              <li
-                key={c.title}
-                className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 site-card p-5 md:p-6"
-              >
+              <li key={c.title} className="flex flex-wrap items-start gap-4 site-card p-5 md:p-6">
                 <ComplianceStatusPill status={c.status} />
-                <div className="grid gap-1">
+                <div className="grid min-w-0 flex-[1_0_min(100%,10ch)] gap-1">
                   <p className="text-sm font-semibold text-[var(--color-text)]">{c.title}</p>
                   <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">{c.body}</p>
                 </div>
@@ -397,29 +394,29 @@ export default function SecurityPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:px-12 md:py-14 grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center max-w-[920px]">
+        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:px-12 md:py-14 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-center max-w-[920px]">
           <span
             aria-hidden
             className="inline-flex items-center justify-center h-12 w-12 rounded-[var(--radius-md)] bg-white text-[var(--color-text-muted)]"
           >
             <Mail className="size-6" />
           </span>
-          <div>
-            <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
-              Security questionnaire or controls walkthrough?
-            </h2>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[58ch]">
-              Procurement teams can request the current evidence boundary, open-gap register, a
-              security questionnaire, and a controls walkthrough. We will distinguish implemented
-              controls from planned work in the response.
-            </p>
-          </div>
-          <div className="md:justify-self-end">
+          <div className="flex min-w-0 flex-wrap items-center gap-4">
+            <div className="min-w-0 flex-[1_0_min(100%,26ch)]">
+              <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
+                Security questionnaire or controls walkthrough?
+              </h2>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[58ch]">
+                Procurement teams can request the current evidence boundary, open-gap register, a
+                security questionnaire, and a controls walkthrough. We will distinguish implemented
+                controls from planned work in the response.
+              </p>
+            </div>
             <a
               href="/contact/?intent=security&source=security&request=security-questionnaire#request"
-              className="inline-flex items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
+              className="inline-flex max-w-full items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors md:ml-auto"
             >
-              Request security review <ArrowRight className="size-3" aria-hidden />
+              Request security review <ArrowRight className="size-3 shrink-0" aria-hidden />
             </a>
           </div>
         </div>
@@ -447,7 +444,7 @@ function SectionGroup({
       disclosureLabel={`Review ${eyebrow.toLowerCase()}`}
       defaultOpen={id === "data"}
     >
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[repeat(auto-fit,minmax(min(100%,calc(9rem*var(--site-type-scale))),1fr))]">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -483,7 +480,7 @@ function ResponsiveSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-28 grid max-w-[920px] gap-6">
+    <section id={id} className="scroll-mt-28 grid max-w-[920px] grid-cols-[minmax(0,1fr)] gap-6">
       <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
         {eyebrow}
       </p>
