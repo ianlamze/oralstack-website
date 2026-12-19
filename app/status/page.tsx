@@ -272,7 +272,7 @@ function StatusPill({ status }: { status: CapabilityStatus }) {
   const tone = map[status];
   return (
     <span
-      className={`col-start-2 inline-flex w-fit items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
+      className={`col-start-2 inline-flex w-fit items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
     >
       {tone.label}
     </span>

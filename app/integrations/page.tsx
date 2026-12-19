@@ -69,11 +69,11 @@ export default function IntegrationsPage() {
 
           <aside
             aria-labelledby="connection-summary-heading"
-            className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-1)]"
+            className="site-card p-6 shadow-[var(--shadow-1)]"
           >
             <h2
               id="connection-summary-heading"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-soft)]"
+              className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-text-soft)]"
             >
               {integrationsPageContent.summaryEyebrow}
             </h2>
@@ -113,7 +113,7 @@ export default function IntegrationsPage() {
 
           <div className="px-6 py-8 md:px-10 md:py-10">
             <div className="grid gap-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
+              <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
                 How ownership works
               </p>
               <h2 className="max-w-[28ch] text-2xl font-semibold tracking-tight md:text-3xl">
@@ -133,12 +133,9 @@ export default function IntegrationsPage() {
 
             <ol className="mt-8 grid gap-4 lg:grid-cols-3">
               {platoConnection.stages.map((stage, index) => (
-                <li
-                  key={stage.eyebrow}
-                  className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 md:p-6"
-                >
+                <li key={stage.eyebrow} className="site-card p-5 md:p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+                    <span className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                       {stage.eyebrow}
                     </span>
                     <span className="text-xs tabular-nums text-[var(--color-text-soft)]">
@@ -157,7 +154,7 @@ export default function IntegrationsPage() {
 
             <div className="mt-6 grid gap-6 rounded-[var(--radius-lg)] bg-[var(--color-ink)] p-6 text-[var(--color-canvas)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-sea)]">
+                <p className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-sea)]">
                   Before a clinic goes live
                 </p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -266,7 +263,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
   const unavailable = category.items.filter((item) => item.status === "Not enabled").length;
 
   return (
-    <details className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white open:shadow-[var(--shadow-1)]">
+    <details className="group site-card open:shadow-[var(--shadow-1)]">
       <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
         <span
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-tide-deep)]"
@@ -367,7 +364,7 @@ function IntegrationStatusPill({
 
   return (
     <span
-      className={`inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
+      className={`inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
     >
       {label}
     </span>

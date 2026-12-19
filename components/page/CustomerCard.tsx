@@ -23,7 +23,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
               Named pilot evidence · {customer.pilotStart}
             </p>
             <span
-              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] ${statusStyles[customer.status]}`}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-detail-10 font-medium uppercase tracking-[0.12em] ${statusStyles[customer.status]}`}
             >
               {statusLabels[customer.status]}
             </span>
@@ -55,7 +55,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
 
           <dl className="grid gap-4 border-y border-[var(--color-border)] py-5 text-sm">
             <div className="grid gap-1">
-              <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+              <dt className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
                 Pilot scope
               </dt>
               <dd className="leading-relaxed text-[var(--color-text)]">
@@ -63,7 +63,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
               </dd>
             </div>
             <div className="grid gap-1">
-              <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+              <dt className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
                 Not included in this evidence
               </dt>
               <dd className="leading-relaxed text-[var(--color-text-muted)]">
@@ -76,7 +76,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             <p className="text-lg font-medium leading-relaxed tracking-tight text-[var(--color-text)] md:text-xl">
               “{customer.quote.text}”
             </p>
-            <footer className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+            <footer className="mt-3 text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
               {customer.quote.attribution}
             </footer>
           </blockquote>
@@ -97,7 +97,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             {customer.evidence.map((item) => (
               <li
                 key={`${item.value}-${item.label}`}
-                className="grid content-start gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5"
+                className="grid content-start gap-2 site-card p-5"
               >
                 <p className="text-3xl font-semibold tabular-nums tracking-tight text-[var(--color-ink)] md:text-4xl">
                   {item.value}
@@ -106,7 +106,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
                   {item.label}
                 </p>
                 {item.qualifier && (
-                  <p className="mt-auto pt-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-soft)]">
+                  <p className="mt-auto pt-2 text-detail-10 font-medium uppercase tracking-[0.12em] text-[var(--color-text-soft)]">
                     {item.qualifier}
                   </p>
                 )}
@@ -114,8 +114,8 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             ))}
           </ul>
 
-          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+          <div className="site-card p-5">
+            <p className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
               Evidence boundary
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">

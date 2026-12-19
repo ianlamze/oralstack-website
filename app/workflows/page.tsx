@@ -1,5 +1,5 @@
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import MobileWorkflowCatalog from "@/components/page/MobileWorkflowCatalog";
 import WorkflowNavigator from "@/components/page/WorkflowNavigator";
@@ -29,11 +29,9 @@ const visualByKey: Record<CapabilityVisual, React.ComponentType> = {
   analytics: AnalyticsMock,
 };
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-workflow-inter" });
-
 export default function WorkflowsPage() {
   return (
-    <main className={`${inter.variable} workflow-guide`}>
+    <SiteGuideMain className="workflow-guide">
       <Section aria-labelledby="workflows-heading" className="pb-5 pt-6 md:pb-8 md:pt-10">
         <div className="grid max-w-[820px] gap-3 md:gap-4">
           <p className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -233,6 +231,6 @@ export default function WorkflowsPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

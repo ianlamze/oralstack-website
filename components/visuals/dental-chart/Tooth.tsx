@@ -142,7 +142,7 @@ export default function Tooth({
   return (
     <div className="flex flex-col items-center gap-0.5">
       {isUpper && (
-        <span className="text-[10px] font-medium text-[var(--color-text-soft)] tabular-nums leading-none">
+        <span className="text-detail-10 font-medium text-[var(--color-text-soft)] tabular-nums leading-none">
           {tooth}
         </span>
       )}
@@ -335,7 +335,7 @@ export default function Tooth({
           {badges.map((c) => (
             <span
               key={c.id}
-              className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold tracking-wide"
+              className="rounded-full px-1.5 py-0.5 text-detail-9 font-semibold tracking-wide"
               style={{
                 backgroundColor:
                   c.status === "planned" ? "transparent" : CONDITION_COLORS[c.condition],
@@ -350,7 +350,7 @@ export default function Tooth({
         </div>
       )}
       {!isUpper && (
-        <span className="text-[10px] font-medium text-[var(--color-text-soft)] tabular-nums leading-none">
+        <span className="text-detail-10 font-medium text-[var(--color-text-soft)] tabular-nums leading-none">
           {tooth}
         </span>
       )}

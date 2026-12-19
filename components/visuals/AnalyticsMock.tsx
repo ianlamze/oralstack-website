@@ -54,9 +54,9 @@ export default function AnalyticsMock() {
     <div
       role="img"
       aria-label="Illustrative oralstack analytics: chair utilisation heatmap across three chairs and fourteen days, with a weekly average of 81 percent (up 5 points from the prior week)."
-      className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4 sm:p-5 md:p-6 max-w-[540px] shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
+      className="site-card p-4 sm:p-5 md:p-6 max-w-[540px] shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
     >
-      <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
+      <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
         <span>Chair utilisation · 14 days</span>
         <span className="text-[var(--color-text-muted)] normal-case tracking-normal text-right tabular-nums">
           Apr 14 – 27
@@ -70,7 +70,7 @@ export default function AnalyticsMock() {
           return (
             <div
               key={`d-${i}`}
-              className={`text-[9px] text-center tabular-nums ${
+              className={`text-detail-9 text-center tabular-nums ${
                 isWeek2 ? "text-[var(--color-text-soft)]" : "text-[var(--color-text-muted)]"
               }`}
             >
@@ -81,7 +81,7 @@ export default function AnalyticsMock() {
 
         {utilisation.map((row, ri) => (
           <Fragment key={`row-${ri}`}>
-            <div className="text-[10px] font-medium text-[var(--color-text-muted)] truncate pr-2">
+            <div className="text-detail-10 font-medium text-[var(--color-text-muted)] truncate pr-2">
               {chairs[ri]}
             </div>
             {row.map((v, ci) => {
@@ -102,7 +102,7 @@ export default function AnalyticsMock() {
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 text-[10px] text-[var(--color-text-soft)] tracking-[0.04em]">
+      <div className="mt-5 flex items-center justify-between gap-3 text-detail-10 text-[var(--color-text-soft)] tracking-[0.04em]">
         <div className="flex items-center gap-1.5">
           <span>0%</span>
           <div className="flex items-center gap-0.5" aria-hidden>
@@ -140,13 +140,13 @@ function Stat({ label, value, delta }: { label: string; value: string; delta?: n
         : "var(--color-text-soft)";
   return (
     <div className="grid gap-0.5">
-      <p className="text-[9px] uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+      <p className="text-detail-9 uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
         {label}
       </p>
       <p className="text-base font-semibold text-[var(--color-text)] tabular-nums flex items-baseline gap-1">
         {value}
         {delta !== undefined && (
-          <span className="text-[10px] font-medium" style={{ color: deltaColor }}>
+          <span className="text-detail-10 font-medium" style={{ color: deltaColor }}>
             {deltaSign} {Math.abs(delta)}%
           </span>
         )}

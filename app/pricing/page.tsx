@@ -156,7 +156,7 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="max-w-[820px] rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-7 md:p-8 grid gap-3">
+        <div className="max-w-[820px] site-card p-7 md:p-8 grid gap-3">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Your data, on the way out
           </p>

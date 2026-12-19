@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 
 import Section from "@/components/primitives/Section";
+import { SiteGuideTitle } from "@/components/primitives/SiteGuideTypography";
 import MarkBullet from "@/components/ui/MarkBullet";
 
 export const metadata: Metadata = {
@@ -85,26 +85,24 @@ const readinessChecks = [
   },
 ] as const;
 
-const inter = Inter({ subsets: ["latin"], weight: "600", variable: "--font-switching-inter" });
-
 export default function SwitchingPage() {
   return (
     <main>
       <Section
         aria-labelledby="switching-title"
-        className={`${inter.variable} switching-intro border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10`}
+        className="border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] pb-7 pt-6 md:pb-10 md:pt-10"
       >
         <div className="grid max-w-[820px] gap-5 md:gap-6">
           <div className="grid gap-3">
             <p className="text-xs font-medium text-[var(--color-text-muted)]">
               Switching to Oralstack
             </p>
-            <h1
+            <SiteGuideTitle
               id="switching-title"
               className="text-balance text-3xl leading-tight tracking-tight md:text-5xl"
             >
               Choose how your clinic starts.
-            </h1>
+            </SiteGuideTitle>
             <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
               Oralstack is designed to run as the clinic&apos;s primary system. Standalone rollout
               is currently guided: we confirm native capability, clinic setup, record ownership, and
@@ -205,10 +203,7 @@ export default function SwitchingPage() {
           </div>
           <dl className="grid gap-4 sm:grid-cols-2">
             {readinessChecks.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5"
-              >
+              <div key={item.title} className="site-card p-5">
                 <dt className="font-medium text-[var(--color-text)]">{item.title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                   {item.body}

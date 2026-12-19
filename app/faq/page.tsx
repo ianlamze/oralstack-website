@@ -410,7 +410,7 @@ export default function FAQPage() {
                 <a
                   key={group.id}
                   href={`#${group.id}`}
-                  className="group flex min-h-[170px] flex-col rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-tide)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+                  className="group flex min-h-[170px] flex-col site-card p-5 transition-colors hover:border-[var(--color-tide)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
                 >
                   <span className="text-xs tabular-nums text-[var(--color-text-muted)]">
                     0{index + 1}
@@ -475,11 +475,7 @@ export default function FAQPage() {
 
               <div className="mt-6 grid gap-3">
                 {group.items.map((item) => (
-                  <details
-                    key={item.id}
-                    id={item.id}
-                    className="group scroll-mt-28 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white"
-                  >
+                  <details key={item.id} id={item.id} className="group scroll-mt-28 site-card">
                     <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 rounded-[var(--radius-lg)] px-5 py-4 text-left font-semibold tracking-tight text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] md:px-6 [&::-webkit-details-marker]:hidden">
                       <span>{item.q}</span>
                       <ChevronDown

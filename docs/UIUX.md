@@ -29,3 +29,17 @@ Review notes below are scoped to the current public source and listed paths. The
 ## Release evidence for a UI change
 
 Record the route, baseline and exact candidate SHA; label each result as source, local browser, preview, or verified canonical release. Inspect 390/820/1440 screenshots and the state that motivated the change. Include before/after destination and accessibility checks, metadata/analytics parity, existing wording constraints, and matched cold/warm mobile measurements for load-affecting changes. Separate local synthetic behavior from live data, lead delivery, and clinic app behavior. Do not manually deploy alongside the Git-connected website path. An unreviewed design note or a model suggestion is not release proof.
+
+## Global design settings
+
+`app/layout.tsx` imports `app/globals.css` once for the public website and preloads its reading and display fonts. The shared `SiteGuideTypography` component preloads Inter only where the guide role needs it. For a site-wide type-size change edit `--site-type-scale`; `--site-heading-scale` and `--site-body-scale` tune the two parts independently. Color, card border, radius and background come from the same file. Use `site-card` for the plain raised card, with layout and padding kept at the call site. The current display, reading and Inter guide roles are centrally selected and retain their previous appearance; `--site-font-override` can set one face for the three roles centrally. The monospace used inside illustrative interfaces is a separate role.
+
+| Surface | Previous bypass | Shared source now |
+| --- | --- | --- |
+| Home and Workflows | Separate Inter loaders, separate fluid headline sizes, sometimes fixed text sizes in workflow details | Shared Inter guide loader, `site-guide`, global fluid title tokens, scaled body and compact sizes |
+| Switching | Separate Inter loader on the title and a route heading override | Shared Inter guide loader and title role, common heading and body scale |
+| Customers and Walkthrough, plus About, Contact, Accessibility, Changelog, FAQ, Integrations, Privacy, Security, Status, Terms and the two clinic-fit pages | Shared PageHeader but a mix of standard and locally fixed type sizes; several white cards repeated their surface styles | Global utility sizes, shared light card surface where the appearance is identical, existing PageHeader variants |
+| DFI Synergy case study, Pricing and Tools guide | Custom header or local card/detail layouts with a mix of standard and fixed sizes | Global font and size scales without changing their copy, grids, headings' visual roles or rollout language |
+| 404 | Standard size utilities (previously split from the fluid route scale) | The same global type scale |
+
+In the browser, `tests/site-typography.spec.ts` changes only the global scale and checks that the main heading and a visible paragraph grow on every published route. Restore the factor to `1` for design-preserving changes. Compare default-state screenshots at 390/820/1440 before changing the balance between roles. Do not use page-level `next/font` loaders or literal font sizes on public pages; add a shared role or size if none fits. Non-published concept surfaces and the generated social preview image have separate presentation needs and are not part of this audit.

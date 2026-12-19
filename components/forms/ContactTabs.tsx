@@ -240,7 +240,7 @@ export default function ContactTabs() {
                 data-testid="request-context"
                 className="grid gap-1 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4"
               >
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+                <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                   Continuing from {REQUEST_SOURCES[requestSource].label}
                 </p>
                 <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
