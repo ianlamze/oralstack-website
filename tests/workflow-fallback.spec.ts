@@ -76,3 +76,43 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+for (const [width, fragment] of [
+  [390, "#checkout-money"],
+  [1440, "#checkout-money"],
+  [390, ""],
+  [1440, ""],
+] as const) {
+  test(`Late scripts preserve an in-progress workflow read at ${width}px from ${fragment || "the page top"}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let release = () => {};
+    const delay = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(bundles, async (route) => {
+      await delay;
+      await route.continue();
+    });
+    try {
+      await page.goto(`/workflows/${fragment}`, { waitUntil: "commit" });
+      const summary = page.locator("#checkout-money").getByText(/Staff review billable lines/);
+      await expect(summary).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        document.querySelector("#checkout-money")?.scrollIntoView({ block: "start" });
+        window.scrollBy(0, 135);
+      });
+      const before = await summary.boundingBox();
+      release();
+      await page.waitForLoadState("networkidle");
+      await expect(summary).toBeVisible();
+      expect((await summary.boundingBox())?.y).toBe(before?.y);
+      await expect(page.getByRole("navigation", { name: "Workflow sections" })).toHaveCount(0);
+    } finally {
+      release();
+    }
+  });
+}
