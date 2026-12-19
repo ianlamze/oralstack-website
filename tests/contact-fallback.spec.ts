@@ -22,6 +22,13 @@ for (const mode of ["disabled", "blocked"] as const) {
       const email = request.getByRole("link", { name: "email us about your request" });
       await expect(email).toHaveAttribute("href", "mailto:hello@oralstack.com");
       await expect(email).toBeInViewport();
+      await expect(request.locator("noscript a")).toHaveCount(mode === "disabled" ? 1 : 0);
+      if (mode === "disabled") {
+        await expect(request.locator("noscript a")).toHaveAttribute(
+          "href",
+          "mailto:hello@oralstack.com",
+        );
+      }
       await expect(request).toContainText("Current deployment confirmation");
       await expect(request).toContainText("Do not include patient, clinical, credential");
     } finally {
