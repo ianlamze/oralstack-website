@@ -36,9 +36,9 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-8 md:p-12 max-w-[820px]">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:gap-14 md:items-start">
-            <div className="grid gap-2">
+        <div className="@container/pilot-quote max-w-[820px] rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-8 md:p-12">
+          <div className="grid gap-10 md:items-start md:@min-[22em]/pilot-quote:grid-cols-[fit-content(55%)_minmax(0,1fr)] md:@min-[22em]/pilot-quote:gap-14">
+            <div className="grid min-w-0 gap-2">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
                 Guided clinic pilot
               </p>
@@ -53,7 +53,7 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <div className="grid gap-3">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 wrap-anywhere">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 Includes
               </p>

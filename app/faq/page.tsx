@@ -442,7 +442,7 @@ export default function FAQPage() {
       </Section>
 
       <Section className="pb-20 md:pb-28" aria-label="Frequently asked questions">
-        <div className="grid max-w-[900px] gap-14 md:gap-16">
+        <div className="grid max-w-[900px] grid-cols-[minmax(0,1fr)] gap-14 wrap-anywhere md:gap-16">
           {groups.map((group) => (
             <section
               key={group.id}
@@ -473,11 +473,11 @@ export default function FAQPage() {
                 </a>
               </div>
 
-              <div className="mt-6 grid gap-3">
+              <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-3">
                 {group.items.map((item) => (
                   <details key={item.id} id={item.id} className="group scroll-mt-28 site-card">
                     <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 rounded-[var(--radius-lg)] px-5 py-4 text-left font-semibold tracking-tight text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] md:px-6 [&::-webkit-details-marker]:hidden">
-                      <span>{item.q}</span>
+                      <span className="min-w-0">{item.q}</span>
                       <ChevronDown
                         aria-hidden="true"
                         size={18}
