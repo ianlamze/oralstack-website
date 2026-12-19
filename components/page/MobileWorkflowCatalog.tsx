@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import AnalyticsMock from "@/components/visuals/AnalyticsMock";
 import CheckoutMock from "@/components/visuals/CheckoutMock";
@@ -51,13 +51,35 @@ function workflowFromHash() {
   );
 }
 
+function syncCompactIndex(root: HTMLDivElement, index: HTMLDivElement, header: Element) {
+  const top = Math.max(65, header.getBoundingClientRect().height);
+  index.style.top = `${top}px`;
+  root.style.setProperty("--workflow-compact-inset", `${top + index.offsetHeight + 8}px`);
+}
+
 export default function MobileWorkflowCatalog() {
+  const catalog = useRef<HTMLDivElement>(null);
+  const stickyIndex = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(productCapabilities[0].slug);
   const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
   const activeIndex = Math.max(
     0,
     productCapabilities.findIndex((workflow) => workflow.slug === active),
   );
+
+  useEffect(() => {
+    const root = catalog.current;
+    const index = stickyIndex.current;
+    const header = document.querySelector("body > header");
+    if (!root || !index || !header) return;
+
+    const syncOffsets = () => syncCompactIndex(root, index, header);
+    const observer = new ResizeObserver(syncOffsets);
+    syncOffsets();
+    observer.observe(header);
+    observer.observe(index);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const desktopMedia = window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY);
@@ -97,6 +119,10 @@ export default function MobileWorkflowCatalog() {
     if (window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY).matches) return;
 
     const frame = window.requestAnimationFrame(() => {
+      const header = document.querySelector("body > header");
+      if (catalog.current && stickyIndex.current && header) {
+        syncCompactIndex(catalog.current, stickyIndex.current, header);
+      }
       document.getElementById(active)?.scrollIntoView({
         behavior: scrollRequest.behavior,
         block: "start",
@@ -117,56 +143,65 @@ export default function MobileWorkflowCatalog() {
     activeIndex < productCapabilities.length - 1 ? productCapabilities[activeIndex + 1] : undefined;
 
   return (
-    <div className="workflow-compact-catalog xl:hidden" data-testid="mobile-workflow-catalog">
-      <div className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md">
-        <nav
-          aria-label="Workflow sections"
-          className="mx-auto flex w-full max-w-[1200px] items-center gap-2 px-4 py-2 md:px-10"
-        >
-          <button
-            type="button"
-            onClick={() => previous && selectWorkflow(previous.slug)}
-            disabled={!previous}
-            aria-label="Previous workflow"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+    <div
+      ref={catalog}
+      className="workflow-compact-catalog xl:hidden"
+      data-testid="mobile-workflow-catalog"
+    >
+      <div
+        ref={stickyIndex}
+        className="workflow-script-only sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_96%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md"
+      >
+        <div className="workflow-selector-container text-sm">
+          <nav
+            aria-label="Workflow sections"
+            className="workflow-selector-nav mx-auto flex w-full max-w-[1200px] items-center gap-2 px-4 py-2 md:px-10"
           >
-            <ChevronLeft className="size-4" aria-hidden />
-          </button>
-
-          <div className="relative min-w-0 flex-1">
-            <label htmlFor="workflow-section-select" className="sr-only">
-              Choose a workflow section
-            </label>
-            <select
-              id="workflow-section-select"
-              data-testid="workflow-section-select"
-              value={active}
-              onChange={(event) => selectWorkflow(event.target.value)}
-              className="min-h-[44px] w-full appearance-none rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-2 pl-3 pr-10 text-sm font-semibold text-[var(--color-text)] shadow-[var(--shadow-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
+            <button
+              type="button"
+              onClick={() => previous && selectWorkflow(previous.slug)}
+              disabled={!previous}
+              aria-label="Previous workflow"
+              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
             >
-              {productCapabilities.map((workflow, index) => (
-                <option key={workflow.slug} value={workflow.slug}>
-                  {String(index + 1).padStart(2, "0")}/{productCapabilities.length} ·{" "}
-                  {compactWorkflowLabels[workflow.slug] ?? workflow.eyebrow}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden
-              className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--color-tide-deep)]"
-            />
-          </div>
+              <ChevronLeft className="size-4" aria-hidden />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => next && selectWorkflow(next.slug)}
-            disabled={!next}
-            aria-label="Next workflow"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ChevronRight className="size-4" aria-hidden />
-          </button>
-        </nav>
+            <div className="relative min-w-0 flex-1">
+              <label htmlFor="workflow-section-select" className="sr-only">
+                Choose a workflow section
+              </label>
+              <select
+                id="workflow-section-select"
+                data-testid="workflow-section-select"
+                value={active}
+                onChange={(event) => selectWorkflow(event.target.value)}
+                className="workflow-selector-field min-h-[44px] w-full appearance-none rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-2 pl-3 pr-10 text-sm font-semibold text-[var(--color-text)] shadow-[var(--shadow-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
+              >
+                {productCapabilities.map((workflow, index) => (
+                  <option key={workflow.slug} value={workflow.slug}>
+                    {String(index + 1).padStart(2, "0")}/{productCapabilities.length} ·{" "}
+                    {compactWorkflowLabels[workflow.slug] ?? workflow.eyebrow}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden
+                className="workflow-selector-chevron pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[var(--color-tide-deep)]"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => next && selectWorkflow(next.slug)}
+              disabled={!next}
+              aria-label="Next workflow"
+              className="workflow-selector-step inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] transition-colors hover:bg-[var(--color-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+          </nav>
+        </div>
       </div>
 
       <section
@@ -204,7 +239,7 @@ export default function MobileWorkflowCatalog() {
                   key={workflow.slug}
                   id={workflow.slug}
                   tabIndex={-1}
-                  className={`scroll-mt-36 overflow-hidden rounded-[var(--radius-xl)] border bg-[var(--color-surface-raised)] transition-[border-color,box-shadow] ${
+                  className={`scroll-mt-[max(9rem,var(--workflow-compact-inset,0px))] overflow-hidden rounded-[var(--radius-xl)] border bg-[var(--color-surface-raised)] transition-[border-color,box-shadow] ${
                     isActive
                       ? "border-[var(--color-tide)] shadow-[var(--shadow-2)]"
                       : "border-[var(--color-border)]"
@@ -251,7 +286,7 @@ export default function MobileWorkflowCatalog() {
                   >
                     {isActive && (
                       <>
-                        <h4 className="text-2xl font-semibold leading-[1.12] tracking-tight">
+                        <h4 className="wrap-anywhere text-2xl font-semibold leading-[1.12] tracking-tight">
                           {workflow.title}
                         </h4>
                         <p className="mt-4 text-base leading-relaxed text-[var(--color-text-muted)]">
@@ -274,7 +309,7 @@ export default function MobileWorkflowCatalog() {
                               <p className="text-detail-11 font-medium text-[var(--color-tide-deep)]">
                                 {capabilityAvailabilityLabels[feature.availability]}
                               </p>
-                              <h5 className="mt-1.5 text-sm font-semibold tracking-tight">
+                              <h5 className="mt-1.5 wrap-anywhere text-sm font-semibold tracking-tight">
                                 {feature.title}
                               </h5>
                               <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">

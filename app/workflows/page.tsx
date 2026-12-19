@@ -33,11 +33,14 @@ export default function WorkflowsPage() {
   return (
     <SiteGuideMain className="workflow-guide">
       <Section aria-labelledby="workflows-heading" className="pb-5 pt-6 md:pb-8 md:pt-10">
-        <div className="grid max-w-[820px] gap-3 md:gap-4">
+        <div className="grid min-w-0 max-w-[820px] grid-cols-[minmax(0,1fr)] gap-3 md:gap-4">
           <p className="text-xs font-medium text-[var(--color-text-muted)]">
             {workflowsPageContent.eyebrow}
           </p>
-          <h1 id="workflows-heading" className="workflow-guide-heading max-w-[25ch] text-balance">
+          <h1
+            id="workflows-heading"
+            className="workflow-guide-heading max-w-[25ch] text-balance wrap-anywhere"
+          >
             {workflowsPageContent.title}
           </h1>
           <p className="max-w-[66ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
@@ -52,7 +55,7 @@ export default function WorkflowsPage() {
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
                 {workflowsPageContent.recordOwnership.eyebrow}
               </p>
-              <h2 className="mt-3 text-xl font-semibold tracking-tight">
+              <h2 className="mt-3 wrap-anywhere text-xl font-semibold tracking-tight">
                 {workflowsPageContent.recordOwnership.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
@@ -187,7 +190,7 @@ export default function WorkflowsPage() {
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
               {workflowsPageContent.rolloutPolicy.eyebrow}
             </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+            <h2 className="mt-3 wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
               {workflowsPageContent.rolloutPolicy.title}
             </h2>
             <p className="mt-4 max-w-[66ch] leading-relaxed text-[var(--color-text-muted)]">
@@ -212,9 +215,9 @@ export default function WorkflowsPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
           <div>
-            <h2 className="max-w-[28ch] text-2xl font-semibold tracking-tight md:text-3xl">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
               {workflowsPageContent.cta.title}
             </h2>
             <p className="mt-4 max-w-[54ch] leading-relaxed text-[var(--color-text-muted)]">
@@ -224,7 +227,7 @@ export default function WorkflowsPage() {
           <div className="md:justify-self-end">
             <a
               href={workflowsPageContent.cta.href}
-              className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 max-w-full items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
             >
               {workflowsPageContent.cta.label} →
             </a>

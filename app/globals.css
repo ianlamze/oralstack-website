@@ -407,6 +407,35 @@ body:has(.deck-mode) {
   background: var(--color-surface-inset);
 }
 
+/* Give the native picker the full row when the step buttons would crowd its text. */
+.workflow-selector-container {
+  container: workflow-selector / inline-size;
+}
+
+@container workflow-selector (width < 18em) {
+  .workflow-selector-step {
+    display: none;
+  }
+
+  .workflow-selector-field {
+    padding-inline: 0.625rem 2.125rem;
+  }
+}
+
+@container workflow-selector (width < 14em) {
+  .workflow-selector-nav {
+    padding-inline: 0.5rem;
+  }
+
+  .workflow-selector-field {
+    padding-inline: 0.5rem 1.5rem;
+  }
+
+  .workflow-selector-chevron {
+    right: 0.375rem;
+  }
+}
+
 /* Static workflow entry points use the same hashes as the enhanced selector. */
 .workflow-static-only {
   display: none;
