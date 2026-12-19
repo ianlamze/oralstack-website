@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { productCapabilities } from "@/content/product-capabilities";
 import {
   preferredWorkflowScrollBehavior,
@@ -16,8 +16,23 @@ type ScrollRequest = {
 };
 
 export default function WorkflowNavigator() {
+  const stickyIndex = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(productCapabilities[0].slug);
   const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(null);
+
+  useEffect(() => {
+    const index = stickyIndex.current;
+    const header = document.querySelector("body > header");
+    if (!index || !header) return;
+
+    const syncTop = () => {
+      index.style.top = `${Math.max(65, header.getBoundingClientRect().height)}px`;
+    };
+    const observer = new ResizeObserver(syncTop);
+    syncTop();
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const desktopMedia = window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY);
@@ -86,11 +101,19 @@ export default function WorkflowNavigator() {
     if (!window.matchMedia(WORKFLOW_DESKTOP_MEDIA_QUERY).matches) return;
 
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(`desktop-${active}`)?.scrollIntoView({
-        behavior: scrollRequest.behavior,
-        block: "start",
-        inline: "nearest",
-      });
+      const section = document.getElementById(`desktop-${active}`);
+      const index = stickyIndex.current;
+      if (section && index) {
+        const stickyBottom = parseFloat(getComputedStyle(index).top) + index.offsetHeight;
+        const defaultInset = parseFloat(getComputedStyle(section).scrollMarginTop);
+        window.scrollTo({
+          top:
+            window.scrollY +
+            section.getBoundingClientRect().top -
+            Math.max(defaultInset, stickyBottom + 8),
+          behavior: scrollRequest.behavior,
+        });
+      }
       setScrollRequest(null);
     });
 
@@ -102,10 +125,13 @@ export default function WorkflowNavigator() {
   }
 
   return (
-    <div className="sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_94%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md">
+    <div
+      ref={stickyIndex}
+      className="sticky top-[65px] z-30 border-y border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-surface-raised)_94%,transparent)] shadow-[var(--shadow-1)] backdrop-blur-md"
+    >
       <nav
         aria-label="Workflow sections"
-        className="mx-auto flex w-full max-w-[1200px] gap-1 px-10 py-2"
+        className="mx-auto flex w-full max-w-[1200px] flex-wrap gap-1 px-10 py-2"
       >
         {productCapabilities.map((workflow, index) => {
           const isActive = active === workflow.slug;
