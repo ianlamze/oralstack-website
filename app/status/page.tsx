@@ -96,10 +96,10 @@ export default function StatusPage() {
     <SiteGuideMain className="site-guide-secondary">
       <PageHeader variant="guide" eyebrow="Status" title="Capability and connection snapshot." />
 
-      <Section className="pb-10">
+      <Section className="status-evidence-region pb-10">
         <div
           data-testid="status-trust-actions"
-          className="grid gap-3 rounded-[var(--radius-xl)] border border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)] bg-[color-mix(in_oklch,var(--color-tide-deep),white_92%)] p-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:p-8"
+          className="status-evidence-card grid gap-3 rounded-[var(--radius-xl)] border border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)] bg-[color-mix(in_oklch,var(--color-tide-deep),white_92%)] p-6 md:p-8"
         >
           <span
             className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-white text-[var(--color-tide-deep)]"
@@ -116,7 +116,7 @@ export default function StatusPage() {
               2026.
             </p>
           </div>
-          <div className="grid gap-2 md:justify-items-end md:justify-self-end md:max-w-[32ch] md:text-right">
+          <div className="status-evidence-action grid gap-2">
             <p className="text-xs tracking-[0.04em] text-[var(--color-text-muted)]">
               This page has no automated uptime feed. Request current evidence before a rollout or
               procurement decision.

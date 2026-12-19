@@ -31,6 +31,8 @@ Review notes below are scoped to the current public source and listed paths. The
 | What can I verify before asking? `/security/`, `/status/`, `/tools/`, clinic-fit pages | Explicit boundary labels; no certification, uptime or deployment inference | Spot-check large text, proof links, and whether illustrations compete with the primary answer. Unchecked routes remain in audit scope. |
 | What does it cost and what are the terms? `/pricing/`, `/faq/` | Exact visible wording, terms, amounts, metadata and destinations | Regression-only in this programme unless Ian explicitly approves new wording. |
 
+When Status evidence or an Integrations rollout badge would squeeze the adjacent copy, let the card stack at the existing type size. Check the text width itself at 200%, since a page can report no horizontal overflow while breaking every word into letters.
+
 ## Release evidence for a UI change
 
 Record the route, baseline and exact candidate SHA; label each result as source, local browser, preview, or verified canonical release. Inspect 390/820/1440 screenshots and the state that motivated the change. Include before/after destination and accessibility checks, metadata/analytics parity, existing wording constraints, and matched cold/warm mobile measurements for load-affecting changes. Separate local synthetic behavior from live data, lead delivery, and clinic app behavior. Do not manually deploy alongside the Git-connected website path. An unreviewed design note or a model suggestion is not release proof.
