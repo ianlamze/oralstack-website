@@ -153,7 +153,7 @@ export default function DfiSynergyCaseStudy() {
               Reviewed checkout · included in this pilot
             </p>
             <div className="w-full max-w-[440px] self-center justify-self-center">
-              <CheckoutMock />
+              <CheckoutMock autoDemo={false} />
             </div>
           </li>
           <li className="grid min-h-[280px] min-w-0 grid-cols-1 content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
