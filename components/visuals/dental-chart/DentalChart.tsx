@@ -242,16 +242,7 @@ export default function DentalChart({
           {caption && (
             <span className="flex items-center gap-1.5 min-w-0 shrink-0">
               <span>{caption}</span>
-              <span aria-hidden className="text-[var(--color-text-soft)]">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1 text-[var(--color-tide-deep)] font-semibold whitespace-nowrap">
-                <span
-                  aria-hidden
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-tide-deep)]"
-                />
-                Live demo
-              </span>
+              <span className="font-semibold text-[var(--color-tide-deep)]">Sample</span>
             </span>
           )}
           {patientLabel && (

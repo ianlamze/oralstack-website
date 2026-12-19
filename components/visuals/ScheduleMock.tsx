@@ -274,16 +274,7 @@ export default function ScheduleMock() {
       <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
         <span className="flex items-center gap-1.5 flex-wrap">
           <span>Schedule · Mon 27 Apr</span>
-          <span aria-hidden className="text-[var(--color-text-soft)]">
-            ·
-          </span>
-          <span className="inline-flex items-center gap-1 text-[var(--color-tide-deep)] font-semibold">
-            <span
-              aria-hidden
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-tide-deep)]"
-            />
-            Live demo
-          </span>
+          <span className="font-semibold text-[var(--color-tide-deep)]">Sample</span>
         </span>
         <span className="text-[var(--color-text-muted)] normal-case tracking-normal text-right">
           Sample Dental Clinic · synthetic data
