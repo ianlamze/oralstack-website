@@ -107,7 +107,7 @@ function findDropTarget(clientX: number, clientY: number) {
   return null;
 }
 
-export default function ScheduleMock() {
+export default function ScheduleMock({ allowDateWrap = false }: { allowDateWrap?: boolean } = {}) {
   const [appointments, setAppointments] = useState(initialAppointments);
   const [toast, setToast] = useState<{ kind: "ok" | "blocked"; text: string } | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -273,7 +273,9 @@ export default function ScheduleMock() {
     >
       <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
         <span className="flex items-center gap-1.5 flex-wrap">
-          <span className="min-[380px]:whitespace-nowrap">Schedule · Mon 27 Apr</span>
+          <span className={allowDateWrap ? undefined : "min-[380px]:whitespace-nowrap"}>
+            Schedule · Mon 27 Apr
+          </span>
           <span className="font-semibold text-[var(--color-tide-deep)]">Sample</span>
         </span>
         <span className="text-[var(--color-text-muted)] normal-case tracking-normal text-right">

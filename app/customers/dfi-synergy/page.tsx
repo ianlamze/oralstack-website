@@ -45,7 +45,7 @@ export default function DfiSynergyCaseStudy() {
           </p>
         </aside>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 items-start">
-          <div className="max-w-[560px]">
+          <div className="min-w-0 max-w-[560px] wrap-anywhere">
             <PullQuote
               size="xl"
               quote={study.pullQuoteHero.quote}
@@ -69,8 +69,8 @@ export default function DfiSynergyCaseStudy() {
               </a>
             </div>
           </div>
-          <div className="lg:justify-self-end w-full">
-            <ScheduleMock />
+          <div className="min-w-0 lg:justify-self-end w-full">
+            <ScheduleMock allowDateWrap />
           </div>
         </div>
       </Section>
@@ -147,7 +147,7 @@ export default function DfiSynergyCaseStudy() {
           Illustrations, labelled by scope
         </p>
         <ul className="grid gap-6 md:grid-cols-2">
-          <li className="grid min-h-[280px] content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
+          <li className="grid min-h-[280px] min-w-0 grid-cols-1 content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
               Reviewed checkout · included in this pilot
             </p>
@@ -155,7 +155,7 @@ export default function DfiSynergyCaseStudy() {
               <CheckoutMock />
             </div>
           </li>
-          <li className="grid min-h-[280px] content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
+          <li className="grid min-h-[280px] min-w-0 grid-cols-1 content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
               Odontogram · product illustration, outside this pilot
             </p>
@@ -212,7 +212,7 @@ export default function DfiSynergyCaseStudy() {
 
       {study.methodology && (
         <Section className="pb-20 md:pb-24">
-          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-8 max-w-[820px] grid gap-3">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-8 max-w-[820px] grid grid-cols-1 gap-3 wrap-anywhere">
             <h2
               id="pilot-methodology"
               tabIndex={-1}
