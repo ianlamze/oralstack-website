@@ -34,7 +34,7 @@ function nowSGT() {
   return fmt.format(new Date());
 }
 
-export default function CheckoutMock() {
+export default function CheckoutMock({ autoDemo = true }: { autoDemo?: boolean } = {}) {
   const subTotal = items.reduce((sum, i) => sum + i.qty * i.price, 0);
   const tax = +(subTotal * 0.09).toFixed(2);
   const total = +(subTotal + tax).toFixed(2);
@@ -104,7 +104,7 @@ export default function CheckoutMock() {
   }, []);
 
   useEffect(() => {
-    if (hasDemoedRef.current) return;
+    if (!autoDemo || hasDemoedRef.current) return;
     const node = containerRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
@@ -120,7 +120,7 @@ export default function CheckoutMock() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [runDemo]);
+  }, [autoDemo, runDemo]);
 
   useEffect(() => {
     return () => {
