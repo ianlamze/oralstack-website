@@ -96,11 +96,11 @@ export default function ForMultiClinicPage() {
             What it costs
           </p>
           <div className="grid gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] p-7 md:p-9">
-            <div className="grid gap-2 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:gap-10 md:items-baseline">
-              <p className="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums leading-none">
+            <div className="grid gap-2 md:flex md:flex-wrap md:items-baseline md:gap-x-10">
+              <p className="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums leading-none md:max-w-full md:shrink-0">
                 $200<span className="text-2xl text-[var(--color-text-soft)]"> × clinics</span>
               </p>
-              <p className="text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[40ch]">
+              <p className="text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[40ch] md:min-w-[min(100%,12em)] md:basis-[12em] md:grow">
                 Pilot pricing applies per clinic. Core setup is included; legacy-record work,
                 optional connections, rollout sequence, controlled modules, and any group pricing
                 are recorded in the proposal and MSA.
