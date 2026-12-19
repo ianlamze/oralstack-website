@@ -71,9 +71,30 @@ const productAreas: ProductArea[] = [
   },
 ];
 
+const clinicLinks = [
+  { href: "/for-solo-clinics", label: "For one clinic" },
+  { href: "/for-multi-clinic", label: "For clinic groups" },
+];
+
+const mobileLinks = [
+  { href: "/customers", label: "Customers" },
+  { href: "/switching", label: "Switching & setup" },
+  { href: "/integrations", label: "Connections" },
+  { href: "/security", label: "Security" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/about", label: "About" },
+  { href: "/changelog", label: "Changelog" },
+];
+
+const mobileTrigger =
+  "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-md)] p-2 text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] lg:hidden";
+
 export default function Nav() {
   const [openMenu, setOpenMenu] = useState<"product" | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerReady, setDrawerReady] = useState(false);
+  const fallbackRef = useRef<HTMLDetailsElement | null>(null);
   const [productExpanded, setProductExpanded] = useState(true);
   const closeTimer = useRef<number | null>(null);
   const productTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -105,6 +126,14 @@ export default function Nav() {
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false);
     hamburgerRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    // Do not replace an open or focused menu if the page was used before hydration.
+    const fallback = fallbackRef.current;
+    if (fallback && !fallback.open && !fallback.contains(document.activeElement)) {
+      setDrawerReady(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -232,17 +261,45 @@ export default function Nav() {
             </a>
           </nav>
 
-          <button
-            ref={hamburgerRef}
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-drawer"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-md)] p-2 text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] lg:hidden"
-          >
-            <Menu className="h-6 w-6" aria-hidden />
-          </button>
+          {drawerReady ? (
+            <button
+              ref={hamburgerRef}
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={drawerOpen}
+              aria-controls={drawerOpen ? "mobile-drawer" : undefined}
+              className={mobileTrigger}
+            >
+              <Menu className="h-6 w-6" aria-hidden />
+            </button>
+          ) : (
+            <details ref={fallbackRef} className="lg:hidden" suppressHydrationWarning>
+              <summary
+                aria-label="Browse site"
+                className={`${mobileTrigger} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
+              >
+                <Menu className="h-6 w-6" aria-hidden />
+              </summary>
+              <nav
+                aria-label="Site navigation"
+                className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-[var(--color-border)] bg-[var(--color-surface-raised)] px-4 py-3 shadow-[var(--shadow-1)]"
+              >
+                {clinicLinks.map(({ href, label }) => (
+                  <DrawerLink key={href} href={href}>
+                    {label}
+                  </DrawerLink>
+                ))}
+                <DrawerLink href="/workflows">Workflows</DrawerLink>
+                {mobileLinks.map(({ href, label }) => (
+                  <DrawerLink key={href} href={href}>
+                    {label}
+                  </DrawerLink>
+                ))}
+                <DrawerLink href="/book-a-demo">Request a walkthrough</DrawerLink>
+              </nav>
+            </details>
+          )}
         </div>
       </Section>
 
@@ -434,12 +491,11 @@ export default function Nav() {
                   <p className="px-3 pb-1 text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                     Choose by clinic shape
                   </p>
-                  <DrawerLink href="/for-solo-clinics" onNavigate={closeDrawer}>
-                    For one clinic
-                  </DrawerLink>
-                  <DrawerLink href="/for-multi-clinic" onNavigate={closeDrawer}>
-                    For clinic groups
-                  </DrawerLink>
+                  {clinicLinks.map(({ href, label }) => (
+                    <DrawerLink key={href} href={href} onNavigate={closeDrawer}>
+                      {label}
+                    </DrawerLink>
+                  ))}
                 </div>
                 <button
                   type="button"
@@ -490,30 +546,11 @@ export default function Nav() {
                     </motion.ul>
                   )}
                 </AnimatePresence>
-                <DrawerLink href="/customers" onNavigate={closeDrawer}>
-                  Customers
-                </DrawerLink>
-                <DrawerLink href="/switching" onNavigate={closeDrawer}>
-                  Switching & setup
-                </DrawerLink>
-                <DrawerLink href="/integrations" onNavigate={closeDrawer}>
-                  Connections
-                </DrawerLink>
-                <DrawerLink href="/security" onNavigate={closeDrawer}>
-                  Security
-                </DrawerLink>
-                <DrawerLink href="/pricing" onNavigate={closeDrawer}>
-                  Pricing
-                </DrawerLink>
-                <DrawerLink href="/faq" onNavigate={closeDrawer}>
-                  FAQ
-                </DrawerLink>
-                <DrawerLink href="/about" onNavigate={closeDrawer}>
-                  About
-                </DrawerLink>
-                <DrawerLink href="/changelog" onNavigate={closeDrawer}>
-                  Changelog
-                </DrawerLink>
+                {mobileLinks.map(({ href, label }) => (
+                  <DrawerLink key={href} href={href} onNavigate={closeDrawer}>
+                    {label}
+                  </DrawerLink>
+                ))}
               </nav>
 
               <div className="border-t border-[var(--color-border)] p-4">
@@ -539,7 +576,7 @@ function DrawerLink({
   children,
 }: {
   href: string;
-  onNavigate: () => void;
+  onNavigate?: () => void;
   children: React.ReactNode;
 }) {
   return (
