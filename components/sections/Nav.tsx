@@ -83,6 +83,7 @@ export default function Nav() {
   const closeTimer = useRef<number | null>(null);
   const productTriggerRef = useRef<HTMLButtonElement | null>(null);
   const productPanelRef = useRef<HTMLDivElement | null>(null);
+  const homeRef = useRef<HTMLAnchorElement | null>(null);
   const hamburgerRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -149,11 +150,30 @@ export default function Nav() {
   useEffect(() => {
     if (!drawerOpen) return;
 
+    // Match Tailwind's lg breakpoint: after the drawer is hidden, desktop owns navigation.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const dismissOnDesktop = () => {
+      if (!desktop.matches) return;
+      const focus = document.activeElement;
+      if (focus === document.body || drawerRef.current?.contains(focus)) {
+        homeRef.current?.focus({ preventScroll: true });
+      }
+      setDrawerOpen(false);
+    };
+    if (desktop.matches) {
+      dismissOnDesktop();
+      return;
+    }
+    desktop.addEventListener("change", dismissOnDesktop);
+
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const focusFrame = window.requestAnimationFrame(() => drawerCloseRef.current?.focus());
+    const focusFrame = window.requestAnimationFrame(() => {
+      if (!desktop.matches) drawerCloseRef.current?.focus();
+    });
     const onKey = (event: KeyboardEvent) => {
+      if (desktop.matches) return;
       if (event.key === "Escape") {
         event.preventDefault();
         closeDrawer();
@@ -191,6 +211,7 @@ export default function Nav() {
 
     document.addEventListener("keydown", onKey);
     return () => {
+      desktop.removeEventListener("change", dismissOnDesktop);
       window.cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = original;
@@ -203,7 +224,7 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-surface-raised)]">
       <Section className="py-2.5">
         <div className="flex items-center justify-between gap-4">
-          <a href="/" aria-label="Oralstack home" className="inline-flex shrink-0">
+          <a ref={homeRef} href="/" aria-label="Oralstack home" className="inline-flex shrink-0">
             <Wordmark size="md" />
           </a>
 
