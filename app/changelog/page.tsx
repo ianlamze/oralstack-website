@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, ChevronDown, History, Settings2 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import { currentChangelog, historicalChangelog, type ChangelogEntry } from "@/content/changelog";
 import { productCapabilities } from "@/content/product-capabilities";
@@ -59,8 +60,9 @@ function formatDate(iso: string) {
 
 export default function ChangelogPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
+        variant="guide"
         eyebrow="Product updates"
         title="Product changes, with rollout state attached."
         lastUpdated="10 August 2026"
@@ -319,7 +321,7 @@ export default function ChangelogPage() {
           </div>
         </details>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 

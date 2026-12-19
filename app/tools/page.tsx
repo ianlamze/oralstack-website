@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -140,12 +141,11 @@ const featureCategories = [
 
 export default function ProductFeatureGuidePage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         eyebrow="Product guide"
         title="What the current Oralstack workspace covers."
-        variant="compact"
-        showMark={false}
+        variant="guide-compact"
       />
 
       <Section className="pb-6">
@@ -154,15 +154,12 @@ export default function ProductFeatureGuidePage() {
           workspace. This guide separates the guided standalone pilot, clinic setup, optional
           connections, and controlled rollouts.
         </p>
-        <nav
-          aria-label="Feature categories"
-          className="mt-4 flex gap-x-2 overflow-x-auto px-1 py-1 sm:flex-wrap"
-        >
+        <nav aria-label="Feature categories" className="mt-4 flex flex-wrap gap-x-2 px-1 py-1">
           {featureCategories.map(({ id, title }) => (
             <a
               key={id}
               href={`#${id}`}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-md)] px-2 text-sm font-medium text-[var(--color-tide-deep)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-11 max-w-full items-center rounded-[var(--radius-md)] px-2 text-sm font-medium text-[var(--color-tide-deep)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               {title}
             </a>
@@ -253,6 +250,6 @@ export default function ProductFeatureGuidePage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

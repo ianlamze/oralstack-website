@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -322,8 +323,9 @@ const groups: Group[] = [
 
 export default function FAQPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
+        variant="guide"
         eyebrow="Clinic evaluation FAQ"
         title="Answers for the clinic decision in front of you."
         lastUpdated="10 August 2026"
@@ -525,7 +527,7 @@ export default function FAQPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import MarkBullet from "@/components/ui/MarkBullet";
 import MagneticButton from "@/components/primitives/MagneticButton";
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Pricing" title="Guided pilot pricing." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader variant="guide" eyebrow="Pricing" title="Guided pilot pricing." />
 
       <Section className="pb-12">
         <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -210,7 +211,7 @@ export default function PricingPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
