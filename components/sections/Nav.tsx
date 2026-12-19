@@ -90,8 +90,13 @@ const mobileLinks = [
 const mobileTrigger =
   "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-md)] p-2 text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] lg:hidden";
 
+const productTrigger =
+  "inline-flex min-h-[44px] items-center gap-1 rounded-[var(--radius-md)] px-3 py-2 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]";
+
 export default function Nav() {
   const [openMenu, setOpenMenu] = useState<"product" | null>(null);
+  const [productReady, setProductReady] = useState(false);
+  const productFallbackRef = useRef<HTMLAnchorElement | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerReady, setDrawerReady] = useState(false);
   const fallbackRef = useRef<HTMLDetailsElement | null>(null);
@@ -130,6 +135,9 @@ export default function Nav() {
 
   useEffect(() => {
     // Do not replace an open or focused menu if the page was used before hydration.
+    if (productFallbackRef.current !== document.activeElement) {
+      setProductReady(true);
+    }
     const fallback = fallbackRef.current;
     if (fallback && !fallback.open && !fallback.contains(document.activeElement)) {
       setDrawerReady(true);
@@ -210,24 +218,31 @@ export default function Nav() {
           </a>
 
           <nav className="hidden lg:flex items-center gap-1 text-sm">
-            <button
-              ref={productTriggerRef}
-              type="button"
-              aria-expanded={productOpen}
-              aria-controls="product-mega"
-              onClick={openProductMenu}
-              onMouseEnter={openProductMenu}
-              onMouseLeave={scheduleCloseMenu}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--radius-md)] px-3 py-2 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-            >
-              Product
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                  productOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden
-              />
-            </button>
+            {productReady ? (
+              <button
+                ref={productTriggerRef}
+                type="button"
+                aria-expanded={productOpen}
+                aria-controls="product-mega"
+                onClick={openProductMenu}
+                onMouseEnter={openProductMenu}
+                onMouseLeave={scheduleCloseMenu}
+                className={productTrigger}
+              >
+                Product
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                    productOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            ) : (
+              <a ref={productFallbackRef} href="/workflows" className={productTrigger}>
+                Product
+                <ChevronDown className="invisible h-3.5 w-3.5" aria-hidden />
+              </a>
+            )}
 
             <a
               href="/customers"
