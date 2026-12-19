@@ -82,9 +82,17 @@ export default function Nav() {
   const [productExpanded, setProductExpanded] = useState(true);
   const closeTimer = useRef<number | null>(null);
   const productTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const productPanelRef = useRef<HTMLDivElement | null>(null);
   const hamburgerRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
   const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
+
+  const insideProductMenu = useCallback((target: EventTarget | null) => {
+    return (
+      target instanceof Node &&
+      (target === productTriggerRef.current || Boolean(productPanelRef.current?.contains(target)))
+    );
+  }, []);
 
   const openProductMenu = () => {
     if (closeTimer.current !== null) {
@@ -96,7 +104,10 @@ export default function Nav() {
 
   const scheduleCloseMenu = () => {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 120);
+    closeTimer.current = window.setTimeout(() => {
+      closeTimer.current = null;
+      if (!insideProductMenu(document.activeElement)) setOpenMenu(null);
+    }, 120);
   };
 
   const closeMenu = useCallback(() => {
@@ -127,13 +138,13 @@ export default function Nav() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || drawerOpen) return;
       if (openMenu === "product") {
+        if (insideProductMenu(document.activeElement)) productTriggerRef.current?.focus();
         closeMenu();
-        productTriggerRef.current?.focus();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [openMenu, drawerOpen, closeMenu]);
+  }, [openMenu, drawerOpen, closeMenu, insideProductMenu]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -197,14 +208,20 @@ export default function Nav() {
           </a>
 
           {/* On narrow desktops, allow a second row without covering anchor targets. */}
-          <nav className="hidden items-center gap-1 text-sm lg:flex lg:max-[73rem]:min-w-0 lg:max-[73rem]:flex-wrap lg:max-[73rem]:justify-end lg:max-[73rem]:gap-y-0 lg:max-[73rem]:[&>*]:py-[clamp(0.1875rem,calc(0.8125rem_-_0.3125rem_*_var(--site-type-scale)),0.5rem)]">
+          <nav className="hidden items-center gap-1 [&>:not(#product-mega)]:text-sm lg:flex lg:max-[73rem]:min-w-0 lg:max-[73rem]:flex-wrap lg:max-[73rem]:justify-end lg:max-[73rem]:gap-y-0 lg:max-[73rem]:[&>:not(#product-mega)]:py-[clamp(0.1875rem,calc(0.8125rem_-_0.3125rem_*_var(--site-type-scale)),0.5rem)]">
             {productReady ? (
               <button
                 ref={productTriggerRef}
                 type="button"
                 aria-expanded={productOpen}
                 aria-controls="product-mega"
-                onClick={openProductMenu}
+                onClick={(event) => {
+                  if (event.detail === 0 && productOpen) closeMenu();
+                  else openProductMenu();
+                }}
+                onBlur={(event) => {
+                  if (productOpen && !insideProductMenu(event.relatedTarget)) closeMenu();
+                }}
                 onMouseEnter={openProductMenu}
                 onMouseLeave={scheduleCloseMenu}
                 className={productTrigger}
@@ -222,6 +239,147 @@ export default function Nav() {
                 Product
                 <ChevronDown className="invisible h-3.5 w-3.5" aria-hidden />
               </a>
+            )}
+            {productOpen && (
+              <motion.div
+                ref={productPanelRef}
+                id="product-mega"
+                role="region"
+                aria-label="Product"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={openProductMenu}
+                onMouseLeave={scheduleCloseMenu}
+                onBlur={(event) => {
+                  if (!insideProductMenu(event.relatedTarget)) closeMenu();
+                }}
+                className="absolute inset-x-0 top-full z-50 hidden px-6 pt-3 md:px-10 lg:block"
+              >
+                <div className="mx-auto w-full max-w-[1100px]">
+                  {/* Leave room for the wrapped masthead and the gap above the panel. */}
+                  <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-elevated)]">
+                    <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+                      <div className="p-6 md:p-7">
+                        <p className="mb-4 text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                          Clinic system
+                        </p>
+                        <ul className="grid gap-1 sm:grid-cols-2">
+                          {productAreas.map(({ href, label, desc }) => (
+                            <li key={label}>
+                              <a
+                                href={href}
+                                onClick={closeMenu}
+                                className="group flex gap-3 rounded-[var(--radius-md)] p-3 hover:bg-[var(--color-canvas-tinted)] transition-colors"
+                              >
+                                <span className="grid gap-0.5">
+                                  <span className="text-sm font-medium text-[var(--color-text)]">
+                                    {label}
+                                  </span>
+                                  <span className="text-xs text-[var(--color-text-muted)] leading-snug">
+                                    {desc}
+                                  </span>
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-5 grid gap-3 border-t border-[var(--color-border)] pt-4 text-xs">
+                          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                            <span className="font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+                              Clinic fit
+                            </span>
+                            <a
+                              href="/for-solo-clinics"
+                              onClick={closeMenu}
+                              className="font-medium text-[var(--color-tide-deep)] transition-colors hover:text-[var(--color-text)]"
+                            >
+                              For one clinic →
+                            </a>
+                            <a
+                              href="/for-multi-clinic"
+                              onClick={closeMenu}
+                              className="font-medium text-[var(--color-tide-deep)] transition-colors hover:text-[var(--color-text)]"
+                            >
+                              For clinic groups →
+                            </a>
+                          </div>
+                          <div className="flex flex-wrap gap-x-5 gap-y-2">
+                            <a
+                              href="/customers"
+                              onClick={closeMenu}
+                              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                            >
+                              Customers →
+                            </a>
+                            <a
+                              href="/integrations"
+                              onClick={closeMenu}
+                              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                            >
+                              Integrations →
+                            </a>
+                            <a
+                              href="/security"
+                              onClick={closeMenu}
+                              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                            >
+                              Security →
+                            </a>
+                            <a
+                              href="/faq"
+                              onClick={closeMenu}
+                              className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                            >
+                              FAQ →
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <a
+                        href="/switching"
+                        onClick={closeMenu}
+                        className="group relative grid content-between gap-6 border-t border-[var(--color-border)] p-6 transition-colors hover:bg-[var(--color-surface-hover)] md:border-l md:border-t-0 md:p-7"
+                      >
+                        <div>
+                          <p className="text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                            Guided clinic setup
+                          </p>
+                          <h3 className="mt-3 text-base font-semibold leading-snug text-[var(--color-text)]">
+                            Start with Oralstack as your clinic system.
+                          </h3>
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                            We map the clinic day with your team, configure the core workflows, and
+                            review any existing-system connection you need.
+                          </p>
+                        </div>
+
+                        <div className="grid gap-2 text-xs text-[var(--color-text-muted)]">
+                          {[
+                            "Standalone clinic configuration",
+                            "Patient and schedule setup",
+                            "Optional connections reviewed",
+                          ].map((point) => (
+                            <span key={point} className="flex items-center gap-2">
+                              <ShieldCheck
+                                className="h-3.5 w-3.5 text-[var(--color-tide-deep)]"
+                                aria-hidden
+                              />
+                              {point}
+                            </span>
+                          ))}
+                        </div>
+
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-tide-deep)] transition-all group-hover:gap-2">
+                          See guided setup <ArrowRight className="h-3 w-3" aria-hidden />
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             )}
 
             <a
@@ -297,147 +455,6 @@ export default function Nav() {
           )}
         </div>
       </Section>
-
-      <AnimatePresence>
-        {productOpen && (
-          <motion.div
-            id="product-mega"
-            role="region"
-            aria-label="Product"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            onMouseEnter={openProductMenu}
-            onMouseLeave={scheduleCloseMenu}
-            className="absolute inset-x-0 top-full z-50 hidden px-6 pt-3 md:px-10 lg:block"
-          >
-            <div className="mx-auto w-full max-w-[1100px]">
-              {/* Leave room for the wrapped masthead and the gap above the panel. */}
-              <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-elevated)]">
-                <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-                  <div className="p-6 md:p-7">
-                    <p className="mb-4 text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
-                      Clinic system
-                    </p>
-                    <ul className="grid gap-1 sm:grid-cols-2">
-                      {productAreas.map(({ href, label, desc }) => (
-                        <li key={label}>
-                          <a
-                            href={href}
-                            onClick={closeMenu}
-                            className="group flex gap-3 rounded-[var(--radius-md)] p-3 hover:bg-[var(--color-canvas-tinted)] transition-colors"
-                          >
-                            <span className="grid gap-0.5">
-                              <span className="text-sm font-medium text-[var(--color-text)]">
-                                {label}
-                              </span>
-                              <span className="text-xs text-[var(--color-text-muted)] leading-snug">
-                                {desc}
-                              </span>
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 grid gap-3 border-t border-[var(--color-border)] pt-4 text-xs">
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                        <span className="font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
-                          Clinic fit
-                        </span>
-                        <a
-                          href="/for-solo-clinics"
-                          onClick={closeMenu}
-                          className="font-medium text-[var(--color-tide-deep)] transition-colors hover:text-[var(--color-text)]"
-                        >
-                          For one clinic →
-                        </a>
-                        <a
-                          href="/for-multi-clinic"
-                          onClick={closeMenu}
-                          className="font-medium text-[var(--color-tide-deep)] transition-colors hover:text-[var(--color-text)]"
-                        >
-                          For clinic groups →
-                        </a>
-                      </div>
-                      <div className="flex flex-wrap gap-x-5 gap-y-2">
-                        <a
-                          href="/customers"
-                          onClick={closeMenu}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                        >
-                          Customers →
-                        </a>
-                        <a
-                          href="/integrations"
-                          onClick={closeMenu}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                        >
-                          Integrations →
-                        </a>
-                        <a
-                          href="/security"
-                          onClick={closeMenu}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                        >
-                          Security →
-                        </a>
-                        <a
-                          href="/faq"
-                          onClick={closeMenu}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                        >
-                          FAQ →
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <a
-                    href="/switching"
-                    onClick={closeMenu}
-                    className="group relative grid content-between gap-6 border-t border-[var(--color-border)] p-6 transition-colors hover:bg-[var(--color-surface-hover)] md:border-l md:border-t-0 md:p-7"
-                  >
-                    <div>
-                      <p className="text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
-                        Guided clinic setup
-                      </p>
-                      <h3 className="mt-3 text-base font-semibold leading-snug text-[var(--color-text)]">
-                        Start with Oralstack as your clinic system.
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                        We map the clinic day with your team, configure the core workflows, and
-                        review any existing-system connection you need.
-                      </p>
-                    </div>
-
-                    <div className="grid gap-2 text-xs text-[var(--color-text-muted)]">
-                      {[
-                        "Standalone clinic configuration",
-                        "Patient and schedule setup",
-                        "Optional connections reviewed",
-                      ].map((point) => (
-                        <span key={point} className="flex items-center gap-2">
-                          <ShieldCheck
-                            className="h-3.5 w-3.5 text-[var(--color-tide-deep)]"
-                            aria-hidden
-                          />
-                          {point}
-                        </span>
-                      ))}
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-tide-deep)] transition-all group-hover:gap-2">
-                      See guided setup <ArrowRight className="h-3 w-3" aria-hidden />
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {drawerOpen && (
