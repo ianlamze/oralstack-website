@@ -6,8 +6,8 @@ const sameDayBilling = dfiSynergy.stats[3];
 
 export default function CustomerEvidence() {
   return (
-    <Section className="pt-3 pb-7 md:pt-4 md:pb-10" aria-label="Pilot evidence and pricing">
-      <div className="home-clinic-proof grid items-start gap-5 border-t border-[var(--color-line)] pt-6 lg:gap-12">
+    <Section className="pb-9 md:pb-11" aria-label="Pilot evidence and pricing">
+      <div className="home-clinic-proof grid items-start gap-6 border-t border-[var(--color-line)] pt-7 lg:gap-12">
         <article
           id="customer-evidence"
           aria-labelledby="customer-evidence-heading"

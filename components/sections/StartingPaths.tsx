@@ -16,9 +16,9 @@ export default function StartingPaths() {
     <Section
       data-testid="starting-paths"
       aria-labelledby="starting-paths-heading"
-      className="pt-1 pb-6 md:pb-9"
+      className="pb-9 md:pb-11"
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-[var(--color-line)] pt-5">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-[var(--color-line)] pt-6 md:pt-7">
         <div>
           <h2 id="starting-paths-heading" className="home-section-heading">
             Start standalone
@@ -27,7 +27,7 @@ export default function StartingPaths() {
             If you need to keep another system connected, we review that separately.
           </p>
         </div>
-        <ul className="flex flex-wrap gap-x-4">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
           {paths.map((path) => (
             <li key={path.href}>
               <a
