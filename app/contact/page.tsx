@@ -132,19 +132,33 @@ export default function ContactPage() {
 
       <Section id="request" className="scroll-mt-28 pb-24 md:pb-32">
         <div className="max-w-[820px]">
-          <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
-            You can also{" "}
-            <a
-              href={`mailto:${contactChannels.email}`}
-              className="font-medium text-[var(--color-tide-deep)] underline underline-offset-4"
-            >
-              email us about your request
-            </a>
-            . Do not include patient, clinical, credential or security-finding data.
+          <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)] [@media(scripting:none)]:hidden">
+            <RequestEmail />
           </p>
+          {/* Cloudflare leaves noscript content intact so the email link works without its decoder. */}
+          <noscript>
+            <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              <RequestEmail />
+            </p>
+          </noscript>
           <ContactTabs />
         </div>
       </Section>
     </main>
+  );
+}
+
+function RequestEmail() {
+  return (
+    <>
+      You can also{" "}
+      <a
+        href={`mailto:${contactChannels.email}`}
+        className="font-medium text-[var(--color-tide-deep)] underline underline-offset-4"
+      >
+        email us about your request
+      </a>
+      . Do not include patient, clinical, credential or security-finding data.
+    </>
   );
 }
