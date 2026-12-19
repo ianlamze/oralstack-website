@@ -8,8 +8,8 @@ export default function HomePage() {
   return (
     <SiteGuideMain className="home-visit">
       <Hero />
-      <StartingPaths />
       <CustomerEvidence />
+      <StartingPaths />
       <CTA />
     </SiteGuideMain>
   );

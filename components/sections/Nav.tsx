@@ -1,20 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  CalendarClock,
-  ClipboardList,
-  BarChart3,
-  Receipt,
-  ShieldCheck,
-  Stethoscope,
-  Users,
-  Menu,
-  X,
-  ChevronDown,
-  ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
+import { ShieldCheck, Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Section from "@/components/primitives/Section";
 import Wordmark from "@/components/ui/Wordmark";
@@ -23,7 +10,6 @@ type ProductArea = {
   href: string;
   label: string;
   desc: string;
-  Icon: LucideIcon;
 };
 
 const productAreas: ProductArea[] = [
@@ -31,43 +17,36 @@ const productAreas: ProductArea[] = [
     href: "/workflows#run-the-day",
     label: "Run the day",
     desc: "Command, appointments, inbox, requests and daily huddle.",
-    Icon: CalendarClock,
   },
   {
     href: "/workflows#patient-care",
     label: "Patient care",
     desc: "Patient folders, charting, treatment plans and perio.",
-    Icon: Stethoscope,
   },
   {
     href: "/workflows#checkout-money",
     label: "Checkout & money",
     desc: "Reviewed checkout, receipts, billing tasks and receivables.",
-    Icon: Receipt,
   },
   {
     href: "/workflows#patient-access",
     label: "Patient access",
     desc: "Intake, portal, find-a-time requests and secure messaging.",
-    Icon: Users,
   },
   {
     href: "/workflows#clinic-operations",
     label: "Clinic operations",
     desc: "Inventory, estimated usage, lab, suppliers and staff ops.",
-    Icon: ClipboardList,
   },
   {
     href: "/workflows#insights",
     label: "Insights",
     desc: "Clinic KPIs, reports and read-only provider performance.",
-    Icon: BarChart3,
   },
   {
     href: "/workflows#organization-security",
     label: "Organization & security",
     desc: "People, roles, settings, access controls and audit history.",
-    Icon: ShieldCheck,
   },
 ];
 
@@ -210,7 +189,7 @@ export default function Nav() {
   const productOpen = openMenu === "product";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-1)]">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[var(--color-surface-raised)]">
       <Section className="py-2.5">
         <div className="flex items-center justify-between gap-4">
           <a href="/" aria-label="Oralstack home" className="inline-flex shrink-0">
@@ -271,7 +250,7 @@ export default function Nav() {
             </a>
             <a
               href="/book-a-demo"
-              className="ml-2 inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-4 py-2 text-[var(--color-canvas)] shadow-[var(--shadow-1)] transition-colors hover:bg-[var(--color-tide-deep)]"
+              className="ml-2 inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] px-3 py-2 text-sm font-semibold text-[var(--color-tide-deep)] underline-offset-4 hover:underline"
             >
               Request a walkthrough
             </a>
@@ -342,16 +321,13 @@ export default function Nav() {
                       Clinic system
                     </p>
                     <ul className="grid gap-1 sm:grid-cols-2">
-                      {productAreas.map(({ href, label, desc, Icon }) => (
+                      {productAreas.map(({ href, label, desc }) => (
                         <li key={label}>
                           <a
                             href={href}
                             onClick={closeMenu}
                             className="group flex gap-3 rounded-[var(--radius-md)] p-3 hover:bg-[var(--color-canvas-tinted)] transition-colors"
                           >
-                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-canvas)] text-[var(--color-tide-deep)] group-hover:border-[var(--color-tide)] transition-colors">
-                              <Icon className="h-4 w-4" aria-hidden />
-                            </span>
                             <span className="grid gap-0.5">
                               <span className="text-sm font-medium text-[var(--color-text)]">
                                 {label}
@@ -421,7 +397,7 @@ export default function Nav() {
                   <a
                     href="/switching"
                     onClick={closeMenu}
-                    className="group relative grid content-between gap-6 border-t border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 transition-colors hover:bg-[var(--color-surface-hover)] md:border-l md:border-t-0 md:p-7"
+                    className="group relative grid content-between gap-6 border-t border-[var(--color-border)] p-6 transition-colors hover:bg-[var(--color-surface-hover)] md:border-l md:border-t-0 md:p-7"
                   >
                     <div>
                       <p className="text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
@@ -539,16 +515,13 @@ export default function Nav() {
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       className="mb-2 grid gap-1 overflow-hidden"
                     >
-                      {productAreas.map(({ href, label, desc, Icon }) => (
+                      {productAreas.map(({ href, label, desc }) => (
                         <li key={label}>
                           <a
                             href={href}
                             onClick={closeDrawer}
                             className="flex gap-3 rounded-[var(--radius-md)] px-3 py-2.5 hover:bg-[var(--color-canvas-tinted)] transition-colors"
                           >
-                            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] text-[var(--color-tide-deep)]">
-                              <Icon className="h-3.5 w-3.5" aria-hidden />
-                            </span>
                             <span className="grid gap-0.5">
                               <span className="text-sm font-medium text-[var(--color-text)]">
                                 {label}

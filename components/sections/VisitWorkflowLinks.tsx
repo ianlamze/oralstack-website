@@ -6,17 +6,17 @@ import { track } from "@/lib/analytics";
 
 export default function VisitWorkflowLinks() {
   return (
-    <ol className="mt-3 divide-y divide-[var(--color-line)]">
+    <ol className="home-clinic-step-list mt-2 min-w-0">
       {visitSteps.map((step, index) => (
-        <li key={step.slug}>
+        <li key={step.slug} className="min-w-0 border-t border-[var(--color-line)]">
           <a
             href={`/workflows/#${step.slug}`}
-            className="grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius-md)] px-2 py-3 hover:bg-[var(--color-canvas-tinted)] focus-visible:bg-[var(--color-canvas-tinted)]"
+            className="grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 py-3 pr-2 hover:bg-[var(--color-canvas-tinted)] focus-visible:bg-[var(--color-canvas-tinted)]"
             onClick={() => track("wizard_pain_picked", { pain: step.slug })}
           >
             <span
               aria-hidden
-              className="text-xs font-medium tabular-nums text-[var(--color-tide-deep)]"
+              className="mt-0.5 text-xs font-medium tabular-nums text-[var(--color-text-muted)]"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

@@ -363,6 +363,43 @@ body:has(.deck-mode) {
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.04em;
   line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+/* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
+.home-clinic-stage {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4rem);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(21rem * var(--site-type-scale))), 1fr)
+  );
+}
+
+.home-clinic-step-list {
+  display: grid;
+}
+
+@media (min-width: 48rem) {
+  .home-clinic-step-list {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, calc(12rem * var(--site-type-scale))), 1fr)
+    );
+    gap: 1.5rem;
+  }
+
+  .home-clinic-proof {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .home-clinic-pricing {
+    border-top: 0;
+    border-inline-start: 1px solid var(--color-line);
+    padding-block-start: 0;
+    padding-inline-start: 1.5rem;
+  }
 }
 
 .home-section-heading {
