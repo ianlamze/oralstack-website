@@ -14,7 +14,7 @@ import {
   ScrollText,
   ShieldCheck,
 } from "lucide-react";
-import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain, SiteGuideTitle } from "@/components/primitives/SiteGuideTypography";
 import PublicEmailLink from "@/components/primitives/PublicEmailLink";
 import Section from "@/components/primitives/Section";
 
@@ -208,22 +208,26 @@ const trustAtAGlance = [
 
 export default function SecurityPage() {
   return (
-    <main className="[overflow-wrap:anywhere]">
-      <PageHeader eyebrow="Trust" title="Security & compliance." />
-
-      <Section className="pb-12">
-        <p className="max-w-[68ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
-          Oralstack handles dental clinic records, so its security claims need evidence and clear
-          boundaries. This summary reflects repository evidence reviewed through 6 August 2026; the
-          latest recorded production-flag snapshot is dated 20 July 2026. Deployment details must be
-          reconfirmed during procurement.
-        </p>
+    <SiteGuideMain className="wrap-anywhere">
+      <Section className="pb-8 pt-10 md:pb-10 md:pt-14">
+        <div className="grid max-w-[820px] gap-3 md:gap-4">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">Trust</p>
+          <SiteGuideTitle className="text-balance text-3xl leading-tight tracking-tight md:text-5xl">
+            Security &amp; compliance.
+          </SiteGuideTitle>
+          <p className="max-w-[68ch] text-sm text-[var(--color-text-muted)] leading-relaxed md:text-base">
+            Oralstack handles dental clinic records, so its security claims need evidence and clear
+            boundaries. This summary reflects repository evidence reviewed through 6 August 2026;
+            the latest recorded production-flag snapshot is dated 20 July 2026. Deployment details
+            must be reconfirmed during procurement.
+          </p>
+        </div>
       </Section>
 
       <Section className="pb-12">
         <div
           data-testid="security-trust-actions"
-          className="grid max-w-[920px] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 md:p-8"
+          className="grid max-w-[1060px] gap-6 border-t border-[var(--color-border)] pt-5 md:pt-6"
         >
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
             <div>
@@ -253,12 +257,9 @@ export default function SecurityPage() {
                 </a>
               </div>
             </div>
-            <dl className="grid grid-cols-2 gap-2">
+            <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(8rem*var(--site-type-scale))),1fr))] gap-x-5 gap-y-2">
               {trustAtAGlance.map((item) => (
-                <div
-                  key={item.term}
-                  className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-4"
-                >
+                <div key={item.term} className="min-w-0 border-t border-[var(--color-border)] py-3">
                   <dt className="text-detail-10 font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
                     {item.term}
                   </dt>
@@ -334,7 +335,10 @@ export default function SecurityPage() {
         >
           <ul className="grid gap-3">
             {complianceItems.map((c) => (
-              <li key={c.title} className="flex flex-wrap items-start gap-4 site-card p-5 md:p-6">
+              <li
+                key={c.title}
+                className="flex flex-wrap items-start gap-4 border-t border-[var(--color-border)] py-4"
+              >
                 <ComplianceStatusPill status={c.status} />
                 <div className="grid min-w-0 flex-[1_0_min(100%,10ch)] gap-1">
                   <p className="text-sm font-semibold text-[var(--color-text)]">{c.title}</p>
@@ -362,7 +366,7 @@ export default function SecurityPage() {
               <li key={d.label}>
                 <a
                   href={d.href}
-                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-4 items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-5 py-4 hover:border-[var(--color-ink)] transition-colors"
+                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-4 items-center border-t border-[var(--color-border)] py-4 hover:border-[var(--color-ink)] transition-colors"
                 >
                   <span
                     aria-hidden
@@ -421,7 +425,7 @@ export default function SecurityPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
@@ -448,8 +452,11 @@ function SectionGroup({
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <li key={item.title} className="grid gap-3 site-card p-6">
-              <div className="inline-flex items-center justify-center h-10 w-10 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
+            <li
+              key={item.title}
+              className="grid content-start gap-3 border-t border-[var(--color-border)] py-4"
+            >
+              <div className="inline-flex items-center h-7 text-[var(--color-tide-deep)]">
                 <Icon className="size-5" />
               </div>
               <h3 className="text-base font-semibold tracking-tight text-[var(--color-text)]">
@@ -487,7 +494,7 @@ function ResponsiveSection({
       <h2 className="max-w-[40ch] text-2xl font-semibold tracking-tight md:text-3xl">{heading}</h2>
       <details
         open={defaultOpen}
-        className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4 md:hidden"
+        className="group border-y border-[var(--color-border)] py-2 md:hidden"
       >
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[var(--color-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-4">
           {disclosureLabel}
