@@ -223,14 +223,14 @@ export default function MobileWorkflowCatalog() {
                       onClick={() => selectWorkflow(workflow.slug)}
                       className="flex min-h-[72px] w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)]"
                     >
-                      <span className="text-[10px] font-semibold tabular-nums text-[var(--color-text-soft)]">
+                      <span className="text-detail-10 font-semibold tabular-nums text-[var(--color-text-soft)]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold leading-snug text-[var(--color-text)]">
                           {workflow.eyebrow}
                         </span>
-                        <span className="mt-1 block text-[11px] font-medium text-[var(--color-tide-deep)]">
+                        <span className="mt-1 block text-detail-11 font-medium text-[var(--color-tide-deep)]">
                           {capabilityAvailabilityLabels[workflow.availability]}
                         </span>
                       </span>
@@ -271,7 +271,7 @@ export default function MobileWorkflowCatalog() {
                               key={feature.title}
                               className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas)] p-4"
                             >
-                              <p className="text-[11px] font-medium text-[var(--color-tide-deep)]">
+                              <p className="text-detail-11 font-medium text-[var(--color-tide-deep)]">
                                 {capabilityAvailabilityLabels[feature.availability]}
                               </p>
                               <h5 className="mt-1.5 text-sm font-semibold tracking-tight">

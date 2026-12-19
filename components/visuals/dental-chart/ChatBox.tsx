@@ -22,10 +22,10 @@ const ChatBox = forwardRef<HTMLTextAreaElement, ChatBoxProps>(function ChatBox(
   const canApply = isUndo || commands.length > 0;
 
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4">
+    <div className="site-card p-4">
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-soft)]">
+          <p className="text-detail-10 font-semibold uppercase tracking-[0.2em] text-[var(--color-text-soft)]">
             Dental chat box
           </p>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">

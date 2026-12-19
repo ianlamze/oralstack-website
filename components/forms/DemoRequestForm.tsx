@@ -49,7 +49,7 @@ export default function DemoRequestForm() {
               data-testid="request-context"
               className="mb-3 grid gap-1 border-b border-[var(--color-border)] pb-3"
             >
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                 Continuing from {REQUEST_SOURCES[source].label}
               </p>
               <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">

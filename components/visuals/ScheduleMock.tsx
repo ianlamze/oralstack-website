@@ -269,9 +269,9 @@ export default function ScheduleMock() {
   return (
     <div
       ref={containerRef}
-      className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4 sm:p-5 md:p-6 max-w-[560px] mx-auto md:mx-0 shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
+      className="site-card p-4 sm:p-5 md:p-6 max-w-[560px] mx-auto md:mx-0 shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
     >
-      <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
+      <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
         <span className="flex items-center gap-1.5 flex-wrap">
           <span>Schedule · Mon 27 Apr</span>
           <span aria-hidden className="text-[var(--color-text-soft)]">
@@ -295,7 +295,7 @@ export default function ScheduleMock() {
         {chairs.map((c) => (
           <div
             key={c}
-            className="text-[10px] sm:text-[11px] font-medium text-[var(--color-text-muted)] pb-2 text-center"
+            className="text-detail-10 sm:text-detail-11 font-medium text-[var(--color-text-muted)] pb-2 text-center"
           >
             {c}
           </div>
@@ -304,7 +304,7 @@ export default function ScheduleMock() {
         {hours.map((h, i) => (
           <div
             key={`hour-${h}`}
-            className="text-[9px] sm:text-[10px] text-[var(--color-text-soft)] tabular-nums pt-1"
+            className="text-detail-9 sm:text-detail-10 text-[var(--color-text-soft)] tabular-nums pt-1"
             style={{ gridColumn: 1, gridRow: i + 2 }}
           >
             {String(h).padStart(2, "0")}:00
@@ -378,7 +378,7 @@ export default function ScheduleMock() {
               }}
               onDragEnd={(_, info) => handleDragEnd(a, info)}
               aria-label={`${a.label}, Chair ${a.chair + 1}, ${String(a.start).padStart(2, "0")}:00 to ${String(a.start + a.len).padStart(2, "0")}:00. Drag to reschedule.`}
-              className="rounded-md border px-1.5 sm:px-2 py-1 sm:py-1.5 text-[10px] sm:text-[11px] font-medium leading-tight text-[var(--color-ink)] m-0.5 overflow-hidden cursor-grab text-left touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="rounded-md border px-1.5 sm:px-2 py-1 sm:py-1.5 text-detail-10 sm:text-detail-11 font-medium leading-tight text-[var(--color-ink)] m-0.5 overflow-hidden cursor-grab text-left touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
               style={{
                 gridColumn: a.chair + 2,
                 gridRow: `${a.start - 8 + 2} / span ${a.len}`,
@@ -387,7 +387,7 @@ export default function ScheduleMock() {
                 opacity: isDragging ? 0.92 : 1,
               }}
             >
-              <div className="text-[9px] sm:text-[10px] tabular-nums text-[var(--color-text-muted)] pointer-events-none">
+              <div className="text-detail-9 sm:text-detail-10 tabular-nums text-[var(--color-text-muted)] pointer-events-none">
                 {String(a.start).padStart(2, "0")}:00
               </div>
               <div className="truncate sm:whitespace-normal pointer-events-none">{a.label}</div>
@@ -396,7 +396,7 @@ export default function ScheduleMock() {
         })}
       </div>
 
-      <div className="mt-4 sm:mt-5 flex items-center justify-between text-[10px] sm:text-[11px] text-[var(--color-text-soft)] gap-3 min-h-[20px]">
+      <div className="mt-4 sm:mt-5 flex items-center justify-between text-detail-10 sm:text-detail-11 text-[var(--color-text-soft)] gap-3 min-h-[20px]">
         <span aria-live="polite" className="grid">
           <AnimatePresence mode="wait" initial={false}>
             {toast ? (

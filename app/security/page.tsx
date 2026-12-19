@@ -260,7 +260,7 @@ export default function SecurityPage() {
                   key={item.term}
                   className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-4"
                 >
-                  <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                  <dt className="text-detail-10 font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
                     {item.term}
                   </dt>
                   <dd className="mt-1 text-sm font-semibold leading-snug text-[var(--color-text)]">
@@ -274,7 +274,7 @@ export default function SecurityPage() {
             aria-label="Security page sections"
             className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--color-border)] pt-4"
           >
-            <span className="w-full text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] sm:w-auto">
+            <span className="w-full text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] sm:w-auto">
               On this page
             </span>
             {securitySections.map((item) => (
@@ -337,7 +337,7 @@ export default function SecurityPage() {
             {complianceItems.map((c) => (
               <li
                 key={c.title}
-                className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 md:p-6"
+                className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 site-card p-5 md:p-6"
               >
                 <ComplianceStatusPill status={c.status} />
                 <div className="grid gap-1">
@@ -452,10 +452,7 @@ function SectionGroup({
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <li
-              key={item.title}
-              className="grid gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6"
-            >
+            <li key={item.title} className="grid gap-3 site-card p-6">
               <div className="inline-flex items-center justify-center h-10 w-10 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
                 <Icon className="size-5" />
               </div>
@@ -540,7 +537,7 @@ function ComplianceStatusPill({ status }: { status: ComplianceItem["status"] }) 
   const t = map[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 self-start text-[10px] uppercase tracking-[0.1em] font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap ${t.bg} ${t.fg} ${t.border}`}
+      className={`inline-flex items-center gap-1 self-start text-detail-10 uppercase tracking-[0.1em] font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap ${t.bg} ${t.fg} ${t.border}`}
     >
       <t.Icon className="size-2.5" aria-hidden />
       {t.label}

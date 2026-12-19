@@ -64,7 +64,7 @@ export default function ConditionPalette({
     <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
       <aside className="grid gap-3">
         <label className="block">
-          <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <span className="mb-1.5 block text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Search chart items
           </span>
           <input
@@ -76,7 +76,7 @@ export default function ConditionPalette({
         </label>
 
         <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Tools
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -104,7 +104,7 @@ export default function ConditionPalette({
         </div>
 
         <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Chart as
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -124,7 +124,7 @@ export default function ConditionPalette({
         </div>
 
         <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             View
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -171,11 +171,11 @@ export default function ConditionPalette({
         )}
       </aside>
 
-      <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4">
+      <div className="site-card p-4">
         <div className="grid gap-4">
           {visibleGroups.map((group) => (
             <div key={group.label}>
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--color-text-soft)]">
+              <p className="mb-2 text-detail-10 font-semibold uppercase tracking-[0.2em] text-[var(--color-text-soft)]">
                 {group.label}
               </p>
               <div className="flex flex-wrap gap-2">

@@ -73,11 +73,11 @@ export default function ContactPage() {
                   href={c.href}
                   target={c.external ? "_blank" : undefined}
                   rel={c.external ? "noopener noreferrer" : undefined}
-                  className="group block h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 hover:border-[var(--color-border-strong)] transition-colors"
+                  className="group block h-full site-card p-6 hover:border-[var(--color-border-strong)] transition-colors"
                 >
                   <div className="flex items-center gap-2 text-[var(--color-tide-deep)]">
                     <Icon className="size-4" aria-hidden />
-                    <span className="text-[10px] font-medium uppercase tracking-[0.16em]">
+                    <span className="text-detail-10 font-medium uppercase tracking-[0.16em]">
                       {c.eyebrow}
                     </span>
                   </div>

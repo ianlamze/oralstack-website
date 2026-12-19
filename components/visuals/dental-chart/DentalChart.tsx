@@ -238,7 +238,7 @@ export default function DentalChart({
   return (
     <div className={`grid gap-4 min-w-0 ${className ?? ""}`}>
       {(caption || patientLabel) && (
-        <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3 min-w-0">
+        <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3 min-w-0">
           {caption && (
             <span className="flex items-center gap-1.5 min-w-0 shrink-0">
               <span>{caption}</span>
@@ -320,25 +320,27 @@ function SelectedDetail({
     <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-3">
       <div className="flex items-baseline justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Selected
           </p>
           <p className="text-sm font-semibold text-[var(--color-text)] tabular-nums mt-0.5">
             Tooth {tooth}
           </p>
-          <p className="text-[11px] text-[var(--color-text-soft)]">{TOOTH_NAMES[tooth] ?? "—"}</p>
+          <p className="text-detail-11 text-[var(--color-text-soft)]">
+            {TOOTH_NAMES[tooth] ?? "—"}
+          </p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="text-[11px] text-[var(--color-text-soft)] hover:text-[var(--color-text)] transition-colors"
+          className="text-detail-11 text-[var(--color-text-soft)] hover:text-[var(--color-text)] transition-colors"
         >
           Clear selection
         </button>
       </div>
       <ul className="grid gap-1.5 mt-2">
         {findings.length === 0 ? (
-          <li className="text-[11px] text-[var(--color-text-soft)] italic">
+          <li className="text-detail-11 text-[var(--color-text-soft)] italic">
             No findings yet — pick a condition and click a surface to chart.
           </li>
         ) : (
@@ -349,7 +351,7 @@ function SelectedDetail({
                 className="inline-block h-2 w-2 rounded-full shrink-0"
                 style={{ backgroundColor: CONDITION_COLORS[c.condition] }}
               />
-              <span className="text-[11px] font-medium text-[var(--color-text)]">
+              <span className="text-detail-11 font-medium text-[var(--color-text)]">
                 {CONDITION_LABELS[c.condition]}
                 {c.surfaces && c.surfaces.length > 0 && (
                   <span className="text-[var(--color-text-soft)] font-normal">
@@ -358,7 +360,7 @@ function SelectedDetail({
                   </span>
                 )}
               </span>
-              <span className="ml-auto text-[10px] text-[var(--color-text-soft)] uppercase tracking-wide">
+              <span className="ml-auto text-detail-10 text-[var(--color-text-soft)] uppercase tracking-wide">
                 {CONDITION_SHORT_LABELS[c.condition]} · {c.status}
               </span>
             </li>

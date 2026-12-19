@@ -59,7 +59,7 @@ export default function BookDemoPage() {
 
           <aside className="grid gap-5">
             <div className="grid gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 Length
               </p>
               <p className="text-xl font-semibold tracking-tight text-[var(--color-text)]">
@@ -70,7 +70,7 @@ export default function BookDemoPage() {
               </p>
             </div>
             <div className="grid gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 Format
               </p>
               <p className="text-xl font-semibold tracking-tight text-[var(--color-text)]">
@@ -81,7 +81,7 @@ export default function BookDemoPage() {
               </p>
             </div>
             <div className="grid gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 Next step
               </p>
               <p className="text-xl font-semibold tracking-tight text-[var(--color-text)]">
@@ -94,7 +94,7 @@ export default function BookDemoPage() {
             </div>
 
             <div className="rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-6 grid gap-3">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 What clinics ask first
               </p>
               <ul className="grid gap-2 text-sm text-[var(--color-text-muted)] leading-relaxed">

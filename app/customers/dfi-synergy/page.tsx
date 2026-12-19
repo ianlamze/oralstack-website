@@ -34,7 +34,7 @@ export default function DfiSynergyCaseStudy() {
           <h2
             id="pilot-scope"
             tabIndex={-1}
-            className="scroll-mt-28 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]"
+            className="scroll-mt-28 text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]"
           >
             Deployment shown
           </h2>
@@ -262,9 +262,9 @@ export default function DfiSynergyCaseStudy() {
               <li key={r.key}>
                 <a
                   href={r.href}
-                  className="group block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 hover:border-[var(--color-border-strong)] transition-colors h-full"
+                  className="group block site-card p-6 hover:border-[var(--color-border-strong)] transition-colors h-full"
                 >
-                  <span className="inline-flex items-center text-[10px] font-medium uppercase tracking-[0.14em] rounded-full px-2 py-0.5 bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
+                  <span className="inline-flex items-center text-detail-10 font-medium uppercase tracking-[0.14em] rounded-full px-2 py-0.5 bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
                     {r.cluster}
                   </span>
                   <p className="mt-3 text-base font-semibold tracking-tight leading-snug group-hover:text-[var(--color-tide-deep)] transition-colors">

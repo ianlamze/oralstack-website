@@ -115,7 +115,7 @@ export default function FormShell({
         role="status"
         aria-live="polite"
         tabIndex={-1}
-        className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 grid gap-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-tide-deep)] focus:ring-offset-4"
+        className="site-card p-6 grid gap-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-tide-deep)] focus:ring-offset-4"
       >
         <div className="flex items-center gap-2 text-[var(--color-tide-deep)]">
           <CheckCircle2 className="size-5" aria-hidden />

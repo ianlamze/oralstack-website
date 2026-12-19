@@ -77,11 +77,11 @@ export default function Odontogram({
 
       <div className="flex w-full items-center gap-2 px-4">
         <div className="h-px flex-1 bg-[var(--color-border)]" />
-        <span className="text-[10px] font-medium tracking-wider text-[var(--color-text-soft)]">
+        <span className="text-detail-10 font-medium tracking-wider text-[var(--color-text-soft)]">
           R
         </span>
         <div className="h-px w-4 bg-[var(--color-border)]" />
-        <span className="text-[10px] font-medium tracking-wider text-[var(--color-text-soft)]">
+        <span className="text-detail-10 font-medium tracking-wider text-[var(--color-text-soft)]">
           L
         </span>
         <div className="h-px flex-1 bg-[var(--color-border)]" />
@@ -105,14 +105,14 @@ export default function Odontogram({
 
   return (
     <div className="min-w-0 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-4 py-5 overflow-hidden">
-      <div className="mb-4 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[var(--color-text-soft)]">
+      <div className="mb-4 flex items-center justify-between text-detail-10 sm:text-detail-11 font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[var(--color-text-soft)]">
         <span>Maxillary</span>
         <span>FDI</span>
       </div>
       <div className="overflow-x-auto">
         <div className="w-max">{body}</div>
       </div>
-      <div className="mt-4 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[var(--color-text-soft)]">
+      <div className="mt-4 flex items-center justify-between text-detail-10 sm:text-detail-11 font-semibold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[var(--color-text-soft)]">
         <span>Mandibular</span>
         <span>Click to chart</span>
       </div>

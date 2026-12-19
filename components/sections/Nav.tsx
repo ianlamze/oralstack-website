@@ -264,7 +264,7 @@ export default function Nav() {
               <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] shadow-[var(--shadow-elevated)]">
                 <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
                   <div className="p-6 md:p-7">
-                    <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                    <p className="mb-4 text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
                       Clinic system
                     </p>
                     <ul className="grid gap-1 sm:grid-cols-2">
@@ -350,7 +350,7 @@ export default function Nav() {
                     className="group relative grid content-between gap-6 border-t border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 transition-colors hover:bg-[var(--color-surface-hover)] md:border-l md:border-t-0 md:p-7"
                   >
                     <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+                      <p className="text-detail-10 font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
                         Guided clinic setup
                       </p>
                       <h3 className="mt-3 text-base font-semibold leading-snug text-[var(--color-text)]">
@@ -431,7 +431,7 @@ export default function Nav() {
 
               <nav className="flex-1 overflow-y-auto px-3 py-4">
                 <div className="mb-3 border-b border-[var(--color-border)] pb-3">
-                  <p className="px-3 pb-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
+                  <p className="px-3 pb-1 text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                     Choose by clinic shape
                   </p>
                   <DrawerLink href="/for-solo-clinics" onNavigate={closeDrawer}>
