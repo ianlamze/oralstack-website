@@ -17,7 +17,8 @@ for (const mode of ["disabled", "blocked"] as const) {
       );
       const request = page.locator("#request");
       await expect(request.getByRole("tab")).toHaveCount(0);
-      await expect(request.locator("form")).toHaveCount(0);
+      await expect(request.locator("form")).toBeHidden();
+      await expect(request.locator("[inert] form")).toHaveCount(1);
       const email = request.getByRole("link", { name: "email us about your request" });
       await expect(email).toHaveAttribute("href", "mailto:hello@oralstack.com");
       await expect(email).toBeInViewport();

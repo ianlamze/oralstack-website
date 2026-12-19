@@ -168,114 +168,123 @@ export default function ContactTabs() {
     document.getElementById(`contact-tab-${nextTab.id}`)?.focus();
   }
 
-  if (active === null) {
-    return (
-      <p
-        data-testid="contact-request-fallback"
-        className="max-w-[62ch] text-sm text-[var(--color-text-muted)]"
-      >
-        If the form doesn&apos;t load, use the email link above. For a status check, use
-        &quot;Current deployment confirmation&quot; as the subject.
-      </p>
-    );
-  }
+  // Keep the initial layout reserved while scripts load, without exposing a
+  // guessed tab or an interactive form. A browser with scripting disabled
+  // does not need to reserve that space.
+  const shown = active ?? "question";
 
   return (
-    <div className="grid gap-8">
+    <div className="relative">
+      {active === null && (
+        <p
+          data-testid="contact-request-fallback"
+          className="absolute inset-x-0 top-0 max-w-[62ch] text-sm text-[var(--color-text-muted)] [@media(scripting:none)]:static"
+        >
+          If the form doesn&apos;t load, use the email link above. For a status check, use
+          &quot;Current deployment confirmation&quot; as the subject.
+        </p>
+      )}
       <div
-        role="tablist"
-        aria-label="Contact form types"
-        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        inert={active === null}
+        className={
+          active === null ? "invisible grid gap-8 [@media(scripting:none)]:hidden" : "grid gap-8"
+        }
       >
-        {TABS.map((t) => {
-          const isActive = t.id === active;
+        <div
+          role="tablist"
+          aria-label="Contact form types"
+          className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+        >
+          {TABS.map((t) => {
+            const isActive = t.id === shown;
+            return (
+              <button
+                key={t.id}
+                id={`contact-tab-${t.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`contact-panel-${t.id}`}
+                tabIndex={isActive ? 0 : -1}
+                onClick={() => handleSelect(t.id)}
+                onKeyDown={(e) => handleKeyDown(e, t.id)}
+                className={
+                  isActive
+                    ? "inline-flex w-full items-center justify-center min-h-[44px] rounded-full bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-[var(--color-canvas)] transition-colors sm:w-auto"
+                    : "inline-flex w-full items-center justify-center min-h-[44px] rounded-full border border-[var(--color-border-strong)] px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-canvas-tinted)] transition-colors sm:w-auto"
+                }
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {TABS.map((tab) => {
+          const isActive = tab.id === shown;
+          const TabForm = tab.Form;
+
           return (
-            <button
-              key={t.id}
-              id={`contact-tab-${t.id}`}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-controls={`contact-panel-${t.id}`}
+            <section
+              key={tab.id}
+              id={`contact-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`contact-tab-${tab.id}`}
+              hidden={!isActive}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => handleSelect(t.id)}
-              onKeyDown={(e) => handleKeyDown(e, t.id)}
+              onFocus={(event) => {
+                if (event.target !== event.currentTarget) return;
+                const panel = event.currentTarget;
+                window.requestAnimationFrame(() => panel.scrollIntoView({ block: "start" }));
+              }}
               className={
                 isActive
-                  ? "inline-flex w-full items-center justify-center min-h-[44px] rounded-full bg-[var(--color-ink)] px-4 py-2 text-sm font-medium text-[var(--color-canvas)] transition-colors sm:w-auto"
-                  : "inline-flex w-full items-center justify-center min-h-[44px] rounded-full border border-[var(--color-border-strong)] px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-canvas-tinted)] transition-colors sm:w-auto"
+                  ? "scroll-mt-28 grid gap-6 rounded-[var(--radius-lg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-tide-deep)] focus:ring-offset-4"
+                  : "hidden"
               }
             >
-              {t.label}
-            </button>
+              <header className="grid gap-2">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
+                  {tab.eyebrow}
+                </p>
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight max-w-[28ch]">
+                  {tab.title}
+                </h2>
+                <p className="mt-1 text-[var(--color-text-muted)] max-w-[62ch] leading-relaxed">
+                  {tab.body}
+                </p>
+                <p className="text-xs text-[var(--color-text-muted)]">{tab.bestFor}</p>
+              </header>
+              {requestSource && isActive && (
+                <aside
+                  data-testid="request-context"
+                  className="grid gap-1 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4"
+                >
+                  <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+                    Continuing from {REQUEST_SOURCES[requestSource].label}
+                  </p>
+                  <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    {REQUEST_SOURCES[requestSource].context}
+                  </p>
+                </aside>
+              )}
+              {mountedTabs.has(tab.id) &&
+                (tab.id === "migration" ? (
+                  <MigrationAssessmentForm defaultStartMode={defaultStartMode} />
+                ) : tab.id === "pilot" ? (
+                  <PilotProposalForm
+                    defaultWorkflowGoal={defaultWorkflowGoal}
+                    defaultStartMode={defaultStartMode}
+                  />
+                ) : tab.id === "security" ? (
+                  <SecurityReviewForm defaultRequestType={defaultSecurityRequest} />
+                ) : (
+                  <TabForm />
+                ))}
+            </section>
           );
         })}
       </div>
-
-      {TABS.map((tab) => {
-        const isActive = tab.id === active;
-        const TabForm = tab.Form;
-
-        return (
-          <section
-            key={tab.id}
-            id={`contact-panel-${tab.id}`}
-            role="tabpanel"
-            aria-labelledby={`contact-tab-${tab.id}`}
-            hidden={!isActive}
-            tabIndex={isActive ? 0 : -1}
-            onFocus={(event) => {
-              if (event.target !== event.currentTarget) return;
-              const panel = event.currentTarget;
-              window.requestAnimationFrame(() => panel.scrollIntoView({ block: "start" }));
-            }}
-            className={
-              isActive
-                ? "scroll-mt-28 grid gap-6 rounded-[var(--radius-lg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-tide-deep)] focus:ring-offset-4"
-                : "hidden"
-            }
-          >
-            <header className="grid gap-2">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
-                {tab.eyebrow}
-              </p>
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight max-w-[28ch]">
-                {tab.title}
-              </h2>
-              <p className="mt-1 text-[var(--color-text-muted)] max-w-[62ch] leading-relaxed">
-                {tab.body}
-              </p>
-              <p className="text-xs text-[var(--color-text-muted)]">{tab.bestFor}</p>
-            </header>
-            {requestSource && isActive && (
-              <aside
-                data-testid="request-context"
-                className="grid gap-1 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4"
-              >
-                <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
-                  Continuing from {REQUEST_SOURCES[requestSource].label}
-                </p>
-                <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  {REQUEST_SOURCES[requestSource].context}
-                </p>
-              </aside>
-            )}
-            {mountedTabs.has(tab.id) &&
-              (tab.id === "migration" ? (
-                <MigrationAssessmentForm defaultStartMode={defaultStartMode} />
-              ) : tab.id === "pilot" ? (
-                <PilotProposalForm
-                  defaultWorkflowGoal={defaultWorkflowGoal}
-                  defaultStartMode={defaultStartMode}
-                />
-              ) : tab.id === "security" ? (
-                <SecurityReviewForm defaultRequestType={defaultSecurityRequest} />
-              ) : (
-                <TabForm />
-              ))}
-          </section>
-        );
-      })}
     </div>
   );
 }
