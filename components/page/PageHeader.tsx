@@ -6,6 +6,7 @@ type PageHeaderProps = {
   title: string;
   lastUpdated?: string;
   showMark?: boolean;
+  uppercaseEyebrow?: boolean;
   /**
    * Visual scale of the H1.
    *  - "default" (default): the standard text-4xl→6xl rhythm — used everywhere
@@ -22,6 +23,7 @@ export default function PageHeader({
   title,
   lastUpdated,
   showMark = true,
+  uppercaseEyebrow = false,
   variant = "default",
 }: PageHeaderProps) {
   if (variant === "guide" || variant === "guide-compact") {
@@ -30,7 +32,11 @@ export default function PageHeader({
         className={variant === "guide-compact" ? "pb-6 pt-9 md:pt-12" : "pb-8 pt-11 md:pt-16"}
       >
         <div className="max-w-[820px]">
-          <p className="text-sm font-medium text-[var(--color-text-muted)]">{eyebrow}</p>
+          <p
+            className={`text-sm font-medium text-[var(--color-text-muted)]${uppercaseEyebrow ? " uppercase" : ""}`}
+          >
+            {eyebrow}
+          </p>
           <h1 className="workflow-guide-heading mt-4 text-balance wrap-anywhere text-[var(--color-text)]">
             {title}
           </h1>

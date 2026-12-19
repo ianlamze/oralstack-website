@@ -20,7 +20,6 @@ const secondaryPaths = [
 test.describe("secondary pages without scripts", () => {
   test.use({
     javaScriptEnabled: false,
-    reducedMotion: "reduce",
     viewport: { width: 320, height: 846 },
   });
 
@@ -40,6 +39,7 @@ test.describe("secondary pages without scripts", () => {
   }
 
   test("the feature index uses native sections at 320px", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/tools/");
     const categories = page.getByRole("navigation", { name: "Feature categories" });
     const links = categories.getByRole("link");

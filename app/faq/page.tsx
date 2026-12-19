@@ -326,6 +326,7 @@ export default function FAQPage() {
     <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         variant="guide"
+        uppercaseEyebrow
         eyebrow="Clinic evaluation FAQ"
         title="Answers for the clinic decision in front of you."
         lastUpdated="10 August 2026"

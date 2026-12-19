@@ -16,7 +16,12 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <SiteGuideMain className="site-guide-secondary">
-      <PageHeader variant="guide" eyebrow="Pricing" title="Guided pilot pricing." />
+      <PageHeader
+        variant="guide"
+        uppercaseEyebrow
+        eyebrow="Pricing"
+        title="Guided pilot pricing."
+      />
 
       <Section className="pb-12">
         <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
