@@ -118,7 +118,7 @@ export default function ForSoloClinicsPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28">
+      <Section className="pb-12 md:pb-16">
         <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-8 md:p-12 max-w-[820px]">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             What clinics like yours ask first
@@ -172,10 +172,10 @@ export default function ForSoloClinicsPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
-          <div>
-            <h2 className="max-w-[28ch] text-2xl md:text-3xl font-semibold tracking-tight">
+      <Section className="pb-12 md:pb-16">
+        <div className="flex flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-5 py-8 sm:px-8 md:gap-x-8 md:px-7 md:py-10 lg:px-10">
+          <div className="min-w-0 max-w-[36rem] grow basis-[min(100%,22em)]">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl md:text-3xl font-semibold tracking-tight">
               Scope the first workflow for your clinic.
             </h2>
             <p className="mt-4 max-w-[54ch] text-[var(--color-text-muted)] leading-relaxed">
@@ -188,16 +188,19 @@ export default function ForSoloClinicsPage() {
                 href="/book-a-demo/?source=solo-clinic"
                 className="font-medium text-[var(--color-tide-deep)] underline underline-offset-4"
               >
-                Or request a 30-minute walkthrough first →
+                Or request a 30-minute walkthrough{" "}
+                <span className="whitespace-nowrap">first →</span>
               </a>
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0 max-w-full">
             <a
               href="/contact/?intent=pilot&source=solo-clinic#request"
-              className="inline-flex items-center min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
+              className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-center text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
             >
-              Request a pilot proposal →
+              <span className="min-w-0 wrap-anywhere">
+                Request a pilot <span className="whitespace-nowrap">proposal →</span>
+              </span>
             </a>
           </div>
         </div>
