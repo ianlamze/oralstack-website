@@ -213,7 +213,7 @@ export default function IntegrationsPage() {
         </div>
       </Section>
 
-      <Section className="pb-16 md:pb-20">
+      <Section className="pb-10 md:pb-14">
         <div className="grid items-start gap-3 md:grid-cols-2">
           {integrationCategories.map((category) => (
             <IntegrationDisclosure key={category.title} category={category} />
@@ -221,29 +221,33 @@ export default function IntegrationsPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-12 md:py-12">
-          <div>
-            <h2 className="max-w-[28ch] text-2xl font-semibold tracking-tight md:text-3xl">
+      <Section className="pb-12 md:pb-16">
+        <div className="flex flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-5 py-8 sm:px-8 md:gap-x-8 md:px-7 md:py-10 lg:px-10">
+          <div className="min-w-0 max-w-[36rem] grow basis-[min(100%,22em)]">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
               {integrationsPageContent.rolloutAction.title}
             </h2>
             <p className="mt-3 max-w-[58ch] leading-relaxed text-[var(--color-text-muted)]">
               {integrationsPageContent.rolloutAction.body}
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:justify-self-end">
+          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:w-auto">
             <a
               href={integrationsPageContent.rolloutAction.primaryHref}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-semibold text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-center text-sm font-semibold text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
             >
-              {integrationsPageContent.rolloutAction.primaryLabel}
-              <ArrowRight className="size-4" aria-hidden />
+              <span className="min-w-0 wrap-anywhere">
+                {integrationsPageContent.rolloutAction.primaryLabel}
+              </span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden />
             </a>
             <a
               href={integrationsPageContent.rolloutAction.secondaryHref}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-center text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
             >
-              {integrationsPageContent.rolloutAction.secondaryLabel}
+              <span className="min-w-0 wrap-anywhere">
+                {integrationsPageContent.rolloutAction.secondaryLabel}
+              </span>
             </a>
           </div>
         </div>
