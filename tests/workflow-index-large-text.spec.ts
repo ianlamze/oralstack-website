@@ -52,3 +52,36 @@ for (const width of [1280, 1440]) {
     expect(firstBox?.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
   });
 }
+
+for (const width of [390, 820, 1440]) {
+  test(`Workflow demo action stays near its explanation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 820 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/workflows/");
+    await page.evaluate(() => document.fonts.ready);
+    const main = page.getByRole("main");
+    const action = main.getByRole("link", { name: "Request a demo" });
+    const closing = main.locator(":scope > section").last();
+    const body = closing.locator("p");
+    const footer = page.getByRole("contentinfo");
+    await expect(action).toHaveAttribute("href", /^\/book-a-demo\/?$/);
+    const boxes = await Promise.all([
+      action.boundingBox(),
+      body.boundingBox(),
+      footer.boundingBox(),
+    ]);
+    const [button, copy, bottom] = boxes;
+    if (!button || !copy || !bottom) throw new Error("Missing workflow page layout");
+    const footerGap = bottom.y - Math.max(button.y + button.height, copy.y + copy.height);
+    expect(footerGap).toBeGreaterThanOrEqual(38);
+    expect(footerGap).toBeLessThanOrEqual(66);
+    if (width < 768) {
+      expect(button.y - copy.y - copy.height).toBeCloseTo(24, 0);
+    } else {
+      expect(button.x - copy.x - copy.width).toBeLessThanOrEqual(40);
+      expect(button.x).toBeGreaterThan(copy.x + copy.width);
+    }
+    await action.focus();
+    await expect(action).toBeFocused();
+  });
+}
