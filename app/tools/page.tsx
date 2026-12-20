@@ -167,7 +167,7 @@ export default function ProductFeatureGuidePage() {
         </nav>
       </Section>
 
-      <Section className="pb-12 md:pb-16">
+      <Section className="pb-8 md:pb-10">
         <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
           {featureGroups.map(({ id, title, blurb, features, Icon }) => (
             <section
@@ -217,8 +217,8 @@ export default function ProductFeatureGuidePage() {
         </div>
       </Section>
 
-      <Section id="controlled-rollouts" tabIndex={-1} className="scroll-mt-24 pb-24 md:pb-32">
-        <div className="grid gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[auto_minmax(0,1fr)] md:p-10">
+      <Section id="controlled-rollouts" tabIndex={-1} className="scroll-mt-24 pb-12 md:pb-16">
+        <div className="grid gap-x-8 gap-y-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[auto_minmax(0,1fr)] md:p-10">
           <span className="flex size-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] shadow-[var(--shadow-1)]">
             <ShieldCheck className="size-5" aria-hidden />
           </span>
@@ -233,7 +233,7 @@ export default function ProductFeatureGuidePage() {
               The following areas have code, adapters, or interactive concepts, but are not
               presented as generally available in the current production scope.
             </p>
-            <ul className="mt-5 grid gap-2.5 md:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(48%,calc(16rem*var(--site-type-scale)))),1fr))] gap-x-4 gap-y-2.5">
               {controlledRollouts.map((item) => (
                 <li
                   key={item}
@@ -241,7 +241,7 @@ export default function ProductFeatureGuidePage() {
                 >
                   <span
                     aria-hidden
-                    className="mt-2 size-1 shrink-0 rounded-full bg-[var(--color-text-soft)]"
+                    className="mt-[calc(.8em-var(--spacing)*0.5)] size-1 shrink-0 rounded-full bg-[var(--color-text-soft)]"
                   />
                   <span>{item}</span>
                 </li>
