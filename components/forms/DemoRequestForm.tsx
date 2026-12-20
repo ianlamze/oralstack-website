@@ -44,7 +44,7 @@ export default function DemoRequestForm() {
   return (
     <section
       aria-labelledby="demo-request-details"
-      className="grid gap-5 border-t border-[var(--color-border)] pt-5"
+      className="walkthrough-request-form grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 border-t border-[var(--color-border)] pt-5"
     >
       <h2
         id="demo-request-details"
@@ -53,11 +53,11 @@ export default function DemoRequestForm() {
         Your clinic and walkthrough
       </h2>
       <FormShell intent="demo" submitLabel="Send demo request">
-        <div className="grid gap-4 border-b border-[var(--color-border)] pb-5 sm:grid-cols-2">
+        <div className="walkthrough-choice-grid grid grid-cols-[minmax(0,1fr)] gap-4 border-b border-[var(--color-border)] pb-5">
           {source && (
             <div
               data-testid="request-context"
-              className="grid gap-1 border-l-2 border-[var(--color-tide)] pl-3 sm:col-span-2"
+              className="grid gap-1 border-l-2 border-[var(--color-tide)] pl-3 col-span-full"
             >
               <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                 Continuing from {REQUEST_SOURCES[source].label}
@@ -100,7 +100,7 @@ export default function DemoRequestForm() {
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="walkthrough-detail-grid grid grid-cols-[minmax(0,1fr)] gap-4">
           <Field
             label="Clinic name"
             name="clinicName"
@@ -129,13 +129,13 @@ export default function DemoRequestForm() {
         <details className="group border-y border-[var(--color-border)]">
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-medium text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
             Add clinic setup details
-            <span className="flex items-center gap-2 text-xs font-normal text-[var(--color-text-soft)]">
+            <span className="flex shrink-0 items-center gap-2 text-xs font-normal text-[var(--color-text-soft)]">
               Optional
-              <ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
+              <ChevronDown aria-hidden className="size-4 shrink-0 group-open:rotate-180" />
             </span>
           </summary>
           <div className="grid gap-4 pb-4">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="walkthrough-detail-grid grid grid-cols-[minmax(0,1fr)] gap-4">
               <Field
                 label="Your role (optional)"
                 name="role"

@@ -40,9 +40,9 @@ export default function BookDemoPage() {
         </div>
       </Section>
 
-      <Section className="pb-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14 lg:items-start">
-          <div>
+      <Section className="walkthrough-request-layout pb-16">
+        <div className="walkthrough-request-columns grid grid-cols-[minmax(0,1fr)] gap-10">
+          <div className="min-w-0">
             {CAL_USER ? (
               <Suspense
                 fallback={
@@ -58,7 +58,7 @@ export default function BookDemoPage() {
 
           <aside
             aria-labelledby="walkthrough-format"
-            className="grid gap-7 border-t border-[var(--color-border)] pt-6 lg:pt-5"
+            className="walkthrough-request-aside grid min-w-0 gap-7 border-t border-[var(--color-border)] pt-6 wrap-anywhere"
           >
             <h2
               id="walkthrough-format"

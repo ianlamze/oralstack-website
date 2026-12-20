@@ -460,6 +460,45 @@ body:has(.deck-mode) {
   }
 }
 
+/* Let the request form keep the full row when the text no longer fits two tracks. */
+.walkthrough-request-layout > div {
+  container: walkthrough-request / inline-size;
+}
+
+.walkthrough-request-form {
+  container: walkthrough-form / inline-size;
+}
+
+@media (min-width: 64rem) {
+  @container walkthrough-request (width >= calc(25em + 30rem)) {
+    .walkthrough-request-columns {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 3.5rem;
+    }
+
+    .walkthrough-request-aside {
+      padding-top: 1.25rem;
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  @container walkthrough-form (width >= 33em) {
+    .walkthrough-choice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  @container walkthrough-form (width >= 23em) {
+    .walkthrough-detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
 /* Keep the footer's desktop proportions only while the labels have room. */
 .site-footer-layout {
   container: site-footer / inline-size;
