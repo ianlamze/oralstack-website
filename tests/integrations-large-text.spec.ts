@@ -41,3 +41,60 @@ for (const width of [320, 390, 768, 820, 1440]) {
     }
   });
 }
+
+for (const [width, scale] of [
+  [320, 2],
+  [390, 1],
+  [820, 2],
+  [1440, 1],
+]) {
+  test(`Connections rollout actions stay with their copy at ${width}px and ${scale * 100}% text`, async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({
+      viewport: { width, height: 900 },
+      javaScriptEnabled: false,
+    });
+    try {
+      await page.goto("/integrations/");
+      await page.locator("html").evaluate(async (root, textScale) => {
+        root.style.setProperty("--site-type-scale", String(textScale));
+        await document.fonts.ready;
+      }, scale);
+      const card = page.getByRole("main").locator(":scope > section").last();
+      const body = card.locator("p");
+      const primary = card.getByRole("link", { name: "Plan your rollout" });
+      const next = card.getByRole("link", { name: "Ask about another connection" });
+      await expect(primary).toHaveAttribute("href", "/switching");
+      await expect(next).toHaveAttribute(
+        "href",
+        "/contact/?intent=question&source=integrations#request",
+      );
+      expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBe(width);
+      for (const link of [primary, next]) {
+        expect(
+          await link.evaluate((el) => {
+            const bounds = el.getBoundingClientRect();
+            const label = el.querySelector("span");
+            return (
+              bounds.left >= 0 &&
+              bounds.right <= innerWidth &&
+              bounds.height >= 44 &&
+              label &&
+              label.scrollWidth <= label.clientWidth
+            );
+          }),
+        ).toBe(true);
+      }
+      const [copy, action] = await Promise.all([body.boundingBox(), primary.boundingBox()]);
+      if (!copy || !action) throw new Error("Missing rollout card layout");
+      if (width < 1024) expect(action.y).toBeGreaterThan(copy.y + copy.height);
+      else expect(action.x - (copy.x + copy.width)).toBeLessThanOrEqual(36);
+      await primary.focus();
+      await primary.press("Tab");
+      await expect(next).toBeFocused();
+    } finally {
+      await page.close();
+    }
+  });
+}
