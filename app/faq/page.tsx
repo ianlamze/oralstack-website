@@ -444,7 +444,7 @@ export default function FAQPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28" aria-label="Frequently asked questions">
+      <Section className="pb-10 md:pb-14" aria-label="Frequently asked questions">
         <div className="grid max-w-[900px] grid-cols-[minmax(0,1fr)] gap-14 wrap-anywhere md:gap-16">
           {groups.map((group) => (
             <section
@@ -498,9 +498,12 @@ export default function FAQPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid max-w-[1000px] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-7 py-10 md:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.6fr)] md:items-center md:px-12 md:py-12">
-          <div>
+      <Section className="pb-12 md:pb-16">
+        <div
+          data-testid="faq-closing-card"
+          className="flex max-w-[900px] flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-5 py-8 sm:px-7 md:gap-x-8 md:px-8 md:py-10"
+        >
+          <div className="min-w-0 max-w-[32rem] grow basis-[min(100%,19em)] wrap-anywhere">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Still evaluating?
             </p>
@@ -512,16 +515,16 @@ export default function FAQPage() {
               move, and what remains an optional or controlled connection.
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:items-stretch">
+          <div className="grid min-w-0 max-w-full basis-[min(100%,16.5em)] gap-3 max-sm:basis-full">
             <a
               href="/book-a-demo/?source=faq&start=exploring"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-center text-sm wrap-anywhere font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               Request a walkthrough
             </a>
             <a
               href="/contact/?intent=question&source=faq#request"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-center text-sm font-medium wrap-anywhere text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               Ask a clinic-specific question
             </a>
