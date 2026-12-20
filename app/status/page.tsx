@@ -155,7 +155,7 @@ export default function StatusPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="grid max-w-[920px] gap-8 md:grid-cols-2">
+        <div className="grid max-w-[920px] items-start gap-8 md:grid-cols-2">
           <Block
             heading="Available"
             body="The surface is implemented and its required base controls are evidenced in the dated repository and production-state snapshot. This label does not make the standalone clinic workspace generally available or assert current uptime for a deployment."
@@ -179,7 +179,7 @@ export default function StatusPage() {
         </div>
       </Section>
 
-      <Section className="pb-12">
+      <Section className="pb-8">
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
           Incident history
         </p>
@@ -196,7 +196,7 @@ export default function StatusPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
+      <Section className="pb-12 md:pb-16">
         <div className="grid max-w-[920px] grid-cols-[minmax(0,1fr)] gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:px-12 md:py-12">
           <span
             aria-hidden
@@ -204,7 +204,7 @@ export default function StatusPage() {
           >
             <RotateCcw className="size-5" />
           </span>
-          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-4">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-4">
             <div className="min-w-0 flex-[1_0_min(100%,26ch)] [overflow-wrap:anywhere]">
               <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
                 Need a current deployment check?
@@ -215,7 +215,7 @@ export default function StatusPage() {
                 controls still require configuration.
               </p>
             </div>
-            <div className="md:ml-auto">
+            <div>
               <a
                 href="/contact/?intent=security&source=status&request=deployment-status#request"
                 className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-text)] transition-colors [overflow-wrap:anywhere] hover:border-[var(--color-ink)]"
