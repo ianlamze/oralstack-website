@@ -68,7 +68,7 @@ export default function ContactPage() {
       </Section>
 
       {/* Quick-touch cards */}
-      <Section className="pb-16 md:pb-20">
+      <Section className="pb-10 md:pb-12">
         <ul className="grid gap-4 md:grid-cols-3">
           {quickTouchCards.map((c) => {
             const Icon = c.icon;
@@ -128,15 +128,11 @@ export default function ContactPage() {
         </aside>
       </Section>
 
-      {/* Tabbed forms — replaces the previous stacked-vertical layout */}
-      <Section className="pb-10">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)] mb-4">
-          Or send us a structured request
-        </p>
-      </Section>
-
       <Section id="request" className="scroll-mt-28 pb-24 md:pb-32">
         <div className="max-w-[820px]">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+            Or send us a structured request
+          </p>
           <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)] [@media(scripting:none)]:hidden">
             <RequestEmail />
           </p>
