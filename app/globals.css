@@ -460,6 +460,26 @@ body:has(.deck-mode) {
   }
 }
 
+/* Keep the footer's desktop proportions only while the labels have room. */
+.site-footer-layout {
+  container: site-footer / inline-size;
+  font-size: calc(1rem * var(--site-type-body));
+}
+
+@media (min-width: 48rem) {
+  @container site-footer (min-width: 21em) {
+    .site-footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container site-footer (min-width: calc(24em + 18rem)) {
+    .site-footer-columns {
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
 /* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
 .home-clinic-stage {
   display: grid;
