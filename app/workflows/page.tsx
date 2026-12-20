@@ -201,7 +201,7 @@ export default function WorkflowsPage() {
         </Section>
       </div>
 
-      <Section className="pb-16 md:pb-20">
+      <Section className="pb-10 md:pb-14">
         <AnimateInView>
           <div className="border-t border-[var(--color-line)] pt-7 md:pt-10">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
@@ -234,8 +234,8 @@ export default function WorkflowsPage() {
         </AnimateInView>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid min-w-0 gap-6 border-t border-[var(--color-line)] py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:py-12">
+      <Section className="pb-10 md:pb-16">
+        <div className="grid min-w-0 gap-6 border-t border-[var(--color-line)] pt-8 md:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] md:items-center md:gap-8 md:pt-10">
           <div>
             <h2 className="max-w-[28ch] wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
               {workflowsPageContent.cta.title}
@@ -244,7 +244,7 @@ export default function WorkflowsPage() {
               {workflowsPageContent.cta.body}
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0">
             <a
               href={workflowsPageContent.cta.href}
               className="inline-flex min-h-11 max-w-full items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-2"
