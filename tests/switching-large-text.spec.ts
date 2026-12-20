@@ -41,3 +41,40 @@ test("Switching rollout stays inside 320px at doubled site text without scripts"
     await page.close();
   }
 });
+
+for (const width of [390, 820, 1440]) {
+  test(`Switching sections stay connected and the final action stays with its copy at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/switching/");
+    await page.evaluate(() => document.fonts.ready);
+    const [paths, readiness, rollout] = await page
+      .locator("main > section")
+      .all()
+      .then((s) => s.slice(1));
+    const firstHeading = await paths.locator("p").first().boundingBox();
+    const lastLink = await paths.locator("article a").last().boundingBox();
+    const readinessLabel = await readiness.locator("p").first().boundingBox();
+    const introAction = await page.locator('main a[href^="/book-a-demo"]').boundingBox();
+    const copy = await rollout.locator("p").last().boundingBox();
+    const action = await rollout
+      .getByRole("link", { name: "Plan the clinic rollout →" })
+      .boundingBox();
+    if (!firstHeading || !lastLink || !readinessLabel || !introAction || !copy || !action) {
+      throw new Error("Missing switching layout landmark");
+    }
+    expect(firstHeading.y - introAction.y - introAction.height).toBeLessThanOrEqual(72);
+    expect(readinessLabel.y - lastLink.y - lastLink.height).toBeLessThanOrEqual(
+      width < 768 ? 90 : 120,
+    );
+    expect(action.height).toBeGreaterThanOrEqual(44);
+    if (width >= 1200) {
+      expect(action.x - copy.x - copy.width).toBeGreaterThanOrEqual(24);
+      expect(action.x - copy.x - copy.width).toBeLessThanOrEqual(64);
+    } else {
+      expect(action.x).toBeCloseTo(copy.x, 0);
+      expect(action.y - copy.y - copy.height).toBeLessThanOrEqual(32);
+    }
+  });
+}
