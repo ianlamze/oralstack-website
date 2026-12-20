@@ -88,7 +88,7 @@ const readinessChecks = [
 export default function SwitchingPage() {
   return (
     <main className="bg-[var(--color-surface-raised)]">
-      <Section aria-labelledby="switching-title" className="pb-8 pt-10 md:pb-12 md:pt-14">
+      <Section aria-labelledby="switching-title" className="pb-5 pt-10 md:pb-7 md:pt-14">
         <div className="grid max-w-[820px] gap-5 md:gap-6">
           <div className="grid gap-3">
             <p className="text-xs font-medium text-[var(--color-text-muted)]">
@@ -131,7 +131,7 @@ export default function SwitchingPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 pt-8 md:pb-28 md:pt-12" aria-labelledby="starting-path-heading">
+      <Section className="pb-12 pt-7 md:pb-16 md:pt-9" aria-labelledby="starting-path-heading">
         <div className="max-w-[1100px]">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
             Four starting paths
@@ -178,7 +178,7 @@ export default function SwitchingPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28" aria-labelledby="readiness-heading">
+      <Section className="pb-12 md:pb-16" aria-labelledby="readiness-heading">
         <div className="grid gap-8 border-t border-[var(--color-line)] pt-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:pt-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
@@ -208,8 +208,8 @@ export default function SwitchingPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid min-w-0 gap-6 border-t border-[var(--color-line)] py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:py-12">
+      <Section className="pb-10 md:pb-14">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-10 gap-y-6 border-t border-[var(--color-line)] pt-8 md:pt-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Guided rollout
@@ -223,7 +223,7 @@ export default function SwitchingPage() {
               connections, and anything outside the current scope.
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0">
             <a
               href="/contact/?intent=migration&source=switching&start=exploring#request"
               className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
