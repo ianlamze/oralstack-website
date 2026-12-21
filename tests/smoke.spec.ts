@@ -922,8 +922,21 @@ test("security, status, and pricing preserve procurement truth and request conte
   ).toHaveAttribute("href", "/status");
   await expect(page.getByText("Through 6 August 2026", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("CE-HIMS, SOC 2 and ISO 27001 not held", { exact: true }),
+    page.getByText("Cyber Essentials for HIMS Vendors certified; SOC 2 and ISO 27001 not held", {
+      exact: true,
+    }),
   ).toBeVisible();
+  const mobileCompliance = page.getByText("Review compliance evidence", { exact: true });
+  if (await mobileCompliance.isVisible()) await mobileCompliance.click();
+  const compliance = page.locator("#compliance");
+  await expect(
+    compliance.getByRole("link", { name: "View CSA’s certification register" }),
+  ).toHaveAttribute("href", "https://file.go.gov.sg/cem-certified-organisations.pdf#page=27");
+  await expect(compliance).toContainText("CEM-2026-257");
+  await expect(compliance).toContainText("4 September 2026 to 3 September 2028");
+  await expect(compliance).toContainText("assessed SaaS production and development environment");
+  await expect(compliance).toContainText("separate from full HIA-compliant HIMS certification");
+  await expect(compliance).toContainText("No SOC 2 report, ISO 27001 certification");
   await expect(page.locator("main")).toContainText(
     "the latest recorded production-flag snapshot is dated 20 July 2026",
   );

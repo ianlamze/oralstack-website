@@ -123,9 +123,10 @@ const reliability: CardItem[] = [
 ];
 
 type ComplianceItem = {
-  status: "implemented" | "in-progress" | "not-held";
+  status: "implemented" | "certified" | "in-progress" | "not-held";
   title: string;
   body: string;
+  source?: { href: string; label: string };
 };
 
 const complianceItems: ComplianceItem[] = [
@@ -136,8 +137,8 @@ const complianceItems: ComplianceItem[] = [
   },
   {
     status: "in-progress",
-    title: "Singapore PDPA and CE-HIMS readiness",
-    body: "The product is being developed to support Singapore privacy and health-system obligations. Formal CE-HIMS readiness work still has material open items, so Oralstack does not claim CE-HIMS certification or blanket PDPA compliance.",
+    title: "Singapore privacy and health information requirements",
+    body: "We do not claim blanket PDPA compliance. Cyber Essentials for HIMS Vendors is separate from full HIA-compliant HIMS certification, NEHR connectivity and SmartCMS production enablement.",
   },
   {
     status: "in-progress",
@@ -145,9 +146,13 @@ const complianceItems: ComplianceItem[] = [
     body: "Internal security rehearsals and automated checks exist. A formal, accepted independent vulnerability assessment and penetration test is not yet evidenced as complete.",
   },
   {
-    status: "not-held",
-    title: "CE-HIMS certification",
-    body: "Not currently held. Repository readiness materials record a no-go for certification submission until the remaining technical, operational, and evidence gaps are closed.",
+    status: "certified",
+    title: "Cyber Essentials for HIMS Vendors",
+    body: "ISOCert certified Oralstack Pte. Ltd. under CSA’s Cyber Essentials (2025) scheme for HIMS Vendors for the assessed SaaS production and development environment. Certificate CEM-2026-257 is valid from 4 September 2026 to 3 September 2028.",
+    source: {
+      href: "https://file.go.gov.sg/cem-certified-organisations.pdf#page=27",
+      label: "View CSA’s certification register",
+    },
   },
   {
     status: "not-held",
@@ -203,7 +208,10 @@ const trustAtAGlance = [
   { term: "Evidence reviewed", detail: "Through 6 August 2026" },
   { term: "Deployment record", detail: "Singapore region" },
   { term: "Tenant boundary", detail: "Postgres RLS evidenced" },
-  { term: "Attestations", detail: "CE-HIMS, SOC 2 and ISO 27001 not held" },
+  {
+    term: "Attestations",
+    detail: "Cyber Essentials for HIMS Vendors certified; SOC 2 and ISO 27001 not held",
+  },
 ];
 
 export default function SecurityPage() {
@@ -330,7 +338,7 @@ export default function SecurityPage() {
         <ResponsiveSection
           id="compliance"
           eyebrow="Compliance posture"
-          heading="Implemented controls are separate from readiness work and certifications not held."
+          heading="Implemented controls, readiness work, and independent certifications."
           disclosureLabel="Review compliance evidence"
         >
           <ul className="grid gap-3">
@@ -343,6 +351,11 @@ export default function SecurityPage() {
                 <div className="grid min-w-0 flex-[1_0_min(100%,10ch)] gap-1">
                   <p className="text-sm font-semibold text-[var(--color-text)]">{c.title}</p>
                   <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">{c.body}</p>
+                  {c.source ? (
+                    <a href={c.source.href} className="text-sm underline underline-offset-2">
+                      {c.source.label}
+                    </a>
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -517,6 +530,13 @@ function ComplianceStatusPill({ status }: { status: ComplianceItem["status"] }) 
   > = {
     implemented: {
       label: "Implemented",
+      bg: "bg-[color-mix(in_oklch,var(--color-tide-deep),white_88%)]",
+      fg: "text-[var(--color-tide-deep)]",
+      border: "border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)]",
+      Icon: BadgeCheck,
+    },
+    certified: {
+      label: "Certified",
       bg: "bg-[color-mix(in_oklch,var(--color-tide-deep),white_88%)]",
       fg: "text-[var(--color-tide-deep)]",
       border: "border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)]",
