@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import CaseStudyHero from "@/components/page/CaseStudyHero";
 import PullQuote from "@/components/ui/PullQuote";
@@ -16,16 +17,28 @@ export const metadata: Metadata = {
 
 export default function DfiSynergyCaseStudy() {
   const study = dfiSynergy;
+  const evidenceLinks = [
+    { href: "#pilot-scope", label: "Pilot scope" },
+    { href: "#pilot-results", label: "Results" },
+    ...(study.methodology ? [{ href: "#pilot-methodology", label: "How we measured" }] : []),
+  ];
 
   return (
-    <main>
-      <CaseStudyHero study={study} />
+    <SiteGuideMain className="wrap-anywhere">
+      <CaseStudyHero study={study} evidenceLinks={evidenceLinks} />
 
       <Section className="pb-16 md:pb-20">
-        <aside className="mb-10 grid max-w-[820px] gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
-          <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+        <aside
+          aria-labelledby="pilot-scope"
+          className="mb-10 grid max-w-[820px] gap-2 border-y border-[var(--color-border)] py-5"
+        >
+          <h2
+            id="pilot-scope"
+            tabIndex={-1}
+            className="scroll-mt-28 text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]"
+          >
             Deployment shown
-          </p>
+          </h2>
           <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
             This April 2026 evidence comes from a Plato-connected workflow pilot. It shows the
             front-desk and checkout scope described below; it does not show a standalone
@@ -33,7 +46,7 @@ export default function DfiSynergyCaseStudy() {
           </p>
         </aside>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 items-start">
-          <div className="max-w-[560px]">
+          <div className="min-w-0 max-w-[560px] wrap-anywhere">
             <PullQuote
               size="xl"
               quote={study.pullQuoteHero.quote}
@@ -57,8 +70,8 @@ export default function DfiSynergyCaseStudy() {
               </a>
             </div>
           </div>
-          <div className="lg:justify-self-end w-full">
-            <ScheduleMock />
+          <div className="min-w-0 lg:justify-self-end w-full">
+            <ScheduleMock allowDateWrap />
           </div>
         </div>
       </Section>
@@ -135,15 +148,15 @@ export default function DfiSynergyCaseStudy() {
           Illustrations, labelled by scope
         </p>
         <ul className="grid gap-6 md:grid-cols-2">
-          <li className="grid min-h-[280px] content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
+          <li className="grid min-h-[280px] min-w-0 grid-cols-1 content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
               Reviewed checkout · included in this pilot
             </p>
             <div className="w-full max-w-[440px] self-center justify-self-center">
-              <CheckoutMock />
+              <CheckoutMock autoDemo={false} />
             </div>
           </li>
-          <li className="grid min-h-[280px] content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
+          <li className="grid min-h-[280px] min-w-0 grid-cols-1 content-start gap-4 rounded-[var(--radius-lg)] bg-[var(--color-canvas-tinted)] p-5 md:p-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
               Odontogram · product illustration, outside this pilot
             </p>
@@ -187,7 +200,11 @@ export default function DfiSynergyCaseStudy() {
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             By the numbers
           </p>
-          <h2 className="text-2xl md:text-3xl font-semibold tracking-tight max-w-[36ch]">
+          <h2
+            id="pilot-results"
+            tabIndex={-1}
+            className="scroll-mt-28 text-2xl md:text-3xl font-semibold tracking-tight max-w-[36ch]"
+          >
             What changed in the first month.
           </h2>
         </div>
@@ -196,10 +213,14 @@ export default function DfiSynergyCaseStudy() {
 
       {study.methodology && (
         <Section className="pb-20 md:pb-24">
-          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-8 max-w-[820px] grid gap-3">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-8 max-w-[820px] grid grid-cols-1 gap-3 wrap-anywhere">
+            <h2
+              id="pilot-methodology"
+              tabIndex={-1}
+              className="scroll-mt-28 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]"
+            >
               How the numbers were measured
-            </p>
+            </h2>
             <p className="text-sm md:text-base text-[var(--color-text-muted)] leading-relaxed">
               {study.methodology}
             </p>
@@ -242,9 +263,9 @@ export default function DfiSynergyCaseStudy() {
               <li key={r.key}>
                 <a
                   href={r.href}
-                  className="group block rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 hover:border-[var(--color-border-strong)] transition-colors h-full"
+                  className="group block site-card p-6 hover:border-[var(--color-border-strong)] transition-colors h-full"
                 >
-                  <span className="inline-flex items-center text-[10px] font-medium uppercase tracking-[0.14em] rounded-full px-2 py-0.5 bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
+                  <span className="inline-flex items-center text-detail-10 font-medium uppercase tracking-[0.14em] rounded-full px-2 py-0.5 bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
                     {r.cluster}
                   </span>
                   <p className="mt-3 text-base font-semibold tracking-tight leading-snug group-hover:text-[var(--color-tide-deep)] transition-colors">
@@ -291,6 +312,6 @@ export default function DfiSynergyCaseStudy() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

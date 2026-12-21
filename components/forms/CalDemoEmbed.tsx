@@ -78,7 +78,7 @@ export default function CalDemoEmbed({ username, event }: Props) {
           className="grid gap-1 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4"
         >
           {source && (
-            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+            <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
               Continuing from {REQUEST_SOURCES[source].label}
             </p>
           )}
@@ -107,7 +107,7 @@ export default function CalDemoEmbed({ username, event }: Props) {
           <div className="grid gap-2">
             <div className="flex items-center gap-2 text-[var(--color-tide-deep)]">
               <CalendarDays className="size-4" aria-hidden />
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em]">
                 Scheduling choice
               </p>
             </div>

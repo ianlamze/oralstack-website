@@ -14,7 +14,8 @@ import {
   ScrollText,
   ShieldCheck,
 } from "lucide-react";
-import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain, SiteGuideTitle } from "@/components/primitives/SiteGuideTypography";
+import PublicEmailLink from "@/components/primitives/PublicEmailLink";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -110,12 +111,10 @@ const reliability: CardItem[] = [
     body: (
       <>
         Report a vulnerability to{" "}
-        <a
-          href="mailto:security@oralstack.com"
+        <PublicEmailLink
+          address="security@oralstack.com"
           className="text-[var(--color-tide-deep)] underline underline-offset-4"
-        >
-          security@oralstack.com
-        </a>
+        />
         . Include a concise reproduction and a safe contact method. Response timing depends on
         severity and will be confirmed when the report is triaged.
       </>
@@ -139,7 +138,7 @@ const complianceItems: ComplianceItem[] = [
   {
     status: "in-progress",
     title: "Singapore privacy and health information requirements",
-    body: "The Cyber Essentials mark is separate from full HIA-compliant HIMS certification. It does not establish NEHR connectivity or SmartCMS production enablement. We do not claim blanket PDPA compliance.",
+    body: "We do not claim blanket PDPA compliance. Cyber Essentials for HIMS Vendors is separate from full HIA-compliant HIMS certification, NEHR connectivity and SmartCMS production enablement.",
   },
   {
     status: "in-progress",
@@ -149,7 +148,7 @@ const complianceItems: ComplianceItem[] = [
   {
     status: "certified",
     title: "Cyber Essentials for HIMS Vendors",
-    body: "Oralstack Pte. Ltd. holds CSA’s Cyber Essentials for HIMS Vendors certification. CSA’s register lists an expiry date of 3 September 2028.",
+    body: "ISOCert certified Oralstack Pte. Ltd. under CSA’s Cyber Essentials (2025) scheme for HIMS Vendors for the assessed SaaS production and development environment. Certificate CEM-2026-257 is valid from 4 September 2026 to 3 September 2028.",
     source: {
       href: "https://file.go.gov.sg/cem-certified-organisations.pdf#page=27",
       label: "View CSA’s certification register",
@@ -209,27 +208,34 @@ const trustAtAGlance = [
   { term: "Evidence reviewed", detail: "Through 6 August 2026" },
   { term: "Deployment record", detail: "Singapore region" },
   { term: "Tenant boundary", detail: "Postgres RLS evidenced" },
-  { term: "Attestations", detail: "Cyber Essentials for HIMS Vendors certified" },
+  {
+    term: "Attestations",
+    detail: "Cyber Essentials for HIMS Vendors certified; SOC 2 and ISO 27001 not held",
+  },
 ];
 
 export default function SecurityPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Trust" title="Security & compliance." />
-
-      <Section className="pb-12">
-        <p className="max-w-[68ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
-          Oralstack handles dental clinic records, so its security claims need evidence and clear
-          boundaries. This summary reflects repository evidence reviewed through 6 August 2026; the
-          latest recorded production-flag snapshot is dated 20 July 2026. Deployment details must be
-          reconfirmed during procurement.
-        </p>
+    <SiteGuideMain className="wrap-anywhere">
+      <Section className="pb-8 pt-10 md:pb-10 md:pt-14">
+        <div className="grid max-w-[820px] gap-3 md:gap-4">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">Trust</p>
+          <SiteGuideTitle className="text-balance text-3xl leading-tight tracking-tight md:text-5xl">
+            Security &amp; compliance.
+          </SiteGuideTitle>
+          <p className="max-w-[68ch] text-sm text-[var(--color-text-muted)] leading-relaxed md:text-base">
+            Oralstack handles dental clinic records, so its security claims need evidence and clear
+            boundaries. This summary reflects repository evidence reviewed through 6 August 2026;
+            the latest recorded production-flag snapshot is dated 20 July 2026. Deployment details
+            must be reconfirmed during procurement.
+          </p>
+        </div>
       </Section>
 
       <Section className="pb-12">
         <div
           data-testid="security-trust-actions"
-          className="grid max-w-[920px] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 md:p-8"
+          className="grid max-w-[1060px] gap-6 border-t border-[var(--color-border)] pt-5 md:pt-6"
         >
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
             <div>
@@ -247,9 +253,9 @@ export default function SecurityPage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="/contact/?intent=security&source=security&request=security-questionnaire#request"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
+                  className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
                 >
-                  Request security review <ArrowRight className="size-4" aria-hidden />
+                  Request security review <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </a>
                 <a
                   href="/status"
@@ -259,13 +265,10 @@ export default function SecurityPage() {
                 </a>
               </div>
             </div>
-            <dl className="grid grid-cols-2 gap-2">
+            <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(8rem*var(--site-type-scale))),1fr))] gap-x-5 gap-y-2">
               {trustAtAGlance.map((item) => (
-                <div
-                  key={item.term}
-                  className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-4"
-                >
-                  <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                <div key={item.term} className="min-w-0 border-t border-[var(--color-border)] py-3">
+                  <dt className="text-detail-10 font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
                     {item.term}
                   </dt>
                   <dd className="mt-1 text-sm font-semibold leading-snug text-[var(--color-text)]">
@@ -279,7 +282,7 @@ export default function SecurityPage() {
             aria-label="Security page sections"
             className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--color-border)] pt-4"
           >
-            <span className="w-full text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] sm:w-auto">
+            <span className="w-full text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)] sm:w-auto">
               On this page
             </span>
             {securitySections.map((item) => (
@@ -342,10 +345,10 @@ export default function SecurityPage() {
             {complianceItems.map((c) => (
               <li
                 key={c.title}
-                className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 md:p-6"
+                className="flex flex-wrap items-start gap-4 border-t border-[var(--color-border)] py-4"
               >
                 <ComplianceStatusPill status={c.status} />
-                <div className="grid gap-1">
+                <div className="grid min-w-0 flex-[1_0_min(100%,10ch)] gap-1">
                   <p className="text-sm font-semibold text-[var(--color-text)]">{c.title}</p>
                   <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">{c.body}</p>
                   {c.source ? (
@@ -376,7 +379,7 @@ export default function SecurityPage() {
               <li key={d.label}>
                 <a
                   href={d.href}
-                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-4 items-center rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-5 py-4 hover:border-[var(--color-ink)] transition-colors"
+                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-4 items-center border-t border-[var(--color-border)] py-4 hover:border-[var(--color-ink)] transition-colors"
                 >
                   <span
                     aria-hidden
@@ -408,34 +411,34 @@ export default function SecurityPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:px-12 md:py-14 grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center max-w-[920px]">
+        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:px-12 md:py-14 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:items-center max-w-[920px]">
           <span
             aria-hidden
             className="inline-flex items-center justify-center h-12 w-12 rounded-[var(--radius-md)] bg-white text-[var(--color-text-muted)]"
           >
             <Mail className="size-6" />
           </span>
-          <div>
-            <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
-              Security questionnaire or controls walkthrough?
-            </h2>
-            <p className="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[58ch]">
-              Procurement teams can request the current evidence boundary, open-gap register, a
-              security questionnaire, and a controls walkthrough. We will distinguish implemented
-              controls from planned work in the response.
-            </p>
-          </div>
-          <div className="md:justify-self-end">
+          <div className="flex min-w-0 flex-wrap items-center gap-4">
+            <div className="min-w-0 flex-[1_0_min(100%,26ch)]">
+              <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
+                Security questionnaire or controls walkthrough?
+              </h2>
+              <p className="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[58ch]">
+                Procurement teams can request the current evidence boundary, open-gap register, a
+                security questionnaire, and a controls walkthrough. We will distinguish implemented
+                controls from planned work in the response.
+              </p>
+            </div>
             <a
               href="/contact/?intent=security&source=security&request=security-questionnaire#request"
-              className="inline-flex items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
+              className="inline-flex max-w-full items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors md:ml-auto"
             >
-              Request security review <ArrowRight className="size-3" aria-hidden />
+              Request security review <ArrowRight className="size-3 shrink-0" aria-hidden />
             </a>
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
@@ -458,15 +461,15 @@ function SectionGroup({
       disclosureLabel={`Review ${eyebrow.toLowerCase()}`}
       defaultOpen={id === "data"}
     >
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[repeat(auto-fit,minmax(min(100%,calc(9rem*var(--site-type-scale))),1fr))]">
         {items.map((item) => {
           const Icon = item.icon;
           return (
             <li
               key={item.title}
-              className="grid gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6"
+              className="grid content-start gap-3 border-t border-[var(--color-border)] py-4"
             >
-              <div className="inline-flex items-center justify-center h-10 w-10 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]">
+              <div className="inline-flex items-center h-7 text-[var(--color-tide-deep)]">
                 <Icon className="size-5" />
               </div>
               <h3 className="text-base font-semibold tracking-tight text-[var(--color-text)]">
@@ -497,14 +500,14 @@ function ResponsiveSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-28 grid max-w-[920px] gap-6">
+    <section id={id} className="scroll-mt-28 grid max-w-[920px] grid-cols-[minmax(0,1fr)] gap-6">
       <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
         {eyebrow}
       </p>
       <h2 className="max-w-[40ch] text-2xl font-semibold tracking-tight md:text-3xl">{heading}</h2>
       <details
         open={defaultOpen}
-        className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4 md:hidden"
+        className="group border-y border-[var(--color-border)] py-2 md:hidden"
       >
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[var(--color-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-tide-deep)] focus-visible:ring-offset-4">
           {disclosureLabel}
@@ -557,7 +560,7 @@ function ComplianceStatusPill({ status }: { status: ComplianceItem["status"] }) 
   const t = map[status];
   return (
     <span
-      className={`inline-flex items-center gap-1 self-start text-[10px] uppercase tracking-[0.1em] font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap ${t.bg} ${t.fg} ${t.border}`}
+      className={`inline-flex items-center gap-1 self-start text-detail-10 uppercase tracking-[0.1em] font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap ${t.bg} ${t.fg} ${t.border}`}
     >
       <t.Icon className="size-2.5" aria-hidden />
       {t.label}

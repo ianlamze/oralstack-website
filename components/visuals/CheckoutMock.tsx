@@ -34,7 +34,7 @@ function nowSGT() {
   return fmt.format(new Date());
 }
 
-export default function CheckoutMock() {
+export default function CheckoutMock({ autoDemo = true }: { autoDemo?: boolean } = {}) {
   const subTotal = items.reduce((sum, i) => sum + i.qty * i.price, 0);
   const tax = +(subTotal * 0.09).toFixed(2);
   const total = +(subTotal + tax).toFixed(2);
@@ -104,7 +104,7 @@ export default function CheckoutMock() {
   }, []);
 
   useEffect(() => {
-    if (hasDemoedRef.current) return;
+    if (!autoDemo || hasDemoedRef.current) return;
     const node = containerRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
@@ -120,7 +120,7 @@ export default function CheckoutMock() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [runDemo]);
+  }, [autoDemo, runDemo]);
 
   useEffect(() => {
     return () => {
@@ -132,21 +132,12 @@ export default function CheckoutMock() {
   return (
     <div
       ref={containerRef}
-      className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-4 sm:p-5 md:p-6 max-w-[480px] shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
+      className="site-card p-4 sm:p-5 md:p-6 max-w-[480px] shadow-[0_1px_0_rgba(0,0,0,0.02),0_18px_60px_-30px_rgba(20,30,60,0.18)]"
     >
-      <div className="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
+      <div className="flex items-center justify-between text-detail-10 sm:text-detail-11 uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--color-text-soft)] gap-3">
         <span className="flex items-center gap-1.5 flex-wrap">
           <span>Discharge · Invoice INV-0421</span>
-          <span aria-hidden className="text-[var(--color-text-soft)]">
-            ·
-          </span>
-          <span className="inline-flex items-center gap-1 text-[var(--color-tide-deep)] font-semibold">
-            <span
-              aria-hidden
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-tide-deep)]"
-            />
-            Live demo
-          </span>
+          <span className="font-semibold text-[var(--color-tide-deep)]">Sample</span>
         </span>
         <span className="text-[var(--color-text-muted)] normal-case tracking-normal text-right">
           Demo patient 202 · DEMO-1054
@@ -159,7 +150,7 @@ export default function CheckoutMock() {
             key={it.code}
             className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5"
           >
-            <span className="text-[10px] font-mono text-[var(--color-text-soft)] tabular-nums">
+            <span className="text-detail-10 font-mono text-[var(--color-text-soft)] tabular-nums">
               {it.code}
             </span>
             <span className="text-sm text-[var(--color-text)] truncate">{it.name}</span>
@@ -186,7 +177,7 @@ export default function CheckoutMock() {
       </div>
 
       <div className="mt-5 grid gap-3 border-t border-[var(--color-border)] pt-4">
-        <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+        <p className="text-detail-10 uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
           Take payment
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -203,7 +194,7 @@ export default function CheckoutMock() {
                 disabled={isDisabled}
                 aria-pressed={isSelected}
                 whileHover={isDisabled || isSelected ? undefined : { y: -1 }}
-                className={`text-[11px] font-medium rounded-md border px-2.5 py-1.5 transition-colors disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] ${
+                className={`text-detail-11 font-medium rounded-md border px-2.5 py-1.5 transition-colors disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] ${
                   isSelected
                     ? "bg-[var(--color-ink)] text-[var(--color-canvas)] border-[var(--color-ink)]"
                     : isDisabled
@@ -228,16 +219,16 @@ export default function CheckoutMock() {
                 transition={{ duration: 0.22 }}
                 className="grid gap-1"
               >
-                <p className="text-[11px] font-medium text-[color-mix(in_oklch,var(--color-sea),var(--color-ink)_55%)] tracking-[0.04em]">
+                <p className="text-detail-11 font-medium text-[color-mix(in_oklch,var(--color-sea),var(--color-ink)_55%)] tracking-[0.04em]">
                   ✓ Paid · {paid.mode} · {format(total)} · {paid.at} SGT
                 </p>
-                <p className="text-[10px] text-[var(--color-text-soft)] tracking-[0.04em]">
+                <p className="text-detail-10 text-[var(--color-text-soft)] tracking-[0.04em]">
                   Receipt sent · audit-logged · ledger reconciled in real time
                 </p>
                 <button
                   type="button"
                   onClick={reset}
-                  className={`justify-self-start text-[10px] font-medium underline underline-offset-4 transition-colors ${
+                  className={`justify-self-start text-detail-10 font-medium underline underline-offset-4 transition-colors ${
                     postDemoNudge
                       ? "text-[var(--color-tide-deep)] decoration-[var(--color-tide-deep)] decoration-2"
                       : "text-[var(--color-text-muted)] hover:text-[var(--color-text)] decoration-[var(--color-border-strong)] hover:decoration-[var(--color-ink)]"
@@ -262,12 +253,12 @@ export default function CheckoutMock() {
                   onFocus={markInteracted}
                   disabled={!selected}
                   whileHover={!selected ? undefined : { scale: 1.02 }}
-                  className="justify-self-start inline-flex items-center min-h-[36px] rounded-md bg-[var(--color-ink)] text-[var(--color-canvas)] text-[11px] font-medium px-3 py-1.5 hover:bg-[var(--color-tide-deep)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+                  className="justify-self-start inline-flex items-center min-h-[36px] rounded-md bg-[var(--color-ink)] text-[var(--color-canvas)] text-detail-11 font-medium px-3 py-1.5 hover:bg-[var(--color-tide-deep)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
                   aria-disabled={!selected}
                 >
                   Take {format(total)} →
                 </motion.button>
-                <p className="text-[10px] text-[var(--color-text-soft)] tracking-[0.04em]">
+                <p className="text-detail-10 text-[var(--color-text-soft)] tracking-[0.04em]">
                   {selected
                     ? `Outstanding ${format(total)} · ${selected} selected · audit-logged on submit`
                     : `Outstanding ${format(total)} · pick a mode · audit-logged on submit`}

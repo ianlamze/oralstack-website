@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Circle, Clock, RotateCcw } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -92,13 +93,13 @@ const capabilities: Capability[] = [
 
 export default function StatusPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Status" title="Capability and connection snapshot." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader variant="guide" eyebrow="Status" title="Capability and connection snapshot." />
 
-      <Section className="pb-10">
+      <Section className="status-evidence-region pb-10">
         <div
           data-testid="status-trust-actions"
-          className="grid gap-3 rounded-[var(--radius-xl)] border border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)] bg-[color-mix(in_oklch,var(--color-tide-deep),white_92%)] p-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:p-8"
+          className="status-evidence-card grid gap-3 rounded-[var(--radius-xl)] border border-[color-mix(in_oklch,var(--color-tide-deep),var(--color-ink)_15%)] bg-[color-mix(in_oklch,var(--color-tide-deep),white_92%)] p-6 md:p-8"
         >
           <span
             className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-white text-[var(--color-tide-deep)]"
@@ -115,7 +116,7 @@ export default function StatusPage() {
               2026.
             </p>
           </div>
-          <div className="grid gap-2 md:justify-items-end md:justify-self-end md:max-w-[32ch] md:text-right">
+          <div className="status-evidence-action grid gap-2">
             <p className="text-xs tracking-[0.04em] text-[var(--color-text-muted)]">
               This page has no automated uptime feed. Request current evidence before a rollout or
               procurement decision.
@@ -154,7 +155,7 @@ export default function StatusPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="grid max-w-[920px] gap-8 md:grid-cols-2">
+        <div className="grid max-w-[920px] items-start gap-8 md:grid-cols-2">
           <Block
             heading="Available"
             body="The surface is implemented and its required base controls are evidenced in the dated repository and production-state snapshot. This label does not make the standalone clinic workspace generally available or assert current uptime for a deployment."
@@ -178,7 +179,7 @@ export default function StatusPage() {
         </div>
       </Section>
 
-      <Section className="pb-12">
+      <Section className="pb-8">
         <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-muted)]">
           Incident history
         </p>
@@ -195,35 +196,37 @@ export default function StatusPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid max-w-[920px] gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:px-12 md:py-12">
+      <Section className="pb-12 md:pb-16">
+        <div className="grid max-w-[920px] grid-cols-[minmax(0,1fr)] gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:px-12 md:py-12">
           <span
             aria-hidden
             className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]"
           >
             <RotateCcw className="size-5" />
           </span>
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
-              Need a current deployment check?
-            </h2>
-            <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
-              Ask for live confirmation before relying on this dated snapshot for procurement,
-              rollout, or incident decisions. We will identify which evidence is current and which
-              controls still require configuration.
-            </p>
-          </div>
-          <div className="md:justify-self-end">
-            <a
-              href="/contact/?intent=security&source=status&request=deployment-status#request"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-ink)]"
-            >
-              Request confirmation →
-            </a>
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-4">
+            <div className="min-w-0 flex-[1_0_min(100%,26ch)] [overflow-wrap:anywhere]">
+              <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+                Need a current deployment check?
+              </h2>
+              <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--color-text-muted)]">
+                Ask for live confirmation before relying on this dated snapshot for procurement,
+                rollout, or incident decisions. We will identify which evidence is current and which
+                controls still require configuration.
+              </p>
+            </div>
+            <div>
+              <a
+                href="/contact/?intent=security&source=status&request=deployment-status#request"
+                className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-text)] transition-colors [overflow-wrap:anywhere] hover:border-[var(--color-ink)]"
+              >
+                Request confirmation →
+              </a>
+            </div>
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
@@ -272,7 +275,7 @@ function StatusPill({ status }: { status: CapabilityStatus }) {
   const tone = map[status];
   return (
     <span
-      className={`col-start-2 inline-flex w-fit items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
+      className={`col-start-2 inline-flex w-fit min-w-0 max-w-full items-center [overflow-wrap:anywhere] rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] sm:col-start-auto ${tone.bg} ${tone.fg} ${tone.border}`}
     >
       {tone.label}
     </span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Calendar, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import ContactTabs from "@/components/forms/ContactTabs";
 import { contactChannels, mailtoLink, whatsappLink } from "@/content/contact";
@@ -52,8 +53,12 @@ const quickTouchCards: {
 
 export default function ContactPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Contact" title="Talk to a Singapore dental ops engineer." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader
+        variant="guide"
+        eyebrow="Contact"
+        title="Talk to a Singapore dental ops engineer."
+      />
 
       <Section className="pb-12">
         <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -63,7 +68,7 @@ export default function ContactPage() {
       </Section>
 
       {/* Quick-touch cards */}
-      <Section className="pb-16 md:pb-20">
+      <Section className="pb-10 md:pb-12">
         <ul className="grid gap-4 md:grid-cols-3">
           {quickTouchCards.map((c) => {
             const Icon = c.icon;
@@ -73,11 +78,11 @@ export default function ContactPage() {
                   href={c.href}
                   target={c.external ? "_blank" : undefined}
                   rel={c.external ? "noopener noreferrer" : undefined}
-                  className="group block h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 hover:border-[var(--color-border-strong)] transition-colors"
+                  className="group block h-full site-card p-6 hover:border-[var(--color-border-strong)] transition-colors"
                 >
                   <div className="flex items-center gap-2 text-[var(--color-tide-deep)]">
                     <Icon className="size-4" aria-hidden />
-                    <span className="text-[10px] font-medium uppercase tracking-[0.16em]">
+                    <span className="text-detail-10 font-medium uppercase tracking-[0.16em]">
                       {c.eyebrow}
                     </span>
                   </div>
@@ -123,18 +128,38 @@ export default function ContactPage() {
         </aside>
       </Section>
 
-      {/* Tabbed forms — replaces the previous stacked-vertical layout */}
-      <Section className="pb-10">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)] mb-4">
-          Or send us a structured request
-        </p>
-      </Section>
-
       <Section id="request" className="scroll-mt-28 pb-24 md:pb-32">
         <div className="max-w-[820px]">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
+            Or send us a structured request
+          </p>
+          <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)] [@media(scripting:none)]:hidden">
+            <RequestEmail />
+          </p>
+          {/* Cloudflare leaves noscript content intact so the email link works without its decoder. */}
+          <noscript>
+            <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              <RequestEmail />
+            </p>
+          </noscript>
           <ContactTabs />
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
+  );
+}
+
+function RequestEmail() {
+  return (
+    <>
+      You can also{" "}
+      <a
+        href={`mailto:${contactChannels.email}`}
+        className="font-medium text-[var(--color-tide-deep)] underline underline-offset-4"
+      >
+        email us about your request
+      </a>
+      . Do not include patient, clinical, credential or security-finding data.
+    </>
   );
 }

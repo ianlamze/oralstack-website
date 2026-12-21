@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -140,12 +141,11 @@ const featureCategories = [
 
 export default function ProductFeatureGuidePage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         eyebrow="Product guide"
         title="What the current Oralstack workspace covers."
-        variant="compact"
-        showMark={false}
+        variant="guide-compact"
       />
 
       <Section className="pb-6">
@@ -154,15 +154,12 @@ export default function ProductFeatureGuidePage() {
           workspace. This guide separates the guided standalone pilot, clinic setup, optional
           connections, and controlled rollouts.
         </p>
-        <nav
-          aria-label="Feature categories"
-          className="mt-4 flex gap-x-2 overflow-x-auto px-1 py-1 sm:flex-wrap"
-        >
+        <nav aria-label="Feature categories" className="mt-4 flex flex-wrap gap-x-2 px-1 py-1">
           {featureCategories.map(({ id, title }) => (
             <a
               key={id}
               href={`#${id}`}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-[var(--radius-md)] px-2 text-sm font-medium text-[var(--color-tide-deep)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-11 max-w-full items-center rounded-[var(--radius-md)] px-2 text-sm font-medium text-[var(--color-tide-deep)] hover:bg-[var(--color-canvas-tinted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               {title}
             </a>
@@ -170,7 +167,7 @@ export default function ProductFeatureGuidePage() {
         </nav>
       </Section>
 
-      <Section className="pb-12 md:pb-16">
+      <Section className="pb-8 md:pb-10">
         <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
           {featureGroups.map(({ id, title, blurb, features, Icon }) => (
             <section
@@ -220,8 +217,8 @@ export default function ProductFeatureGuidePage() {
         </div>
       </Section>
 
-      <Section id="controlled-rollouts" tabIndex={-1} className="scroll-mt-24 pb-24 md:pb-32">
-        <div className="grid gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[auto_minmax(0,1fr)] md:p-10">
+      <Section id="controlled-rollouts" tabIndex={-1} className="scroll-mt-24 pb-12 md:pb-16">
+        <div className="grid gap-x-8 gap-y-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[auto_minmax(0,1fr)] md:p-10">
           <span className="flex size-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-surface-raised)] text-[var(--color-tide-deep)] shadow-[var(--shadow-1)]">
             <ShieldCheck className="size-5" aria-hidden />
           </span>
@@ -236,7 +233,7 @@ export default function ProductFeatureGuidePage() {
               The following areas have code, adapters, or interactive concepts, but are not
               presented as generally available in the current production scope.
             </p>
-            <ul className="mt-5 grid gap-2.5 md:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(48%,calc(16rem*var(--site-type-scale)))),1fr))] gap-x-4 gap-y-2.5">
               {controlledRollouts.map((item) => (
                 <li
                   key={item}
@@ -244,7 +241,7 @@ export default function ProductFeatureGuidePage() {
                 >
                   <span
                     aria-hidden
-                    className="mt-2 size-1 shrink-0 rounded-full bg-[var(--color-text-soft)]"
+                    className="mt-[calc(.8em-var(--spacing)*0.5)] size-1 shrink-0 rounded-full bg-[var(--color-text-soft)]"
                   />
                   <span>{item}</span>
                 </li>
@@ -253,6 +250,6 @@ export default function ProductFeatureGuidePage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

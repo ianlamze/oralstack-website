@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import MarkBullet from "@/components/ui/MarkBullet";
 import MagneticButton from "@/components/primitives/MagneticButton";
@@ -14,8 +15,13 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Pricing" title="Guided pilot pricing." />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader
+        variant="guide"
+        uppercaseEyebrow
+        eyebrow="Pricing"
+        title="Guided pilot pricing."
+      />
 
       <Section className="pb-12">
         <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -36,9 +42,9 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-8 md:p-12 max-w-[820px]">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:gap-14 md:items-start">
-            <div className="grid gap-2">
+        <div className="@container/pilot-quote max-w-[820px] rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-8 md:p-12">
+          <div className="grid gap-10 md:items-start md:@min-[22em]/pilot-quote:grid-cols-[fit-content(55%)_minmax(0,1fr)] md:@min-[22em]/pilot-quote:gap-14">
+            <div className="grid min-w-0 gap-2">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
                 Guided clinic pilot
               </p>
@@ -53,7 +59,7 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <div className="grid gap-3">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 wrap-anywhere">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
                 Includes
               </p>
@@ -156,7 +162,7 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pb-16">
-        <div className="max-w-[820px] rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-7 md:p-8 grid gap-3">
+        <div className="max-w-[820px] site-card p-7 md:p-8 grid gap-3">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Your data, on the way out
           </p>
@@ -178,13 +184,13 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] px-8 py-12 md:px-14 md:py-16 grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight max-w-[28ch]">
+      <Section className="pb-12 md:pb-16">
+        <div className="flex flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-5 py-8 sm:px-8 md:gap-x-8 md:px-7 md:py-10 lg:px-10">
+          <div className="min-w-0 max-w-[36rem] grow basis-[min(100%,22em)]">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl md:text-3xl font-semibold tracking-tight">
               Request a scoped pilot proposal.
             </h2>
-            <p className="mt-4 text-[var(--color-text-muted)] max-w-[54ch] leading-relaxed">
+            <p className="mt-4 max-w-[54ch] wrap-anywhere text-[var(--color-text-muted)] leading-relaxed">
               Tell us whether you&apos;re starting fresh, moving from paper or another clinic
               system, or keeping Plato connected. We use that answer to scope record ownership,
               enabled modules, import work, optional connections, and the first workflow.
@@ -199,10 +205,11 @@ export default function PricingPage() {
               materials.
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0 max-w-full">
             <MagneticButton
               href="/contact/?intent=pilot&source=pricing#request"
               variant="primary"
+              className="max-w-full justify-center text-center [&>span]:min-w-0 [&>span]:wrap-anywhere [&>svg]:shrink-0"
               withArrow
             >
               Request a pilot proposal
@@ -210,7 +217,7 @@ export default function PricingPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 

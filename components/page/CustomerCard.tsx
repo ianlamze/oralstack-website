@@ -15,15 +15,15 @@ type CustomerCardProps = {
 
 export default function CustomerCard({ customer }: CustomerCardProps) {
   return (
-    <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-1)]">
-      <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-        <div className="grid content-start gap-6 p-7 md:p-10 lg:p-12">
+    <article className="border-y border-[var(--color-border)]">
+      <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12">
+        <div className="grid min-w-0 content-start gap-5 py-6 md:py-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
               Named pilot evidence · {customer.pilotStart}
             </p>
             <span
-              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] ${statusStyles[customer.status]}`}
+              className={`max-w-full rounded-full px-2.5 py-1 text-detail-10 font-medium uppercase tracking-[0.12em] ${statusStyles[customer.status]}`}
             >
               {statusLabels[customer.status]}
             </span>
@@ -44,9 +44,18 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             )}
           </div>
 
+          {customer.caseStudySlug && (
+            <a
+              href={`/customers/${customer.caseStudySlug}`}
+              className="inline-flex min-h-[44px] items-center justify-self-start text-sm font-medium text-[var(--color-tide-deep)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-text)]"
+            >
+              Read the case study and methodology →
+            </a>
+          )}
+
           <dl className="grid gap-4 border-y border-[var(--color-border)] py-5 text-sm">
             <div className="grid gap-1">
-              <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+              <dt className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
                 Pilot scope
               </dt>
               <dd className="leading-relaxed text-[var(--color-text)]">
@@ -54,7 +63,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
               </dd>
             </div>
             <div className="grid gap-1">
-              <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+              <dt className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
                 Not included in this evidence
               </dt>
               <dd className="leading-relaxed text-[var(--color-text-muted)]">
@@ -67,22 +76,13 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             <p className="text-lg font-medium leading-relaxed tracking-tight text-[var(--color-text)] md:text-xl">
               “{customer.quote.text}”
             </p>
-            <footer className="mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+            <footer className="mt-3 text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
               {customer.quote.attribution}
             </footer>
           </blockquote>
-
-          {customer.caseStudySlug && (
-            <a
-              href={`/customers/${customer.caseStudySlug}`}
-              className="inline-flex min-h-[44px] items-center justify-self-start text-sm font-medium text-[var(--color-tide-deep)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-text)]"
-            >
-              Read the case study and methodology →
-            </a>
-          )}
         </div>
 
-        <div className="grid content-start gap-7 border-t border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:p-10 lg:border-l lg:border-t-0 lg:p-12">
+        <div className="grid min-w-0 content-start gap-5 border-t border-[var(--color-border)] py-6 md:py-8 lg:border-l lg:border-t-0 lg:pl-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-text-soft)]">
               What changed in the first month
@@ -93,11 +93,11 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             </p>
           </div>
 
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-x-5 gap-y-1 sm:grid-cols-2">
             {customer.evidence.map((item) => (
               <li
                 key={`${item.value}-${item.label}`}
-                className="grid content-start gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5"
+                className="grid min-w-0 content-start gap-2 border-t border-[var(--color-border)] py-4"
               >
                 <p className="text-3xl font-semibold tabular-nums tracking-tight text-[var(--color-ink)] md:text-4xl">
                   {item.value}
@@ -106,7 +106,7 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
                   {item.label}
                 </p>
                 {item.qualifier && (
-                  <p className="mt-auto pt-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-soft)]">
+                  <p className="mt-auto pt-2 text-detail-10 font-medium uppercase tracking-[0.12em] text-[var(--color-text-soft)]">
                     {item.qualifier}
                   </p>
                 )}
@@ -114,8 +114,8 @@ export default function CustomerCard({ customer }: CustomerCardProps) {
             ))}
           </ul>
 
-          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
+          <div className="border-y border-[var(--color-border)] py-4">
+            <p className="text-detail-10 font-medium uppercase tracking-[0.14em] text-[var(--color-text-soft)]">
               Evidence boundary
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">

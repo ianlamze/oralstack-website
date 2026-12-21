@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Legal" title="Terms" lastUpdated="27 April 2026" />
+    <SiteGuideMain className="site-guide-secondary">
+      <PageHeader variant="guide" eyebrow="Legal" title="Terms" lastUpdated="27 April 2026" />
       <Section className="pb-24 md:pb-32">
         <article className="max-w-[680px] grid gap-8 text-[var(--color-text-muted)] leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-[var(--color-text)] [&_a]:text-[var(--color-accent-deep)] [&_a]:underline-offset-4 hover:[&_a]:underline">
           <p>
@@ -71,6 +72,6 @@ export default function TermsPage() {
           </div>
         </article>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import FormShell, { Field, Select, TextArea } from "@/components/forms/FormShell";
 import {
@@ -41,15 +42,24 @@ export default function DemoRequestForm() {
   const focusLabel = FOCUS_OPTIONS.find((option) => option.value === focus)?.label;
 
   return (
-    <div className="grid gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas)] p-5 md:p-8">
+    <section
+      aria-labelledby="demo-request-details"
+      className="walkthrough-request-form grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 border-t border-[var(--color-border)] pt-5"
+    >
+      <h2
+        id="demo-request-details"
+        className="text-xl font-semibold tracking-tight text-[var(--color-text)]"
+      >
+        Your clinic and walkthrough
+      </h2>
       <FormShell intent="demo" submitLabel="Send demo request">
-        <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-4">
+        <div className="walkthrough-choice-grid grid grid-cols-[minmax(0,1fr)] gap-4 border-b border-[var(--color-border)] pb-5">
           {source && (
             <div
               data-testid="request-context"
-              className="mb-3 grid gap-1 border-b border-[var(--color-border)] pb-3"
+              className="grid gap-1 border-l-2 border-[var(--color-tide)] pl-3 col-span-full"
             >
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+              <p className="text-detail-10 font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                 Continuing from {REQUEST_SOURCES[source].label}
               </p>
               <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
@@ -57,19 +67,21 @@ export default function DemoRequestForm() {
               </p>
             </div>
           )}
-          <Select
-            label="How would you like to start?"
-            name="startMode"
-            required
-            options={START_MODE_OPTIONS}
-            value={startMode}
-            onChange={(event) => setStartMode(event.currentTarget.value)}
-          />
-          <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
-            We&apos;ll tailor the walkthrough to a guided standalone setup, a record move, or an
-            optional existing-system connection.
-          </p>
-          <div className="mt-4 border-t border-[var(--color-border)] pt-4">
+          <div>
+            <Select
+              label="How would you like to start?"
+              name="startMode"
+              required
+              options={START_MODE_OPTIONS}
+              value={startMode}
+              onChange={(event) => setStartMode(event.currentTarget.value)}
+            />
+            <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
+              We&apos;ll tailor the walkthrough to a guided standalone setup, a record move, or an
+              optional existing-system connection.
+            </p>
+          </div>
+          <div>
             <Select
               label="Start the walkthrough with"
               name="focus"
@@ -88,7 +100,7 @@ export default function DemoRequestForm() {
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="walkthrough-detail-grid grid grid-cols-[minmax(0,1fr)] gap-4">
           <Field
             label="Clinic name"
             name="clinicName"
@@ -114,13 +126,16 @@ export default function DemoRequestForm() {
           />
         </div>
 
-        <details className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-sm font-medium text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
+        <details className="group border-y border-[var(--color-border)]">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-medium text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
             Add clinic setup details
-            <span className="text-xs font-normal text-[var(--color-text-soft)]">Optional</span>
+            <span className="flex shrink-0 items-center gap-2 text-xs font-normal text-[var(--color-text-soft)]">
+              Optional
+              <ChevronDown aria-hidden className="size-4 shrink-0 group-open:rotate-180" />
+            </span>
           </summary>
-          <div className="grid gap-4 border-t border-[var(--color-border)] p-4">
-            <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 pb-4">
+            <div className="walkthrough-detail-grid grid grid-cols-[minmax(0,1fr)] gap-4">
               <Field
                 label="Your role (optional)"
                 name="role"
@@ -161,6 +176,6 @@ export default function DemoRequestForm() {
           </div>
         </details>
       </FormShell>
-    </div>
+    </section>
   );
 }

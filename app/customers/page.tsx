@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain, SiteGuideTitle } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import CustomerCard from "@/components/page/CustomerCard";
 import { customers } from "@/content/customers";
@@ -13,17 +13,18 @@ export const metadata: Metadata = {
 
 export default function CustomersPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Customers" title="One named pilot, documented in detail." />
-
-      <Section className="pb-12">
-        <p className="max-w-[58ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
-          Oralstack&apos;s public customer evidence currently comes from DFI Synergy&apos;s named
-          April 2026 front-desk pilot in Singapore. That deployment preserved its Plato connection;
-          it is not evidence of standalone adoption. The results below describe that clinic,
-          measurement window, and configured pilot scope—not a broader customer roster or a general
-          performance promise.
-        </p>
+    <SiteGuideMain className="wrap-anywhere">
+      <Section className="pb-8 pt-10 md:pb-12 md:pt-14">
+        <div className="grid max-w-[820px] gap-3 md:gap-4">
+          <p className="text-xs font-medium text-[var(--color-text-muted)]">Customers</p>
+          <SiteGuideTitle className="max-w-[26ch] text-balance text-3xl leading-tight tracking-tight md:text-5xl">
+            One named pilot, documented in detail.
+          </SiteGuideTitle>
+          <p className="max-w-[60ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
+            DFI Synergy kept Plato connected during its front-desk pilot. This is one clinic&apos;s
+            experience, not a standalone rollout or a promise of the same results elsewhere.
+          </p>
+        </div>
       </Section>
 
       <Section data-testid="customer-evidence-index" className="pb-24 md:pb-32">
@@ -33,6 +34,6 @@ export default function CustomersPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

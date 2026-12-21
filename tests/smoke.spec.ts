@@ -172,11 +172,15 @@ for (const path of PRIVACY_ROUTES) {
     expect(body).not.toMatch(FORBIDDEN_PERSONAL_DATA);
 
     if (path === "/") {
-      await expect(
-        page.getByAltText(
-          "Anonymised Oralstack appointment view using synthetic clinic, provider, patient, and appointment data",
-        ),
-      ).toHaveAttribute("src", /oralstack-app-schedule-anonymised\.webp$/);
+      const figure = page.locator("main figure");
+      const screenshot = figure.getByRole("img", {
+        name: /synthetic patients and check-in controls/,
+      });
+      await expect(screenshot).toHaveAttribute("src", /oralstack-app-appointments-detail\.webp$/);
+      await expect
+        .poll(() => screenshot.evaluate((img: HTMLImageElement) => img.currentSrc))
+        .toMatch(/clinic-day-check-in-(close|wide)\.webp$/);
+      await expect(figure).toContainText("Synthetic clinic data");
     }
   });
 }
@@ -242,6 +246,25 @@ for (const path of EXCLUDED_RELEASE_ROUTES) {
   });
 }
 
+test("first-party demo submit stays disabled until scripts are ready", async ({ page }) => {
+  // Load the normal document with browser scripting enabled but hydration unavailable.
+  await page.route(/\/_next\/static\/.*\.js(?:\?|$)/, (route) => route.abort());
+  await page.goto("/book-a-demo/?focus=checkout-money", { waitUntil: "load" });
+  const form = page.locator("main form");
+  await expect(form).toHaveAttribute("method", "post");
+  await expect(form.getByRole("button", { name: "Send demo request" })).toBeDisabled();
+  const fallback = page.getByRole("main").getByRole("link", { name: "email us", exact: true });
+  await expect(fallback).toHaveAttribute("href", "mailto:hello@oralstack.com");
+  await fallback.focus();
+  await expect(fallback).toBeFocused();
+
+  await page.unrouteAll();
+  await page.reload({ waitUntil: "load" });
+  await expect(form.getByRole("button", { name: "Send demo request" })).toBeEnabled();
+  await expect(fallback).toBeVisible();
+  await expect(form.locator('select[name="focus"]')).toHaveValue("checkout-money");
+});
+
 test("demo form validates required fields before submitting", async ({ page }) => {
   let contactRequests = 0;
   page.on("request", (request) => {
@@ -260,58 +283,21 @@ test("demo form validates required fields before submitting", async ({ page }) =
   expect(contactRequests).toBe(0);
 });
 
-test("workflow explorer starts useful and carries the selected area into the demo", async ({
-  page,
-}) => {
+test("homepage workflow keeps checkout context through to the demo", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-
-  const isCompact = (page.viewportSize()?.width ?? 1280) < 1024;
-  const explorerSelect = page.getByLabel("Choose a clinic workflow");
-  const initialChoice = page.getByRole("button", {
-    name: "Queues and calendars split the clinic day",
-  });
-
-  if (isCompact) {
-    await expect(explorerSelect).toBeVisible();
-    await expect(explorerSelect).toHaveValue("run-the-day");
-    await expect(explorerSelect.locator("option")).toHaveCount(7);
-  } else {
-    await expect(initialChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Run appointments, requests and chair gaps",
+  const heading = page.getByRole("heading", { level: 1 });
+  expect(await heading.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(
+    /Inter/,
   );
-  await expect(page.getByText("3 days", { exact: true })).toBeVisible();
-  await expect(page.getByText("85%", { exact: true })).toBeVisible();
-  await expect(page.getByText("120+", { exact: true })).toBeVisible();
-
-  const checkoutChoice = page.getByRole("button", {
-    name: "Checkout handoffs stall at the desk",
-  });
-
-  if (isCompact) {
-    await explorerSelect.selectOption("checkout-money");
-    await expect(explorerSelect).toHaveValue("checkout-money");
-    await expect(page.getByText("3 of 7", { exact: true })).toBeVisible();
-  } else {
-    await checkoutChoice.focus();
-    await page.keyboard.press("Enter");
-    await expect(checkoutChoice).toHaveAttribute("aria-pressed", "true");
-  }
-  await expect(page.locator("#workflow-recommendation")).toContainText(
-    "Stage checkout, estimates, receipts and follow-up",
-  );
-  await expect(page.getByRole("link", { name: "Request a focused walkthrough" })).toHaveAttribute(
-    "href",
-    "/book-a-demo?focus=checkout-money",
-  );
-  await expect(page.getByRole("link", { name: "Compare all seven workflows" })).toHaveAttribute(
-    "href",
-    "/workflows#checkout-money",
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
+  const workflow = page.locator("#workflow-explorer");
+  await workflow.getByRole("link", { name: /Hand off to checkout/ }).click();
+  await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  await expect(page.getByRole("navigation", { name: "Workflow sections" })).toBeVisible();
+  const checkoutWalkthrough = page.locator('a[href="/book-a-demo?focus=checkout-money"]:visible');
+  await expect(checkoutWalkthrough).toHaveCount(1);
+  await expect(checkoutWalkthrough).toHaveText("Walk through this area");
+  await checkoutWalkthrough.click();
+  await expect(page.getByLabel("Start the walkthrough with")).toHaveValue("checkout-money");
 });
 
 test("focused demo requests keep context and ask for a starting point plus four essentials", async ({
@@ -339,7 +325,7 @@ test("homepage defaults to standalone positioning and exposes three starting pat
 
   const heroHeading = page.getByRole("heading", {
     level: 1,
-    name: "Run the clinic day from one calm system.",
+    name: "The operating system for dental clinics.",
   });
   const hero = heroHeading.locator("xpath=ancestor::section");
   await expect(heroHeading).toBeVisible();
@@ -352,6 +338,9 @@ test("homepage defaults to standalone positioning and exposes three starting pat
   );
 
   const startingPaths = page.getByTestId("starting-paths");
+  await expect(startingPaths).toContainText(
+    "If you need to keep another system connected, we review that separately.",
+  );
   await expect(startingPaths.getByRole("link")).toHaveCount(3);
   const paths = [
     { name: "See the new-clinic path", href: "/switching/#start-new" },
@@ -359,7 +348,7 @@ test("homepage defaults to standalone positioning and exposes three starting pat
     { name: "See the connection path", href: "/switching/#keep-connection" },
   ] as const;
   for (const path of paths) {
-    await expect(startingPaths.getByRole("link", { name: path.name })).toHaveAttribute(
+    await expect(startingPaths.getByRole("link", { name: new RegExp(path.name) })).toHaveAttribute(
       "href",
       path.href,
     );
@@ -409,13 +398,25 @@ test("switching presents four truthful starting paths without 320px overflow", a
     true,
   );
 
-  await page.getByRole("link", { name: "Choose a starting path" }).click();
-  const startingPathHeading = page.getByRole("heading", {
-    name: "Start with the clinic you have—not a generic migration promise.",
-  });
-  const headingBox = await startingPathHeading.boundingBox();
-  const stickyHeaderBox = await page.locator("header").boundingBox();
-  expect(headingBox?.y ?? 0).toBeGreaterThanOrEqual(stickyHeaderBox?.height ?? 65);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /Inter/);
+  const picker = page.getByRole("navigation", { name: "Choose a starting path" });
+  const jumps = picker.getByRole("link");
+  await expect(jumps).toHaveCount(paths.length);
+  for (const [index, path] of paths.entries()) {
+    await expect(jumps.nth(index)).toHaveAttribute("href", `#${path.id}`);
+    await expect(jumps.nth(index)).toBeInViewport();
+  }
+  const systemJump = picker.getByRole("link", { name: "Move from another system" });
+  await systemJump.focus();
+  await page.keyboard.press("Enter");
+  const systemCard = page.locator("#move-system");
+  await expect(page).toHaveURL(/#move-system$/);
+  await expect(systemCard).toBeFocused();
+  const box = await systemCard.boundingBox();
+  const sticky = await page.locator("header").boundingBox();
+  expect(box?.y ?? 0).toBeGreaterThanOrEqual(sticky?.height ?? 65);
+  await page.keyboard.press("Tab");
+  await expect(systemCard.getByRole("link", { name: "Assess the current system" })).toBeFocused();
 });
 
 test("switching links preserve source and clinic starting point into contact", async ({ page }) => {
@@ -921,7 +922,9 @@ test("security, status, and pricing preserve procurement truth and request conte
   ).toHaveAttribute("href", "/status");
   await expect(page.getByText("Through 6 August 2026", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Cyber Essentials for HIMS Vendors certified", { exact: true }),
+    page.getByText("Cyber Essentials for HIMS Vendors certified; SOC 2 and ISO 27001 not held", {
+      exact: true,
+    }),
   ).toBeVisible();
   const mobileCompliance = page.getByText("Review compliance evidence", { exact: true });
   if (await mobileCompliance.isVisible()) await mobileCompliance.click();
@@ -929,7 +932,9 @@ test("security, status, and pricing preserve procurement truth and request conte
   await expect(
     compliance.getByRole("link", { name: "View CSA’s certification register" }),
   ).toHaveAttribute("href", "https://file.go.gov.sg/cem-certified-organisations.pdf#page=27");
-  await expect(compliance).toContainText("3 September 2028");
+  await expect(compliance).toContainText("CEM-2026-257");
+  await expect(compliance).toContainText("4 September 2026 to 3 September 2028");
+  await expect(compliance).toContainText("assessed SaaS production and development environment");
   await expect(compliance).toContainText("separate from full HIA-compliant HIMS certification");
   await expect(compliance).toContainText("No SOC 2 report, ISO 27001 certification");
   await expect(page.locator("main")).toContainText(
@@ -1162,7 +1167,7 @@ test("customers page presents one named historical pilot and contextual request 
   await expect(evidenceIndex.getByRole("article")).toHaveCount(1);
   await expect(evidenceIndex.getByText("Historical pilot", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("not a broader customer roster or a general performance promise", {
+    page.getByText("not a standalone rollout or a promise of the same results elsewhere", {
       exact: false,
     }),
   ).toBeVisible();
@@ -1177,8 +1182,51 @@ test("customers page presents one named historical pilot and contextual request 
   ).toHaveAttribute("href", "/book-a-demo/?focus=run-the-day&source=dfi-synergy");
   await expect(evidenceIndex.locator("a[href^='mailto:']")).toHaveCount(0);
 
+  const methodology = evidenceIndex.getByRole("link", {
+    name: "Read the case study and methodology",
+  });
+  await expect(methodology).toBeInViewport({ ratio: 1 });
+  await methodology.focus();
+  await expect(methodology).toBeFocused();
+  await methodology.press("Enter");
+  await expect(page).toHaveURL(/\/customers\/dfi-synergy\/?$/);
+});
+
+test("the customer evidence index does not imply a wider customer roster", async ({ page }) => {
+  await page.goto("/customers/");
   const body = await page.locator("main").innerText();
   expect(body).not.toMatch(/Early pilots across APAC|small group of dental clinics|each quarter/i);
+});
+
+test("case study evidence links jump to accessible destinations", async ({ page }) => {
+  const url = "/customers/dfi-synergy/";
+  for (const [label, id, title] of [
+    ["Pilot scope", "pilot-scope", "Deployment shown"],
+    ["Results", "pilot-results", "What changed in the first month."],
+    ["How we measured", "pilot-methodology", "How the numbers were measured"],
+  ]) {
+    await page.goto(url, { waitUntil: "networkidle" });
+    const navigation = page.getByRole("navigation", { name: "Jump to pilot evidence" });
+    const link = navigation.getByRole("link", { name: label, exact: true });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.focus();
+    await expect(link).toBeFocused();
+    await link.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    const heading = page.getByRole("heading", { name: title, exact: true });
+    await expect(heading).toHaveAttribute("id", id);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect(heading).toBeFocused();
+    await expect
+      .poll(async () => {
+        const [destination, header] = await Promise.all([
+          heading.boundingBox(),
+          page.locator("header").first().boundingBox(),
+        ]);
+        return (destination?.y ?? 0) >= (header?.height ?? 0);
+      })
+      .toBe(true);
+  }
 });
 
 test("DFI evidence carries qualified context into demo and pilot requests", async ({ page }) => {
@@ -2002,6 +2050,62 @@ test("clinic-fit discovery carries both clinic shapes into the canonical pilot j
   }
 });
 
+test("workflow guide explains the first workflow within a phone viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/workflows/", { waitUntil: "networkidle" });
+  const heading = page.getByRole("heading", { level: 1 });
+  expect(await heading.evaluate((element) => getComputedStyle(element).fontFamily)).toMatch(
+    /Inter/,
+  );
+  await expect(page.getByTestId("workflow-section-select")).toHaveValue("run-the-day");
+  await expect(
+    page.getByRole("heading", {
+      name: "Move patients from arrival to checkout without losing the handoff.",
+    }),
+  ).toBeInViewport();
+  await expect(
+    page.getByText("The current standalone path is a guided pilot", { exact: false }),
+  ).toBeInViewport();
+});
+
+test("static workflow links keep their context without scripts", async ({
+  browser,
+  page,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+    viewport: { width: (page.viewportSize()?.width ?? 390) < 768 ? 390 : 1440, height: 900 },
+  });
+  try {
+    const staticPage = await context.newPage();
+    await staticPage.goto("/workflows/");
+    const links = staticPage.getByRole("navigation", { name: "Workflow shortcuts" });
+    await expect(links.getByRole("link")).toHaveCount(7);
+    await expect(staticPage.getByTestId("workflow-section-select")).toBeHidden();
+    const checkout = links.getByRole("link", { name: "Checkout and money" });
+    await checkout.focus();
+    await checkout.press("Enter");
+    await expect(staticPage).toHaveURL(/#checkout-money$/);
+    const section = staticPage.locator("#checkout-money");
+    const heading = section.getByRole("heading", { name: "Checkout and money" });
+    const handoff = section.getByRole("link", {
+      name: "Walk through this area: Checkout and money",
+    });
+    await expect(heading).toBeInViewport();
+    await expect(section.getByText("Rollout boundary:", { exact: true })).toBeVisible();
+    await expect(handoff).toHaveAttribute("href", "/book-a-demo?focus=checkout-money");
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan(64);
+    await staticPage.goto("/workflows/#billing");
+    await expect(heading).toBeInViewport();
+    await expect.poll(async () => (await heading.boundingBox())?.y ?? 0).toBeGreaterThan(64);
+  } finally {
+    await context.close();
+  }
+});
+
 test("workflow deep links keep the section heading below the sticky navigation", async ({
   page,
 }) => {
@@ -2290,11 +2394,23 @@ test("homepage turns named pilot evidence into the released conversion paths", a
     }),
   ).toHaveCount(0);
 
+  await expect(evidence).toContainText(
+    "This was not a standalone rollout. Results may differ at another clinic.",
+  );
+  const fullScreen = page.getByRole("link", {
+    name: "View the full-size Oralstack appointment screen",
+  });
+  await expect(fullScreen).toHaveAttribute("href", "/oralstack-app-schedule-anonymised.webp");
+  await expect(fullScreen.getByRole("img")).toHaveAttribute(
+    "src",
+    "/oralstack-app-appointments-detail.webp",
+  );
+
   const explorer = page.locator("#workflow-explorer");
   const evidenceBox = await evidence.boundingBox();
   const explorerBox = await explorer.boundingBox();
   const viewport = page.viewportSize();
-  expect(evidenceBox?.y).toBeLessThan(explorerBox?.y ?? Number.POSITIVE_INFINITY);
+  expect(explorerBox?.y).toBeLessThan(evidenceBox?.y ?? Number.POSITIVE_INFINITY);
   expect(evidenceBox?.y).toBeLessThan((viewport?.height ?? 800) * 2);
 
   const walkthroughLinks = page
@@ -2316,14 +2432,10 @@ test("homepage turns named pilot evidence into the released conversion paths", a
 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/?proof=narrow", { waitUntil: "networkidle" });
-  const narrowOverflow = await page.evaluate(() => ({
-    document: document.documentElement.scrollWidth - window.innerWidth,
-    supportingMetrics: Array.from(
-      document.querySelectorAll<HTMLElement>("[data-testid='supporting-metric']"),
-    ).map((metric) => metric.scrollWidth - metric.clientWidth),
-  }));
-  expect(narrowOverflow.document).toBeLessThanOrEqual(0);
-  expect(narrowOverflow.supportingMetrics.every((overflow) => overflow <= 0)).toBe(true);
+  const narrowOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(narrowOverflow).toBeLessThanOrEqual(0);
 
   await pilotProposal.click();
   await expect(page).toHaveURL(/\/contact\/\?intent=pilot#request$/);
@@ -2360,33 +2472,43 @@ test("Plato connection has focused visual regression coverage", async ({ page })
   });
 });
 
-test("workflow explorer has focused visual regression coverage", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-      }
-    `,
+test("homepage visit workflow links expose the three released deep routes", async ({ page }) => {
+  const events: unknown[] = [];
+  await page.route("**/api/event", async (route) => {
+    events.push(route.request().postDataJSON());
+    await route.fulfill({ status: 204 });
   });
-
+  await page.goto("/", { waitUntil: "networkidle" });
   const explorer = page.locator("#workflow-explorer");
+  await expect(explorer.getByRole("heading", { name: "Follow a visit" })).toBeVisible();
+  const steps = [
+    ["Schedule and check in", "run-the-day"],
+    ["Chart and take notes", "patient-care"],
+    ["Hand off to checkout", "checkout-money"],
+  ];
+  for (const [title, slug] of steps) {
+    await expect(explorer.getByRole("link", { name: new RegExp(title) })).toHaveAttribute(
+      "href",
+      `/workflows/#${slug}`,
+    );
+  }
+  await expect(explorer.getByRole("link", { name: "See all seven workflows" })).toHaveAttribute(
+    "href",
+    "/workflows",
+  );
   await expect(explorer).toHaveScreenshot("workflow-explorer-initial.png", {
     animations: "disabled",
   });
-
-  const explorerSelect = page.getByLabel("Choose a clinic workflow");
-  if (await explorerSelect.isVisible()) {
-    await explorerSelect.selectOption("checkout-money");
-  } else {
-    await page.getByRole("button", { name: "Checkout handoffs stall at the desk" }).click();
-  }
-  await expect(explorer).toHaveScreenshot("workflow-explorer-checkout.png", {
-    animations: "disabled",
-  });
+  const checkout = explorer.getByRole("link", { name: /Hand off to checkout/ });
+  await checkout.focus();
+  await expect(checkout).toBeFocused();
+  await checkout.press("Enter");
+  await expect(page).toHaveURL(/\/workflows\/#checkout-money$/);
+  await expect
+    .poll(() => events)
+    .toContainEqual(
+      expect.objectContaining({ event: "wizard_pain_picked", props: { pain: "checkout-money" } }),
+    );
 });
 
 test("mobile workflow selector has focused visual regression coverage", async ({ page }) => {

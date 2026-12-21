@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Accessibility, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import PublicEmailLink from "@/components/primitives/PublicEmailLink";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 
 export const metadata: Metadata = {
@@ -33,8 +35,8 @@ const knownGaps = [
 
 export default function AccessibilityPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Trust" title="Accessibility statement." />
+    <SiteGuideMain className="site-guide-secondary wrap-anywhere">
+      <PageHeader variant="guide" eyebrow="Trust" title="Accessibility statement." />
 
       <Section className="pb-10">
         <p className="max-w-[68ch] text-lg text-[var(--color-text-muted)] leading-relaxed">
@@ -131,14 +133,14 @@ export default function AccessibilityPage() {
       </Section>
 
       <Section className="pb-24 md:pb-32">
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:px-12 md:py-14 grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center max-w-[920px]">
+        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white px-8 py-10 md:px-12 md:py-14 grid grid-cols-[minmax(0,1fr)] gap-4 md:flex md:flex-wrap md:items-center max-w-[920px]">
           <span
             aria-hidden
             className="inline-flex items-center justify-center h-12 w-12 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-text-muted)]"
           >
             <Accessibility className="size-6" />
           </span>
-          <div>
+          <div className="min-w-0 text-sm md:flex-[1_1_20em]">
             <h2 className="text-xl md:text-2xl font-semibold tracking-tight">
               Report an accessibility issue
             </h2>
@@ -146,25 +148,24 @@ export default function AccessibilityPage() {
               We acknowledge accessibility reports within two working days and confirm a fix or
               mitigation timeline within seven. Send the route, the assistive tech you were using,
               and what didn&apos;t work to{" "}
-              <a
-                href="mailto:accessibility@oralstack.com"
+              <PublicEmailLink
+                address="accessibility@oralstack.com"
                 className="text-[var(--color-tide-deep)] underline underline-offset-4"
-              >
-                accessibility@oralstack.com
-              </a>
+              />
               .
             </p>
           </div>
-          <div className="md:justify-self-end">
-            <a
-              href="mailto:accessibility@oralstack.com"
-              className="inline-flex items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
+          <div className="max-w-full md:ml-auto">
+            <PublicEmailLink
+              address="accessibility@oralstack.com"
+              className="inline-flex max-w-full items-center gap-1 min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
             >
-              accessibility@oralstack.com <ArrowRight className="size-3" aria-hidden />
-            </a>
+              <span>accessibility@oralstack.com</span>
+              <ArrowRight className="size-3 shrink-0" aria-hidden />
+            </PublicEmailLink>
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

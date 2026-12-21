@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/page/PageHeader";
+
 import Section from "@/components/primitives/Section";
+import { SiteGuideTitle } from "@/components/primitives/SiteGuideTypography";
 import MarkBullet from "@/components/ui/MarkBullet";
 
 export const metadata: Metadata = {
@@ -86,39 +87,51 @@ const readinessChecks = [
 
 export default function SwitchingPage() {
   return (
-    <main>
-      <PageHeader eyebrow="Switching to Oralstack" title="Choose how your clinic starts." />
-
-      <Section className="pb-14 md:pb-18">
-        <div className="grid max-w-[820px] gap-6">
-          <p className="max-w-[62ch] text-lg leading-relaxed text-[var(--color-text-muted)]">
-            Oralstack is designed to run as the clinic&apos;s primary system. Standalone rollout is
-            currently guided: we confirm native capability, clinic setup, record ownership, and any
-            data move before a pilot begins. Plato is optional—not a prerequisite.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#starting-path-heading"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+    <main className="bg-[var(--color-surface-raised)]">
+      <Section aria-labelledby="switching-title" className="pb-5 pt-10 md:pb-7 md:pt-14">
+        <div className="grid max-w-[820px] gap-5 md:gap-6">
+          <div className="grid gap-3">
+            <p className="text-xs font-medium text-[var(--color-text-muted)]">
+              Switching to Oralstack
+            </p>
+            <SiteGuideTitle
+              id="switching-title"
+              className="text-balance text-3xl leading-tight tracking-tight md:text-5xl"
             >
-              Choose a starting path →
-            </a>
-            <a
-              href="/book-a-demo/?start=exploring&source=switching"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
-            >
-              Request a walkthrough
-            </a>
+              Choose how your clinic starts.
+            </SiteGuideTitle>
+            <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-text-muted)] md:text-base">
+              Oralstack is designed to run as the clinic&apos;s primary system. Standalone rollout
+              is currently guided: we confirm native capability, clinic setup, record ownership, and
+              any data move before a pilot begins. Plato is optional—not a prerequisite.
+            </p>
           </div>
-          <dl className="grid gap-3 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-6 sm:grid-cols-3">
+          <nav aria-label="Choose a starting path">
+            <ul className="switching-path-index grid gap-x-6">
+              {startingPaths.map((path) => (
+                <li key={path.id} className="min-w-0">
+                  <a href={`#${path.id}`} className="switching-path-link">
+                    {path.eyebrow}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <dl className="flex flex-wrap gap-x-6 gap-y-3 border-t border-[var(--color-border)] pt-4">
             <StatusFact label="Rollout" value="Guided pilot" />
             <StatusFact label="Standalone use" value="Clinic setup required" />
             <StatusFact label="Plato" value="Optional connection" />
           </dl>
+          <a
+            href="/book-a-demo/?start=exploring&source=switching"
+            className="inline-flex min-h-11 w-fit items-center rounded-[var(--radius-md)] px-1 text-sm font-semibold text-[var(--color-tide-deep)] underline underline-offset-4 hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+          >
+            Request a walkthrough
+          </a>
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28" aria-labelledby="starting-path-heading">
+      <Section className="pb-12 pt-7 md:pb-16 md:pt-9" aria-labelledby="starting-path-heading">
         <div className="max-w-[1100px]">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
             Four starting paths
@@ -129,12 +142,13 @@ export default function SwitchingPage() {
           >
             Start with the clinic you have—not a generic migration promise.
           </h2>
-          <div className="mt-8 grid gap-5 lg:grid-cols-2 xl:grid-cols-4">
+          <div className="switching-path-articles mt-8 grid gap-x-12 gap-y-9">
             {startingPaths.map((path, index) => (
               <article
                 key={path.eyebrow}
                 id={path.id}
-                className="flex min-w-0 scroll-mt-28 flex-col rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-white p-7 md:p-8"
+                tabIndex={-1}
+                className="flex min-w-0 scroll-mt-28 flex-col border-t border-[var(--color-line)] pt-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
               >
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
@@ -155,10 +169,7 @@ export default function SwitchingPage() {
                     <Bullet key={point}>{point}</Bullet>
                   ))}
                 </ul>
-                <a
-                  href={path.href}
-                  className="mt-8 inline-flex min-h-[44px] items-center self-start rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas-tinted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
-                >
+                <a href={path.href} className="home-text-link mt-4 max-w-full self-start">
                   {path.cta} →
                 </a>
               </article>
@@ -167,8 +178,8 @@ export default function SwitchingPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28" aria-labelledby="readiness-heading">
-        <div className="grid max-w-[1000px] gap-8 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:p-10 lg:p-12">
+      <Section className="pb-12 md:pb-16" aria-labelledby="readiness-heading">
+        <div className="grid gap-8 border-t border-[var(--color-line)] pt-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:pt-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Before cutover
@@ -186,10 +197,7 @@ export default function SwitchingPage() {
           </div>
           <dl className="grid gap-4 sm:grid-cols-2">
             {readinessChecks.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5"
-              >
+              <div key={item.title} className="min-w-0 border-t border-[var(--color-line)] pt-3">
                 <dt className="font-medium text-[var(--color-text)]">{item.title}</dt>
                 <dd className="mt-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
                   {item.body}
@@ -200,8 +208,8 @@ export default function SwitchingPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid max-w-[1000px] gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
+      <Section className="pb-10 md:pb-14">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-10 gap-y-6 border-t border-[var(--color-line)] pt-8 md:pt-10">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-muted)]">
               Guided rollout
@@ -215,10 +223,10 @@ export default function SwitchingPage() {
               connections, and anything outside the current scope.
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0">
             <a
               href="/contact/?intent=migration&source=switching&start=exploring#request"
-              className="inline-flex min-h-[44px] items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] max-w-full items-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)]"
             >
               Plan the clinic rollout →
             </a>

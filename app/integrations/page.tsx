@@ -13,6 +13,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import {
   integrationCategories,
@@ -41,8 +42,12 @@ const iconMap: Record<IntegrationIcon, React.ComponentType<{ className?: string 
 
 export default function IntegrationsPage() {
   return (
-    <main>
-      <PageHeader eyebrow={integrationsPageContent.eyebrow} title={integrationsPageContent.title} />
+    <SiteGuideMain className="site-guide-secondary wrap-anywhere">
+      <PageHeader
+        variant="guide"
+        eyebrow={integrationsPageContent.eyebrow}
+        title={integrationsPageContent.title}
+      />
 
       <Section className="pb-14 md:pb-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-start lg:gap-14">
@@ -69,11 +74,11 @@ export default function IntegrationsPage() {
 
           <aside
             aria-labelledby="connection-summary-heading"
-            className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-6 shadow-[var(--shadow-1)]"
+            className="site-card p-6 shadow-[var(--shadow-1)]"
           >
             <h2
               id="connection-summary-heading"
-              className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-soft)]"
+              className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-text-soft)]"
             >
               {integrationsPageContent.summaryEyebrow}
             </h2>
@@ -113,7 +118,7 @@ export default function IntegrationsPage() {
 
           <div className="px-6 py-8 md:px-10 md:py-10">
             <div className="grid gap-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
+              <p className="text-detail-10 font-semibold uppercase tracking-[0.18em] text-[var(--color-tide-deep)]">
                 How ownership works
               </p>
               <h2 className="max-w-[28ch] text-2xl font-semibold tracking-tight md:text-3xl">
@@ -133,12 +138,9 @@ export default function IntegrationsPage() {
 
             <ol className="mt-8 grid gap-4 lg:grid-cols-3">
               {platoConnection.stages.map((stage, index) => (
-                <li
-                  key={stage.eyebrow}
-                  className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white p-5 md:p-6"
-                >
+                <li key={stage.eyebrow} className="site-card p-5 md:p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
+                    <span className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-tide-deep)]">
                       {stage.eyebrow}
                     </span>
                     <span className="text-xs tabular-nums text-[var(--color-text-soft)]">
@@ -155,9 +157,9 @@ export default function IntegrationsPage() {
               ))}
             </ol>
 
-            <div className="mt-6 grid gap-6 rounded-[var(--radius-lg)] bg-[var(--color-ink)] p-6 text-[var(--color-canvas)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-8">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-sea)]">
+            <div className="mt-6 grid gap-6 rounded-[var(--radius-lg)] bg-[var(--color-ink)] p-6 text-[var(--color-canvas)] md:flex md:flex-wrap md:items-end md:p-8">
+              <div className="min-w-0 md:flex-[1_0_min(100%,22ch)]">
+                <p className="text-detail-10 font-semibold uppercase tracking-[0.16em] text-[var(--color-sea)]">
                   Before a clinic goes live
                 </p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -178,7 +180,7 @@ export default function IntegrationsPage() {
               </div>
               <a
                 href="/contact/?intent=migration&source=integrations#request"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-canvas)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sea)]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-canvas)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-sea)] md:ml-auto"
               >
                 Request a connection assessment
                 <ArrowRight className="size-4" aria-hidden />
@@ -189,7 +191,7 @@ export default function IntegrationsPage() {
       </Section>
 
       <Section className="pb-8">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="grid gap-4 md:grid-cols-[minmax(min(100%,24ch),1fr)_minmax(0,auto)] md:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
               Other connections
@@ -211,7 +213,7 @@ export default function IntegrationsPage() {
         </div>
       </Section>
 
-      <Section className="pb-16 md:pb-20">
+      <Section className="pb-10 md:pb-14">
         <div className="grid items-start gap-3 md:grid-cols-2">
           {integrationCategories.map((category) => (
             <IntegrationDisclosure key={category.title} category={category} />
@@ -219,34 +221,38 @@ export default function IntegrationsPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-8 py-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-12 md:py-12">
-          <div>
-            <h2 className="max-w-[28ch] text-2xl font-semibold tracking-tight md:text-3xl">
+      <Section className="pb-12 md:pb-16">
+        <div className="flex flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] px-5 py-8 sm:px-8 md:gap-x-8 md:px-7 md:py-10 lg:px-10">
+          <div className="min-w-0 max-w-[36rem] grow basis-[min(100%,22em)]">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl font-semibold tracking-tight md:text-3xl">
               {integrationsPageContent.rolloutAction.title}
             </h2>
             <p className="mt-3 max-w-[58ch] leading-relaxed text-[var(--color-text-muted)]">
               {integrationsPageContent.rolloutAction.body}
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:justify-self-end">
+          <div className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:w-auto">
             <a
               href={integrationsPageContent.rolloutAction.primaryHref}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-semibold text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-center text-sm font-semibold text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
             >
-              {integrationsPageContent.rolloutAction.primaryLabel}
-              <ArrowRight className="size-4" aria-hidden />
+              <span className="min-w-0 wrap-anywhere">
+                {integrationsPageContent.rolloutAction.primaryLabel}
+              </span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden />
             </a>
             <a
               href={integrationsPageContent.rolloutAction.secondaryHref}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-white px-5 py-3 text-center text-sm font-semibold text-[var(--color-ink)] transition-colors hover:bg-[var(--color-canvas)]"
             >
-              {integrationsPageContent.rolloutAction.secondaryLabel}
+              <span className="min-w-0 wrap-anywhere">
+                {integrationsPageContent.rolloutAction.secondaryLabel}
+              </span>
             </a>
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
@@ -266,8 +272,8 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
   const unavailable = category.items.filter((item) => item.status === "Not enabled").length;
 
   return (
-    <details className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white open:shadow-[var(--shadow-1)]">
-      <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
+    <details className="group site-card open:shadow-[var(--shadow-1)]">
+      <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-[clamp(0.25rem,calc(1.75rem_-_0.75rem_*_var(--site-type-scale)),1rem)] px-[clamp(0.75rem,calc(1.75rem_-_0.5rem_*_var(--site-type-scale)),1.25rem)] py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-tide-deep)] [&::-webkit-details-marker]:hidden">
         <span
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] text-[var(--color-tide-deep)]"
           aria-hidden
@@ -285,7 +291,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
           aria-hidden
         />
       </summary>
-      <div className="border-t border-[var(--color-border)] px-5 pb-5 pt-4">
+      <div className="integration-evidence-region border-t border-[var(--color-border)] px-5 pb-5 pt-4">
         <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
           {category.description}
         </p>
@@ -293,7 +299,7 @@ function IntegrationDisclosure({ category }: { category: IntegrationCategory }) 
           {category.items.map((item) => (
             <li
               key={item.name}
-              className="grid gap-3 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"
+              className="integration-evidence-row grid gap-3 rounded-[var(--radius-md)] bg-[var(--color-canvas-tinted)] p-4"
             >
               <div>
                 <p className="text-sm font-semibold text-[var(--color-text)]">{item.name}</p>
@@ -335,12 +341,12 @@ function LegendDot({ status }: { status: IntegrationAvailability }) {
     "Not enabled": "bg-[var(--color-border-strong)]",
   };
   const cls = tones[status];
-  return <span aria-hidden className={`inline-block size-2 rounded-full ${cls}`} />;
+  return <span aria-hidden className={`inline-block size-2 shrink-0 rounded-full ${cls}`} />;
 }
 
 function LegendItem({ status }: { status: IntegrationAvailability }) {
   return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+    <span className="inline-flex min-w-0 max-w-full items-center gap-2">
       <LegendDot status={status} />
       {status}
     </span>
@@ -367,7 +373,7 @@ function IntegrationStatusPill({
 
   return (
     <span
-      className={`inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
+      className={`inline-flex w-fit max-w-full shrink-0 items-center rounded-full border px-2 py-0.5 text-detail-11 font-semibold uppercase tracking-[0.08em] ${styles[status]}`}
     >
       {label}
     </span>

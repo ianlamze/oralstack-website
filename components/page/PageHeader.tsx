@@ -6,6 +6,7 @@ type PageHeaderProps = {
   title: string;
   lastUpdated?: string;
   showMark?: boolean;
+  uppercaseEyebrow?: boolean;
   /**
    * Visual scale of the H1.
    *  - "default" (default): the standard text-4xl→6xl rhythm — used everywhere
@@ -14,7 +15,7 @@ type PageHeaderProps = {
    *    breakthrough moments per page set (about, customers, hero verticals).
    *    Pulls in the BrandMotif as a subtle backdrop accent.
    */
-  variant?: "default" | "display" | "compact";
+  variant?: "default" | "display" | "compact" | "guide" | "guide-compact";
 };
 
 export default function PageHeader({
@@ -22,8 +23,33 @@ export default function PageHeader({
   title,
   lastUpdated,
   showMark = true,
+  uppercaseEyebrow = false,
   variant = "default",
 }: PageHeaderProps) {
+  if (variant === "guide" || variant === "guide-compact") {
+    return (
+      <Section
+        className={variant === "guide-compact" ? "pb-6 pt-9 md:pt-12" : "pb-8 pt-11 md:pt-16"}
+      >
+        <div className="max-w-[820px]">
+          <p
+            className={`text-sm font-medium text-[var(--color-text-muted)]${uppercaseEyebrow ? " uppercase" : ""}`}
+          >
+            {eyebrow}
+          </p>
+          <h1 className="workflow-guide-heading mt-4 text-balance wrap-anywhere text-[var(--color-text)]">
+            {title}
+          </h1>
+          {lastUpdated && (
+            <p className="mt-4 text-sm text-[var(--color-text-muted)]">
+              Last updated: {lastUpdated}
+            </p>
+          )}
+        </div>
+      </Section>
+    );
+  }
+
   const isDisplay = variant === "display";
   return (
     <Section

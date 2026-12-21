@@ -12,38 +12,44 @@
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/*
- * ============================================================================
- * MASTER TYPOGRAPHY TOKENS — mirrored from
- * oralstack-v2/apps/app/app/globals.css. When this block changes here or in
- * v2, copy across both ("option 3" sync — manual copy + diff).
- *
- * The dense scale (--text-2xs through --text-2xl) is shared with the product
- * and lets components reference the same vocabulary on both surfaces. The
- * marketing-only display sizes live further down in the @theme block
- * (--text-display-sm, --text-display) — kept there because Tailwind v4
- * exposes @theme tokens as utility classes.
- *
- * Vars here intentionally live outside @theme so they don't override
- * Tailwind defaults (text-sm, text-base, tracking-tight, leading-tight all
- * have built-in values). Reference these tokens explicitly via var() or
- * arbitrary properties (`text-[length:var(--text-base)]`); existing
- * utility-class usage continues to render at Tailwind defaults.
- *
- * See `research/brand/typography.md` for the rules,
- * `oralstack-v2/docs/TYPOGRAPHY.md` for role-per-surface guidance.
- * ============================================================================
- */
+/* Public-site typography. Shared font loaders bind the reading, display and
+   guide assets to these roles. All route headings, utility sizes and component
+   copy use this contract. See docs/UIUX.md for the public route map. */
 :root {
-  /* Type scale. */
-  --text-2xs: 11px;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 14px;
-  --text-md: 15px;
-  --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 28px;
+  /* Set either multiplier to tune the site, without changing layout spacing. */
+  --site-type-scale: 1;
+  --site-heading-scale: 1;
+  --site-body-scale: 1;
+  --site-type-heading: calc(var(--site-type-scale) * var(--site-heading-scale));
+  --site-type-body: calc(var(--site-type-scale) * var(--site-body-scale));
+
+  /* Route-independent roles. Preserve today's reading, display and guide
+     faces; define --site-font-override here to set one face across roles. */
+  --site-font-reading: var(--site-font-override, var(--font-jakarta)), ui-sans-serif,
+    system-ui, sans-serif;
+  --site-font-editorial: var(--site-font-override, var(--font-instrument-serif)), Georgia, serif;
+
+  /* Shared compact and standard sizes. The base unit matches existing body
+     text. Bigger title levels use the same heading multiplier. */
+  --text-2xs: calc(11px * var(--site-type-body));
+  --text-xs: calc(12px * var(--site-type-body));
+  --text-sm: calc(13px * var(--site-type-body));
+  --text-base: calc(14px * var(--site-type-body));
+  --text-md: calc(15px * var(--site-type-body));
+  --text-lg: calc(18px * var(--site-type-body));
+  --text-xl: calc(22px * var(--site-type-body));
+  --text-2xl: calc(28px * var(--site-type-body));
+  --text-3xl: calc(1.875rem * var(--site-type-heading));
+  --text-4xl: calc(2.25rem * var(--site-type-heading));
+  --text-5xl: calc(3rem * var(--site-type-heading));
+  --text-6xl: calc(3.75rem * var(--site-type-heading));
+  --text-7xl: calc(4.5rem * var(--site-type-heading));
+  --text-8xl: calc(6rem * var(--site-type-heading));
+  --text-9xl: calc(8rem * var(--site-type-heading));
+
+  --site-title-hero: calc(clamp(2rem, 4.8vw, 3.5rem) * var(--site-type-heading));
+  --site-title-guide: calc(clamp(2rem, 4.3vw, 2.75rem) * var(--site-type-heading));
+  --site-title-compact-section: calc(clamp(1.25rem, 2.7vw, 1.5rem) * var(--site-type-heading));
 
   /* Weights — three only. No 700/800. */
   --font-weight-regular: 400;
@@ -62,6 +68,19 @@
 }
 
 @theme {
+  --site-detail-8: 8px;
+  --site-detail-9: 9px;
+  --site-detail-10: 10px;
+  --site-detail-11: 11px;
+  --site-detail-12: 12px;
+  --site-detail-13: 13px;
+  --site-detail-14: 14px;
+  --site-detail-15: 15px;
+  --site-detail-16: 16px;
+  --site-detail-18: 18px;
+  --site-detail-20: 20px;
+  --site-detail-22: 22px;
+
   /* Oralstack app palette — mirrored from oralstack-v2/admin-app. */
   --color-canvas: #f5f9fb;
   --color-canvas-tinted: #eef6f9;
@@ -108,8 +127,8 @@
   --color-accent: var(--color-tide);
   --color-accent-deep: var(--color-tide-deep);
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--site-font-reading);
+  --font-display: var(--site-font-editorial);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -121,8 +140,8 @@
 
   /* Display type scale — for one or two breakthrough moments per page.
      Use sparingly; default headings stay at text-{2,3,4,5,6}xl. */
-  --text-display-sm: clamp(2.5rem, 4.5vw, 3.75rem);
-  --text-display: clamp(2.75rem, 5vw, 4.5rem);
+  --text-display-sm: calc(clamp(2.5rem, 4.5vw, 3.75rem) * var(--site-type-heading));
+  --text-display: calc(clamp(2.75rem, 5vw, 4.5rem) * var(--site-type-heading));
   --leading-display: 1.05;
 
   /* Elevation system — used on cards, drawers, and hero objects.
@@ -176,6 +195,22 @@
   --color-chart-label-soft: #94a3b8;
 }
 
+/* Fine-print styles are size-only, like the inline declarations they replace.
+   Headline and body scales do not change card padding or the layout grid. */
+@utility text-detail-* {
+  font-size: calc(--value(--site-detail-*) * var(--site-type-body));
+}
+
+@utility text-quote-medium {
+  font-size: calc(1.65rem * var(--site-type-heading));
+}
+
+@utility site-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
 * {
   border-color: var(--color-border);
 }
@@ -189,6 +224,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-size: calc(1rem * var(--site-type-body));
   min-height: 100vh;
   background-image:
     radial-gradient(circle at top left, rgb(17 144 171 / 0.1), transparent 30%),
@@ -209,6 +245,12 @@ h1,
 ::selection {
   color: var(--color-ink-deep);
   background: color-mix(in srgb, var(--color-tide) 24%, white);
+}
+
+/* Keep the native skip target below the masthead, including its two-row
+   large-text layout. Other section fragments keep their own scroll offsets. */
+#main-content {
+  scroll-margin-block-start: 8rem;
 }
 
 :where(a, button, [role="button"], input, select, textarea):focus-visible {
@@ -304,5 +346,347 @@ body:has(.deck-mode) {
   .deck-slide:last-child {
     page-break-after: auto;
     break-after: auto;
+  }
+}
+
+/* Bind the optional guide face where its shared loader declares the font.
+   Custom properties resolve where declared, not on descendants. */
+.site-guide,
+.site-guide-title {
+  --site-font-guide: var(--site-font-override, var(--font-inter)), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+/* Shared surface and type roles, chosen semantically in page markup. */
+.site-guide {
+  background: var(--color-surface-raised);
+  font-family: var(--site-font-guide);
+}
+
+.site-guide .home-heading {
+  font-family: inherit;
+  font-size: var(--site-title-hero);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+/* Let long legal links and clinic names wrap when users enlarge text. */
+.site-guide-secondary {
+  overflow-wrap: anywhere;
+}
+
+/* Use the same heading face on secondary pages while keeping their local scales. */
+.site-guide-secondary :is(h2, h3, h4) {
+  font-family: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Evidence columns reflow before action text or rollout badges starve the copy.
+   em queries inherit the body text scale, so they also respond to larger type. */
+.status-evidence-region {
+  container: status-evidence / inline-size;
+}
+
+.integration-evidence-region {
+  container: integration-evidence / inline-size;
+}
+
+@media (min-width: 48rem) {
+  @container status-evidence (min-width: 40em) {
+    .status-evidence-card {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .status-evidence-action {
+      justify-items: end;
+      justify-self: end;
+      max-width: 32ch;
+      text-align: right;
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  @container integration-evidence (min-width: 16em) {
+    .integration-evidence-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+  }
+}
+
+/* Keep the step label and disclosure control from squeezing the pre-pilot copy. */
+.about-engagement-step {
+  container: about-engagement / inline-size;
+}
+
+@media (width <= 22.5rem) {
+  .about-engagement-model {
+    padding-inline: 0.75rem;
+  }
+
+  .about-engagement-responsibilities dt {
+    letter-spacing: var(--tracking-wide);
+  }
+}
+
+@media (min-width: 40rem) {
+  .about-engagement-responsibilities {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75em), 1fr));
+  }
+}
+
+@container about-engagement (width < 17em) {
+  .about-engagement-summary,
+  .about-engagement-responsibilities {
+    padding-inline: clamp(0.5rem, 4cqi, 1.25rem);
+  }
+
+  .about-engagement-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .about-engagement-caret {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .about-engagement-responsibilities {
+    margin-inline-start: 0;
+  }
+}
+
+/* Let the request form keep the full row when the text no longer fits two tracks. */
+.walkthrough-request-layout > div {
+  container: walkthrough-request / inline-size;
+}
+
+.walkthrough-request-form {
+  container: walkthrough-form / inline-size;
+}
+
+@media (min-width: 64rem) {
+  @container walkthrough-request (width >= calc(25em + 30rem)) {
+    .walkthrough-request-columns {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 3.5rem;
+    }
+
+    .walkthrough-request-aside {
+      padding-top: 1.25rem;
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  @container walkthrough-form (width >= 33em) {
+    .walkthrough-choice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  @container walkthrough-form (width >= 23em) {
+    .walkthrough-detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Keep the footer's desktop proportions only while the labels have room. */
+.site-footer-layout {
+  container: site-footer / inline-size;
+  font-size: calc(1rem * var(--site-type-body));
+}
+
+@media (min-width: 48rem) {
+  @container site-footer (min-width: 21em) {
+    .site-footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container site-footer (min-width: calc(24em + 18rem)) {
+    .site-footer-columns {
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+/* The clinic-day story changes layout before a screenshot or a long label becomes cramped. */
+.home-clinic-stage {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4rem);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(21rem * var(--site-type-scale))), 1fr)
+  );
+}
+
+.home-clinic-step-list {
+  display: grid;
+}
+
+@media (min-width: 48rem) {
+  .home-clinic-step-list {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, calc(12rem * var(--site-type-scale))), 1fr)
+    );
+    gap: 1.5rem;
+  }
+
+  .home-clinic-proof {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .home-clinic-pricing {
+    border-top: 0;
+    border-inline-start: 1px solid var(--color-line);
+    padding-block-start: 0;
+    padding-inline-start: 1.5rem;
+  }
+}
+
+.home-section-heading {
+  font-size: var(--site-title-compact-section);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.home-text-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold;
+  color: var(--color-tide-deep);
+}
+
+.home-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-guide .workflow-guide-heading {
+  font-family: inherit;
+  font-size: var(--site-title-guide);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.site-guide-title {
+  font-family: var(--site-font-guide);
+  font-weight: var(--font-weight-semibold);
+}
+
+.switching-path-index {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(9rem * var(--site-type-scale))), 1fr));
+}
+
+.switching-path-articles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(26rem * var(--site-type-scale))), 1fr));
+}
+
+.switching-path-link {
+  @apply flex h-full min-h-11 items-center border-t py-2 text-sm font-semibold;
+  border-color: var(--color-line);
+  color: var(--color-tide-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.switching-path-link:hover {
+  color: var(--color-ink);
+}
+
+/* Give the native picker the full row when the step buttons would crowd its text. */
+.workflow-selector-container {
+  container: workflow-selector / inline-size;
+}
+
+@container workflow-selector (width < 18em) {
+  .workflow-selector-step {
+    display: none;
+  }
+
+  .workflow-selector-field {
+    padding-inline: 0.625rem 2.125rem;
+  }
+}
+
+@container workflow-selector (width < 14em) {
+  .workflow-selector-nav {
+    padding-inline: 0.5rem;
+  }
+
+  .workflow-selector-field {
+    padding-inline: 0.5rem 1.5rem;
+  }
+
+  .workflow-selector-chevron {
+    right: 0.375rem;
+  }
+}
+
+/* Native and initial workflow deep links need to settle before the compact catalogue
+   swaps the expanded section. Enhanced picker actions retain their explicit motion setting. */
+:root:has(.workflow-guide) {
+  scroll-behavior: auto;
+}
+
+/* Start with real links and readable summaries, even when scripts are enabled
+   but the workflow controls have not attached. Enhance only once both
+   responsive catalogues are ready. */
+/* Keep the native index in the same 60px slot as the enhanced picker.
+   A visible scrollbar and native focus scrolling expose the remaining links. */
+.workflow-fallback-links {
+  block-size: 3.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-soft) transparent;
+  scroll-padding-inline: 1rem;
+}
+
+.workflow-guide .workflow-script-only {
+  display: none;
+}
+
+.workflow-compact-catalog li > span[id] {
+  display: block;
+  scroll-margin-top: 9rem;
+}
+
+.workflow-compact-catalog li[id]:focus-visible {
+  outline: 2px solid var(--color-tide-deep);
+  outline-offset: 2px;
+}
+
+.workflow-guide:has([data-workflow-mobile-ready]):has([data-workflow-desktop-ready]) {
+  .workflow-static-only {
+    display: none;
+  }
+
+  .workflow-compact-catalog .workflow-script-only:not([hidden]) {
+    display: block;
+  }
+
+  .workflow-compact-catalog li > span[id] {
+    display: inline;
+    scroll-margin-top: 0;
+  }
+
+  @media (width >= 80rem) {
+    .workflow-compact-catalog {
+      display: none;
+    }
+
+    .workflow-desktop-catalog {
+      display: block;
+    }
   }
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import Reason from "@/components/ui/Reason";
 import Bullet from "@/components/ui/Bullet";
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
 
 export default function ForMultiClinicPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
         eyebrow="For clinic groups"
         title="One operating view across authorized clinics."
-        variant="display"
+        variant="guide"
       />
 
       <Section className="pb-16">
@@ -95,11 +96,11 @@ export default function ForMultiClinicPage() {
             What it costs
           </p>
           <div className="grid gap-4 rounded-[var(--radius-xl)] border border-[var(--color-border)] p-7 md:p-9">
-            <div className="grid gap-2 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:gap-10 md:items-baseline">
-              <p className="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums leading-none">
+            <div className="grid gap-2 md:flex md:flex-wrap md:items-baseline md:gap-x-10">
+              <p className="text-4xl md:text-5xl font-semibold tracking-tight tabular-nums leading-none md:max-w-full md:shrink-0">
                 $200<span className="text-2xl text-[var(--color-text-soft)]"> × clinics</span>
               </p>
-              <p className="text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[40ch]">
+              <p className="text-sm text-[var(--color-text-muted)] leading-relaxed max-w-[40ch] md:min-w-[min(100%,12em)] md:basis-[12em] md:grow">
                 Pilot pricing applies per clinic. Core setup is included; legacy-record work,
                 optional connections, rollout sequence, controlled modules, and any group pricing
                 are recorded in the proposal and MSA.
@@ -118,7 +119,7 @@ export default function ForMultiClinicPage() {
         </div>
       </Section>
 
-      <Section className="pb-20 md:pb-28">
+      <Section className="pb-12 md:pb-16">
         <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-canvas-tinted)] p-8 md:p-12 max-w-[820px]">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-text-soft)]">
             Questions multi-location operators ask first
@@ -173,10 +174,10 @@ export default function ForMultiClinicPage() {
         </div>
       </Section>
 
-      <Section className="pb-24 md:pb-32">
-        <div className="grid gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-8 py-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-center md:px-14 md:py-16">
-          <div>
-            <h2 className="max-w-[28ch] text-2xl md:text-3xl font-semibold tracking-tight">
+      <Section className="pb-12 md:pb-16">
+        <div className="flex flex-wrap items-center gap-6 rounded-[var(--radius-xl)] border border-[var(--color-border)] px-5 py-8 sm:px-8 md:gap-x-8 md:px-7 md:py-10 lg:px-10">
+          <div className="min-w-0 max-w-[36rem] grow basis-[min(100%,22em)]">
+            <h2 className="max-w-[28ch] wrap-anywhere text-2xl md:text-3xl font-semibold tracking-tight">
               Scope a clinic-group pilot.
             </h2>
             <p className="mt-4 max-w-[54ch] text-[var(--color-text-muted)] leading-relaxed">
@@ -189,20 +190,22 @@ export default function ForMultiClinicPage() {
                 href="/book-a-demo/?source=clinic-group"
                 className="text-[var(--color-tide-deep)] font-medium underline underline-offset-4"
               >
-                Or book a 30-minute demo first →
+                Or book a 30-minute demo <span className="whitespace-nowrap">first →</span>
               </a>
             </p>
           </div>
-          <div className="md:justify-self-end">
+          <div className="min-w-0 max-w-full">
             <a
               href="/contact/?intent=pilot&source=clinic-group#request"
-              className="inline-flex items-center min-h-[44px] rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium text-[var(--color-canvas)] hover:bg-[var(--color-tide-deep)] transition-colors"
+              className="inline-flex min-h-[44px] max-w-full items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-3 text-center text-sm font-medium text-[var(--color-canvas)] transition-colors hover:bg-[var(--color-tide-deep)]"
             >
-              Request pilot proposal →
+              <span className="min-w-0 wrap-anywhere">
+                Request pilot <span className="whitespace-nowrap">proposal →</span>
+              </span>
             </a>
           </div>
         </div>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }

@@ -1,5 +1,7 @@
 # Extending the site
 
+For public UI design and review, use the [website UI and UX guide](UIUX.md).
+
 How to add the most common content surfaces. Each pattern is copy-paste-able and matches the conventions already in the codebase. If you're touching shared components or adding a new pattern type, see [MAINTAINABILITY.md](MAINTAINABILITY.md) first for the architectural shape.
 
 ## Production and local design samples
@@ -146,17 +148,12 @@ Workflows are the core jobs the product is built around — front-desk, billing,
 
 5. **Anchor link** — the new workflow becomes available at `/workflows#<slug>`. Compare-page CTAs and articles can link there.
 
-## The pre-deploy checklist
+## Pre-deploy checks
 
-For any content addition, before opening a PR:
-
-```bash
-npm run lint        # Biome — exits 0 if no errors (warnings ok)
-npm run typecheck   # tsc --noEmit
-npm run build       # next build, generates ./out/
-```
-
-CI runs the same three on every PR (see [.github/workflows/ci.yml](../.github/workflows/ci.yml)).
+Use the [CI workflow](../.github/workflows/ci.yml) as the source for required
+checks. From the repo root, run lint, typecheck, content validation, and the
+static build, then use the [smoke-test guide](../tests/README.md) for browser
+setup and the smoke/snapshot suite.
 
 ## Link checking (local)
 

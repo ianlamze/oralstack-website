@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, ChevronDown, History, Settings2 } from "lucide-react";
 import PageHeader from "@/components/page/PageHeader";
+import { SiteGuideMain } from "@/components/primitives/SiteGuideTypography";
 import Section from "@/components/primitives/Section";
 import { currentChangelog, historicalChangelog, type ChangelogEntry } from "@/content/changelog";
 import { productCapabilities } from "@/content/product-capabilities";
@@ -59,8 +60,9 @@ function formatDate(iso: string) {
 
 export default function ChangelogPage() {
   return (
-    <main>
+    <SiteGuideMain className="site-guide-secondary">
       <PageHeader
+        variant="guide"
         eyebrow="Product updates"
         title="Product changes, with rollout state attached."
         lastUpdated="10 August 2026"
@@ -301,7 +303,7 @@ export default function ChangelogPage() {
                         {formatDate(entry.date)}
                       </time>
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${typeStyles[entry.type]}`}
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-detail-10 font-medium uppercase tracking-[0.14em] ${typeStyles[entry.type]}`}
                       >
                         {entry.type}
                       </span>
@@ -319,7 +321,7 @@ export default function ChangelogPage() {
           </div>
         </details>
       </Section>
-    </main>
+    </SiteGuideMain>
   );
 }
 
@@ -336,7 +338,7 @@ function ReleaseFact({ term, detail }: { term: string; detail: string }) {
 
 function CurrentReleaseCard({ entry }: { entry: ChangelogEntry }) {
   return (
-    <details className="group rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-1)]">
+    <details className="group site-card shadow-[var(--shadow-1)]">
       <summary className="grid min-h-14 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[var(--radius-lg)] px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-tide-deep)] md:px-6 [&::-webkit-details-marker]:hidden">
         <span className="grid min-w-0 gap-2">
           <span className="flex flex-wrap items-center gap-2">
@@ -347,7 +349,7 @@ function CurrentReleaseCard({ entry }: { entry: ChangelogEntry }) {
               {formatDate(entry.date)}
             </time>
             <span
-              className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${statusStyles[entry.status]}`}
+              className={`inline-flex rounded-full border px-2.5 py-1 text-detail-10 font-semibold uppercase tracking-[0.1em] ${statusStyles[entry.status]}`}
             >
               {statusLabels[entry.status]}
             </span>
